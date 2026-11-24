@@ -1,0 +1,44 @@
+{
+  "nav": {
+    "primary": "Primary navigation",
+    "home": "Home",
+    "events": "Events",
+    "rankings": "Rankings",
+    "colleges": "Colleges",
+    "impact": "My impact",
+    "about": "About",
+    "competitions": "Competitions",
+    "highlights": "Highlights"
+  },
+  "actions": {
+    "close": "Close",
+    "menu": "Open menu",
+    "explore": "Explore events",
+    "rankings": "View rankings",
+    "retry": "Try again",
+    "signIn": "Sign in",
+    "register": "Join the championship"
+  },
+  "demo": {
+    "role": "Demo role",
+    "data": "SIMULATED DATA",
+    "notice": "All visible content is simulated and is not official university information."
+  },
+  "roles": { "student": "Student", "organizer": "Organizer", "administrator": "Administrator" },
+  "status": { "approved": "Approved", "pending": "Pending", "draft": "Draft" },
+  "media": {
+    "replacePhoto": "Replace with authorized event photo",
+    "concept": "Concept placeholder",
+    "open": "Open {{title}}",
+    "disclaimer": "Concept placeholder · no real event depicted"
+  },
+  "footer": {
+    "prototype": "Independent development foundation · Simulated data only",
+    "designSystem": "Design system"
+  },
+  "placeholder": {
+    "eyebrow": "Foundation route",
+    "description": "This functional placeholder defines ownership and integration boundaries for the feature team.",
+    "notFound": "This route is not part of the current foundation."
+  }
+}

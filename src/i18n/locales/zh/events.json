@@ -1,0 +1,14 @@
+{
+  "title": "活动",
+  "description": "探索六大类别中已获批准的机会。",
+  "routes": {
+    "detail": "活动详情",
+    "register": "活动报名",
+    "organizer": "组织者面板",
+    "new": "创建活动",
+    "manage": "管理活动",
+    "admin": "活动审批"
+  },
+  "capacity": "名额",
+  "empty": "此视图中没有活动。"
+}

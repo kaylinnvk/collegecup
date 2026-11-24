@@ -1,0 +1,14 @@
+# College Cup | 书院杯
+
+Bilingual, mock-first foundation for a campus engagement and inter-college championship platform. All bundled events, rankings, accounts, emblems, and results are simulated—not official CUHKSZ information.
+
+## Start
+
+```bash
+nvm use
+npm ci
+copy .env.example .env.local
+npm run dev
+```
+
+Mock mode works without credentials. See `docs/DEVELOPMENT.md`, `docs/ARCHITECTURE.md`, and `AGENTS.md`. Run `npm run check` for the full local verification pipeline. Supabase mode is intentionally unfinished and fails explicitly.

@@ -1,0 +1,14 @@
+{
+  "title": "Events",
+  "description": "Discover approved opportunities across all six categories.",
+  "routes": {
+    "detail": "Event details",
+    "register": "Event registration",
+    "organizer": "Organizer dashboard",
+    "new": "Create event",
+    "manage": "Manage event",
+    "admin": "Event approvals"
+  },
+  "capacity": "capacity",
+  "empty": "No events match this view."
+}

@@ -1,0 +1,175 @@
+{
+  "landing": {
+    "eyebrow": "One campus · Eight colleges",
+    "title": "COLLEGE CUP",
+    "tagline": "OWN THE MOMENT.",
+    "heroImage": "Authorized championship hero photo placeholder",
+    "season": "Championship season",
+    "scroll": "Enter the arena",
+    "about": {
+      "eyebrow": "The championship",
+      "title": "MORE THAN A SCORE.",
+      "body": "College Cup is the shared home for campus sport—bringing competition, college pride, schedules, standings, and memorable moments into one clear championship story.",
+      "statsLabel": "College Cup at a glance",
+      "colleges": "Colleges",
+      "campus": "Campus",
+      "moments": "Moments"
+    },
+    "colleges": {
+      "eyebrow": "Meet the colleges",
+      "title": "EIGHT IDENTITIES. ONE ARENA.",
+      "body": "Explore every college profile and follow its season. Emblems shown here are neutral placeholders, not official college marks."
+    },
+    "competitions": {
+      "eyebrow": "Featured competitions",
+      "title": "THE SEASON STARTS HERE.",
+      "all": "Explore the schedule",
+      "items": {
+        "festival": {
+          "type": "Multi-sport series",
+          "title": "Sports Festival",
+          "body": "Forty days of competition, teamwork, and college pride across the campus.",
+          "date": "Spring · Demo listing"
+        },
+        "freshman": {
+          "type": "Opening series",
+          "title": "Freshman Cup",
+          "body": "New students meet the arena through team sport and shared first moments.",
+          "date": "Autumn · Demo listing"
+        },
+        "basketball": {
+          "type": "League",
+          "title": "Campus Basketball",
+          "body": "Fixtures, provisional live scores, results, and championship point awards.",
+          "date": "Season-long · Demo listing"
+        }
+      }
+    },
+    "highlights": {
+      "eyebrow": "Sporting highlights",
+      "title": "MOMENTS THAT STAY.",
+      "body": "Authorized event photography will replace these explicit layout placeholders before launch.",
+      "track": {
+        "title": "Track-side energy",
+        "caption": "A wide editorial placeholder for Sports Festival action."
+      },
+      "court": {
+        "title": "Under the lights",
+        "caption": "A dramatic court-side placeholder for a published match recap."
+      },
+      "finish": {
+        "title": "Together at the finish",
+        "caption": "A celebration placeholder for a verified championship moment."
+      }
+    },
+    "closing": {
+      "eyebrow": "Your college is waiting",
+      "title": "FOLLOW THE SEASON.",
+      "body": "Sign in for a college-personalized dashboard or explore the public championship standings."
+    }
+  },
+  "home": {
+    "eyebrow": "Student championship dashboard",
+    "title": "THE ARENA, AT A GLANCE.",
+    "description": "A calm, personalized view of standings, fixtures, moments, and college updates.",
+    "standings": {
+      "eyebrow": "Current college standings",
+      "title": "THE TABLE",
+      "all": "Full standings",
+      "yourCollege": "Your college",
+      "updated": "Demo · updated 10 minutes ago"
+    },
+    "live": {
+      "eyebrow": "Live matches",
+      "title": "HAPPENING NOW",
+      "demoLive": "DEMO LIVE",
+      "competition": "Campus Basketball · Demo fixture",
+      "division": "Open division",
+      "provisional": "Provisional score",
+      "venue": "Demo Sports Hall",
+      "updated": "Updated just now"
+    },
+    "upcoming": {
+      "eyebrow": "Upcoming events",
+      "title": "NEXT UP",
+      "all": "Full schedule",
+      "demoFixture": "Simulated fixture"
+    },
+    "moments": {
+      "eyebrow": "Championship moments",
+      "title": "FROM THE SIDELINES",
+      "placeholder": "Layout placeholders · replace with authorized photos",
+      "items": {
+        "rally": {
+          "title": "The rally",
+          "caption": "Gallery layout placeholder for a published match moment."
+        },
+        "finish": {
+          "title": "Across the line",
+          "caption": "Gallery layout placeholder for a verified event recap."
+        }
+      }
+    },
+    "announcements": {
+      "eyebrow": "From your college",
+      "title": "SHAW UPDATES",
+      "pinned": "Pinned demo",
+      "update": "Demo update",
+      "items": {
+        "welcome": {
+          "title": "Welcome to the 2026 demo season",
+          "date": "24 Nov 2026",
+          "body": "This simulated notice demonstrates the personalized college-announcement layout. It is not an official Shaw College announcement."
+        },
+        "training": {
+          "title": "Open training information placeholder",
+          "date": "22 Nov 2026",
+          "body": "Authorized college staff can publish verified training and recruitment details here."
+        },
+        "volunteer": {
+          "title": "Volunteer call placeholder",
+          "date": "20 Nov 2026",
+          "body": "A future published notice can link students to verified event support opportunities."
+        }
+      }
+    }
+  },
+  "admin": {
+    "eyebrow": "Management portal",
+    "title": "CONTROL THE SEASON.",
+    "description": "A calm operational shell for verified fixtures, standings, moments, and access management.",
+    "quickActions": "Management quick actions",
+    "securityTitle": "Backend authorization remains authoritative",
+    "securityBody": "This visual shell does not grant privileges. Protected mutations must continue through tested RLS policies and server functions.",
+    "actions": {
+      "fixtures": {
+        "title": "Fixtures and results",
+        "description": "Manage schedules, statuses, and verified scores."
+      },
+      "standings": {
+        "title": "Standings and awards",
+        "description": "Review published awards and signed corrections."
+      },
+      "moments": {
+        "title": "Moments and media",
+        "description": "Prepare credited photographs and published recaps."
+      },
+      "access": {
+        "title": "Users and access",
+        "description": "Review affiliation and authorized roles."
+      }
+    }
+  },
+  "routes": {
+    "home": "Student home",
+    "login": "Sign in",
+    "register": "Create account",
+    "onboarding": "Student onboarding",
+    "profile": "Profile",
+    "impact": "My impact",
+    "adminStandings": "Standings management",
+    "adminMoments": "Moments management",
+    "adminUsers": "User and access management"
+  },
+  "stats": { "points": "Personal points", "events": "Events attended", "hours": "Volunteer hours" }
+}

@@ -1,0 +1,46 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { render, screen, waitFor } from '@testing-library/react';
+import { createMemoryRouter, RouterProvider } from 'react-router-dom';
+import { EventsPage } from '@/features/events';
+import { HomePage, LandingPage } from '@/features/student';
+import '@/i18n';
+function renderRoute(element: React.ReactNode) {
+  return render(
+    <QueryClientProvider
+      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+    >
+      <RouterProvider
+        router={createMemoryRouter([{ path: '*', element }], { initialEntries: ['/'] })}
+      />
+    </QueryClientProvider>,
+  );
+}
+describe('application integration', () => {
+  it('renders the championship landing action', () => {
+    renderRoute(<LandingPage />);
+    expect(screen.getByRole('heading', { level: 1, name: 'COLLEGE CUP' })).toBeInTheDocument();
+    expect(screen.getByText(/one campus · eight colleges/i)).toBeInTheDocument();
+    expect(screen.getByText('OWN THE MOMENT.')).toBeInTheDocument();
+    expect(screen.queryByText(/follow every match, every college/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /sign in/i })).toBeInTheDocument();
+    expect(screen.getAllByText(/replace with authorized event photo/i).length).toBeGreaterThan(0);
+  });
+  it('keeps the student dashboard sections in product order', () => {
+    renderRoute(<HomePage />);
+    const headings = screen
+      .getAllByRole('heading', { level: 2 })
+      .map((heading) => heading.textContent);
+    expect(headings.slice(0, 5)).toEqual([
+      'THE TABLE',
+      'HAPPENING NOW',
+      'NEXT UP',
+      'FROM THE SIDELINES',
+      'SHAW UPDATES',
+    ]);
+  });
+  it('loads mock event navigation', async () => {
+    renderRoute(<EventsPage />);
+    await waitFor(() => expect(screen.getAllByText(/DEMO/).length).toBeGreaterThan(1));
+    expect(screen.getAllByRole('link')).toHaveLength(18);
+  });
+});

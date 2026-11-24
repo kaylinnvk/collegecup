@@ -1,0 +1,87 @@
+/* WOFF2-only, locally bundled faces. No runtime font CDN requests. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('../../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('../../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('../../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('../../node_modules/@fontsource/kanit/files/kanit-latin-600-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('../../node_modules/@fontsource/kanit/files/kanit-latin-700-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Kanit';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 900;
+  src: url('../../node_modules/@fontsource/kanit/files/kanit-latin-900-italic.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Teko';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('../../node_modules/@fontsource/teko/files/teko-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Teko';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('../../node_modules/@fontsource/teko/files/teko-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../../node_modules/@fontsource/noto-sans-sc/files/noto-sans-sc-chinese-simplified-400-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('../../node_modules/@fontsource/noto-sans-sc/files/noto-sans-sc-chinese-simplified-700-normal.woff2')
+    format('woff2');
+}

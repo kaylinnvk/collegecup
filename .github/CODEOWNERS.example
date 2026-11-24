@@ -1,0 +1,7 @@
+# Copy to CODEOWNERS and replace placeholders with real GitHub usernames.
+/src/features/championship/ @person-a
+/src/features/events/ @person-b
+/src/features/student/ @person-c
+/supabase/migrations/ @person-a @person-b @person-c
+/src/components/ @person-a @person-b @person-c
+/src/data/contracts/ @person-a @person-b @person-c

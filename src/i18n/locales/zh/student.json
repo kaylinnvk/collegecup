@@ -1,0 +1,148 @@
+{
+  "landing": {
+    "eyebrow": "一所校园 · 八所书院",
+    "title": "COLLEGE CUP",
+    "tagline": "主宰这一刻。",
+    "heroImage": "授权锦标赛主视觉照片占位",
+    "season": "锦标赛赛季",
+    "scroll": "进入赛场",
+    "about": {
+      "eyebrow": "书院杯",
+      "title": "不止于比分。",
+      "body": "书院杯是校园体育的共同主场，将赛事、书院荣誉、赛程、排名和难忘时刻串联成清晰的锦标赛故事。",
+      "statsLabel": "书院杯概览",
+      "colleges": "所书院",
+      "campus": "座校园",
+      "moments": "无限时刻"
+    },
+    "colleges": {
+      "eyebrow": "认识书院",
+      "title": "八种身份，同一赛场。",
+      "body": "探索每所书院的资料并关注赛季进程。当前徽章为中性占位，并非官方书院标志。"
+    },
+    "competitions": {
+      "eyebrow": "精选赛事",
+      "title": "赛季从这里开始。",
+      "all": "探索赛程",
+      "items": {
+        "festival": {
+          "type": "综合赛事",
+          "title": "体育节",
+          "body": "跨越四十天的竞赛、协作与书院荣誉。",
+          "date": "春季 · 模拟条目"
+        },
+        "freshman": {
+          "type": "开季赛事",
+          "title": "新生杯",
+          "body": "新同学通过团队运动走进赛场，共创最初的校园记忆。",
+          "date": "秋季 · 模拟条目"
+        },
+        "basketball": {
+          "type": "联赛",
+          "title": "校园篮球",
+          "body": "查看赛程、临时直播比分、赛果与锦标赛积分。",
+          "date": "全赛季 · 模拟条目"
+        }
+      }
+    },
+    "highlights": {
+      "eyebrow": "体育高光",
+      "title": "值得铭记的时刻。",
+      "body": "发布前，这些明确标识的版式占位将替换为获得授权的活动照片。",
+      "track": { "title": "赛道能量", "caption": "体育节动态场面的宽幅编辑占位。" },
+      "court": { "title": "灯光之下", "caption": "用于已发布比赛回顾的场边照片占位。" },
+      "finish": { "title": "共同冲线", "caption": "用于经核实锦标赛时刻的庆祝照片占位。" }
+    },
+    "closing": {
+      "eyebrow": "你的书院正在等待",
+      "title": "关注整个赛季。",
+      "body": "登录查看书院个性化主页，或浏览公开锦标赛排名。"
+    }
+  },
+  "home": {
+    "eyebrow": "学生锦标赛主页",
+    "title": "赛场，一目了然。",
+    "description": "清晰、个性化地查看排名、赛程、高光与书院动态。",
+    "standings": {
+      "eyebrow": "当前书院排名",
+      "title": "积分榜",
+      "all": "完整排名",
+      "yourCollege": "你的书院",
+      "updated": "模拟数据 · 10 分钟前更新"
+    },
+    "live": {
+      "eyebrow": "正在进行",
+      "title": "此刻赛场",
+      "demoLive": "模拟直播",
+      "competition": "校园篮球 · 模拟赛程",
+      "division": "公开组",
+      "provisional": "临时比分",
+      "venue": "模拟体育馆",
+      "updated": "刚刚更新"
+    },
+    "upcoming": {
+      "eyebrow": "即将开始",
+      "title": "下一场",
+      "all": "完整赛程",
+      "demoFixture": "模拟赛程"
+    },
+    "moments": {
+      "eyebrow": "锦标赛时刻",
+      "title": "场边瞬间",
+      "placeholder": "版式占位 · 请替换为授权照片",
+      "items": {
+        "rally": { "title": "多拍回合", "caption": "用于已发布比赛瞬间的图库版式占位。" },
+        "finish": { "title": "跨越终点", "caption": "用于经核实活动回顾的图库版式占位。" }
+      }
+    },
+    "announcements": {
+      "eyebrow": "来自你的书院",
+      "title": "逸夫动态",
+      "pinned": "置顶模拟",
+      "update": "模拟更新",
+      "items": {
+        "welcome": {
+          "title": "欢迎来到 2026 模拟赛季",
+          "date": "2026 年 11 月 24 日",
+          "body": "此模拟通知用于展示个性化书院公告版式，并非逸夫书院官方公告。"
+        },
+        "training": {
+          "title": "开放训练信息占位",
+          "date": "2026 年 11 月 22 日",
+          "body": "获得授权的书院工作人员可在此发布经核实的训练与招募信息。"
+        },
+        "volunteer": {
+          "title": "志愿者招募占位",
+          "date": "2026 年 11 月 20 日",
+          "body": "未来发布的通知可引导学生参与经核实的赛事支持机会。"
+        }
+      }
+    }
+  },
+  "admin": {
+    "eyebrow": "管理门户",
+    "title": "掌控整个赛季。",
+    "description": "用于核实赛程、排名、时刻与权限管理的清晰操作入口。",
+    "quickActions": "管理快捷操作",
+    "securityTitle": "后端授权始终具有最终效力",
+    "securityBody": "此视觉界面不会授予任何权限。受保护的操作必须继续通过经测试的 RLS 策略与服务端函数执行。",
+    "actions": {
+      "fixtures": { "title": "赛程与赛果", "description": "管理赛程、状态与经核实的比分。" },
+      "standings": { "title": "排名与积分", "description": "审核已发布积分与带原因的更正。" },
+      "moments": { "title": "时刻与媒体", "description": "准备含来源的照片与已发布回顾。" },
+      "access": { "title": "用户与权限", "description": "审核书院归属与授权角色。" }
+    }
+  },
+  "routes": {
+    "home": "学生主页",
+    "login": "登录",
+    "register": "创建账户",
+    "onboarding": "学生引导",
+    "profile": "个人资料",
+    "impact": "我的贡献",
+    "adminStandings": "排名管理",
+    "adminMoments": "时刻管理",
+    "adminUsers": "用户与权限管理"
+  },
+  "stats": { "points": "个人积分", "events": "已参加活动", "hours": "志愿时数" }
+}

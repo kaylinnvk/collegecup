@@ -1,0 +1,10 @@
+{
+  "rankings": "College rankings",
+  "rankingsDescription": "Demo scores illustrate the contract; they are not official results.",
+  "colleges": "College profiles",
+  "achievement": "Achievement",
+  "participation": "Participation",
+  "score": "Championship score",
+  "routes": { "profile": "College profile" },
+  "normalization": "Achievement normalization remains a team decision."
+}
