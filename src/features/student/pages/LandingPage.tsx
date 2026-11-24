@@ -11,6 +11,7 @@ import {
   type PhotoItem,
 } from '@/components/motion/interactions';
 import { MotionReveal } from '@/components/motion';
+import { AmbientEnergyTrails } from '../components/AmbientEnergyTrails';
 import { ElectricTitle } from '../components/ElectricTitle';
 
 const competitions = [
@@ -45,7 +46,7 @@ export function LandingPage() {
   return (
     <main className="landing">
       <section className="campaign-hero" aria-labelledby="campaign-title">
-        <div className="campaign-hero__dither" aria-hidden="true" />
+        <AmbientEnergyTrails />
         <div className="campaign-hero__content">
           <div className="campaign-hero__copy">
             <p className="sports-kicker">{t('student:landing.eyebrow')}</p>

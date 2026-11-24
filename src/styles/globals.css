@@ -827,19 +827,42 @@ a {
   inset: 0;
   content: '';
   background:
-    radial-gradient(circle at 50% 46%, rgba(37, 99, 235, 0.2), transparent 38%), var(--color-navy);
+    radial-gradient(circle at 50% 46%, rgba(37, 99, 235, 0.12), transparent 42%), var(--color-navy);
 }
-.campaign-hero__dither {
+.campaign-hero__energy {
   position: absolute;
   z-index: -1;
-  inset: 8% -4%;
+  inset: 8% 0 3%;
+  width: 100%;
+  height: 89%;
+  overflow: visible;
   pointer-events: none;
-  opacity: 0.48;
-  background-image: radial-gradient(circle, rgba(96, 165, 250, 0.62) 0 1px, transparent 1.3px);
-  background-position: 0 0;
-  background-size: 7px 7px;
-  mask-image: radial-gradient(ellipse 64% 42% at 50% 48%, black 0 48%, transparent 78%);
-  animation: hero-dither 820ms steps(2, end) infinite;
+}
+.ambient-energy {
+  fill: none;
+  stroke: var(--color-amber);
+  stroke-dasharray: 0.12 0.055 0.025 0.79;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.1;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.28));
+  animation-play-state: paused;
+}
+.ambient-energy path:nth-child(2) {
+  stroke-width: 1.4;
+}
+.ambient-energy path:nth-child(3) {
+  stroke-width: 1;
+}
+.ambient-energy--phoenix {
+  animation: ambient-phoenix 9.5s ease-in-out infinite;
+}
+.ambient-energy--dragon {
+  animation: ambient-dragon 11.5s ease-in-out -4.2s infinite;
+}
+.campaign-hero__energy.is-running .ambient-energy {
+  animation-play-state: running;
 }
 .campaign-hero__content {
   width: min(1440px, 100%);
@@ -867,7 +890,7 @@ a {
   width: min(100%, 1380px);
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 14.4vw, 13rem);
+  font-size: clamp(2.8rem, 11.7vw, 10.5rem);
   font-style: italic;
   font-weight: 900;
   letter-spacing: var(--tracking-display);
@@ -882,6 +905,10 @@ a {
   transition:
     color 90ms linear,
     text-shadow 90ms linear;
+}
+.campaign-title.is-charged .campaign-title__text {
+  will-change: transform;
+  animation: charged-tension 640ms linear infinite;
 }
 .campaign-title.is-flashing .campaign-title__text {
   color: #fff;
@@ -916,13 +943,19 @@ a {
   stroke: #fff;
   stroke-width: 1.35;
 }
+.electric-title__arc--branch.electric-title__arc--glow {
+  stroke-width: 3.4;
+}
+.electric-title__arc--branch.electric-title__arc--core {
+  stroke-width: 0.95;
+}
 .campaign-hero__tagline {
-  margin: clamp(30px, 5vh, 56px) 0 0;
-  color: var(--color-slate-white);
+  margin: clamp(34px, 5vh, 58px) 0 0;
+  color: var(--color-amber);
   font-family: var(--font-heading);
-  font-size: clamp(0.9rem, 1.7vw, 1.18rem);
-  font-weight: 700;
-  letter-spacing: 0.32em;
+  font-size: clamp(1.1rem, 2.15vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: 0.25em;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -958,15 +991,64 @@ a {
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
-@keyframes hero-dither {
+@keyframes ambient-phoenix {
   0%,
   100% {
-    opacity: 0.4;
-    background-position: 0 0;
+    opacity: 0;
+    stroke-dashoffset: 0.9;
   }
-  50% {
-    opacity: 0.52;
-    background-position: 3px -2px;
+  8% {
+    opacity: 0.08;
+  }
+  15% {
+    opacity: 0.24;
+  }
+  27% {
+    opacity: 0.1;
+  }
+  36%,
+  92% {
+    opacity: 0;
+    stroke-dashoffset: -0.25;
+  }
+}
+@keyframes ambient-dragon {
+  0%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -0.2;
+  }
+  10% {
+    opacity: 0.07;
+  }
+  18% {
+    opacity: 0.2;
+  }
+  30% {
+    opacity: 0.08;
+  }
+  39%,
+  91% {
+    opacity: 0;
+    stroke-dashoffset: 0.92;
+  }
+}
+@keyframes charged-tension {
+  0%,
+  100% {
+    transform: perspective(900px) translate3d(0, 0, 0) rotateY(0deg) skewX(0deg);
+  }
+  13% {
+    transform: perspective(900px) translate3d(0.45px, -0.3px, 0) rotateY(0.08deg) skewX(-0.08deg);
+  }
+  31% {
+    transform: perspective(900px) translate3d(-0.35px, 0.18px, 0) rotateY(-0.1deg) skewX(0.12deg);
+  }
+  54% {
+    transform: perspective(900px) translate3d(0.22px, 0.35px, 0) rotateY(0.12deg) skewX(-0.05deg);
+  }
+  78% {
+    transform: perspective(900px) translate3d(-0.18px, -0.22px, 0) rotateY(-0.06deg) skewX(0.07deg);
   }
 }
 @keyframes electric-arc {
@@ -1640,7 +1722,7 @@ a {
 
 @media (max-width: 1000px) {
   .campaign-title {
-    font-size: clamp(3rem, 14.2vw, 8.6rem);
+    font-size: clamp(2.8rem, 11.8vw, 7.4rem);
   }
   .college-showcase {
     grid-template-columns: repeat(2, 1fr);
@@ -1761,7 +1843,7 @@ a {
 }
 @media (max-width: 460px) {
   .campaign-title {
-    font-size: clamp(2.85rem, 14vw, 4rem);
+    font-size: clamp(2.65rem, 12.2vw, 3.5rem);
   }
   .campaign-hero__actions,
   .campaign-hero__actions .magnetic,
@@ -1814,11 +1896,15 @@ a {
   .live-status i {
     animation: none;
   }
-  .campaign-hero__dither {
-    animation: none;
+  .campaign-hero__energy {
+    display: none;
   }
   .electric-title__arcs {
     display: none;
+  }
+  .campaign-title__text {
+    animation: none !important;
+    transform: none !important;
   }
   .college-showcase__item:nth-child(even),
   .photo-card:nth-child(2),

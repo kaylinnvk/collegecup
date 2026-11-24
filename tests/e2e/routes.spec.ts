@@ -47,17 +47,34 @@ test('campaign remains readable without horizontal overflow at target widths', a
   }
 });
 
-test('electric title stays fixed and lets arcs dissipate after hover', async ({ page }) => {
+test('electric title uses controlled charged motion and branching arcs', async ({ page }) => {
   await page.goto('/');
   const title = page.getByRole('heading', { name: 'COLLEGE CUP' });
   const before = await title.boundingBox();
 
   await title.hover();
   await expect(page.locator('.electric-title__arc--core').first()).toBeVisible();
+  await expect(
+    page.locator('.electric-title__arc--branch.electric-title__arc--core').first(),
+  ).toBeVisible();
+  await expect(title).toHaveClass(/is-charged/);
+  await expect(title.locator('.campaign-title__text')).toHaveCSS(
+    'animation-name',
+    'charged-tension',
+  );
   expect(await title.boundingBox()).toEqual(before);
 
   await page.mouse.move(0, 0);
   await expect(page.locator('.electric-title__arc--core')).toHaveCount(0, { timeout: 500 });
+  await expect(title).not.toHaveClass(/is-charged/);
+});
+
+test('ambient crest energy pauses when the hero is offscreen', async ({ page }) => {
+  await page.goto('/');
+  const energy = page.locator('.campaign-hero__energy');
+  await expect(energy).toHaveClass(/is-running/);
+  await page.locator('#highlights').scrollIntoViewIfNeeded();
+  await expect(energy).not.toHaveClass(/is-running/);
 });
 
 test('reduced motion preserves campaign content', async ({ page }) => {
@@ -66,7 +83,8 @@ test('reduced motion preserves campaign content', async ({ page }) => {
   await page.getByRole('heading', { name: 'COLLEGE CUP' }).hover();
   await page.waitForTimeout(200);
   await expect(page.locator('.electric-title__arc--core')).toHaveCount(0);
-  await expect(page.locator('.campaign-hero__dither')).toHaveCSS('animation-name', 'none');
+  await expect(page.getByRole('heading', { name: 'COLLEGE CUP' })).not.toHaveClass(/is-charged/);
+  await expect(page.locator('.campaign-hero__energy')).toHaveCSS('display', 'none');
   await page.locator('#highlights').scrollIntoViewIfNeeded();
   await expect(page.getByRole('heading', { name: 'MOMENTS THAT STAY.' })).toBeVisible();
 });

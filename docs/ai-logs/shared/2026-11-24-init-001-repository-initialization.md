@@ -208,3 +208,76 @@ The landing hero now matches the requested centered composition. “COLLEGE CUP�
 ### Branch/commit/PR
 
 Local `chore/initialization-electric-hero` branch; this log and the initialization work are included in the initial local commit. No push, deployment, or PR was performed.
+
+---
+
+## Initialization continuation: charged crest-energy hero refinement
+
+### Task/session ID
+
+init-004
+
+### Date
+
+2026-11-25 (Asia/Shanghai)
+
+### Developer and feature
+
+Shared initialization continuation; student landing-page hero and shared design documentation. Individual A/B/C attribution remains intentionally unassigned per the human’s initialization clarification.
+
+### AI tool/model
+
+OpenAI Codex; exact model identifier not exposed to the task.
+
+### Task objective
+
+Refine the current centered hero without changing its direction: restore a clean dark background, give the title more breathing room, strengthen the amber tagline, make hover electricity curved and branching with controlled charged motion, and add subtle crest-inspired ambient energy trails that pause offscreen.
+
+### Original prompt
+
+Keep the dark background, floating rounded navigation, centered hierarchy, eyebrow and calls to action. Reduce “COLLEGE CUP,” enlarge “OWN THE MOMENT.” in orange/gold, replace flat electrical strokes with ongoing curved, bent, jagged, branching arcs, and add subtle readable title motion on hover. Preserve abstract low-opacity amber phoenix/dragon energy trails behind the title, make them appear occasionally and dissolve, respect reduced motion, pause ambient effects offscreen, remain performant and responsive, and update DESIGN.md plus the AI collaboration log.
+
+### AI contribution
+
+Removed the dither layer and retained a clean navy field with a restrained central blue falloff. Reduced the responsive headline scale, enlarged the tagline and applied the established amber token, and preserved the centered hierarchy, floating navigation, actions, scroll cue, localization, and later landing sections. Reworked the electrical generator to produce quadratic curved main discharges with alternating bends and one or two irregular branch forks per burst. Added a sub-pixel charged-tension animation only while hovered. Added a feature-private ambient SVG with two abstract amber trail families, brief low-opacity visibility windows, document-visibility handling, and IntersectionObserver playback suspension when the hero leaves the viewport.
+
+### Alternatives considered
+
+Canvas was considered for both electricity and ambient trails, but SVG keeps the geometry responsive, independently styleable, accessible as hidden decoration, and inexpensive at this path count. Literal crest tracing was rejected; the shipped curves are original atmospheric gestures loosely evocative of a rising wing and a coil. React state was avoided for animation playback and arc generation: DOM classes, CSS keyframes, short-lived SVG groups, and one observer keep rendering work local.
+
+### Human feedback
+
+The human kept the centered direction but superseded the prior requirements for a dither field and a perfectly stationary title. The revised direction requires a clean dark field, controlled charged motion, more organic branching electricity, and abstract crest-inspired ambience.
+
+### Files changed
+
+- `src/features/student/components/ElectricTitle.tsx`: curved, bent main arcs; randomized branch forks; short-lived grouped cleanup.
+- `src/features/student/components/AmbientEnergyTrails.tsx`: abstract amber trail artwork with viewport/document/reduced-motion playback gating.
+- `src/features/student/pages/LandingPage.tsx`: replaced the dither layer with ambient energy trails.
+- `src/styles/globals.css`: clean dark background, smaller responsive title, prominent amber tagline, charged micro-motion, trail timing, and fallbacks.
+- `tests/e2e/routes.spec.ts`: charged motion, branching paths, offscreen pause, target-width overflow, and reduced-motion coverage.
+- `DESIGN.md`: superseding hero guidance for dark background, title movement, organic arcs, and abstract crest atmosphere.
+- `docs/ai-logs/shared/2026-11-24-init-001-repository-initialization.md`: this continuation record.
+
+### Errors and challenges
+
+The first strict typecheck required explicit guards for indexed random geometry points and an optional IntersectionObserver entry. The first integration test also exposed that JSDOM does not provide `matchMedia`; the ambient component now treats the API as optional outside full browsers while CSS continues to enforce reduced motion. After those corrections, lint, typecheck, and tests passed. The managed Playwright server again remained alive after all browser results were reported on Windows, matching the documented teardown issue; the runner was interrupted only after all six passes were captured.
+
+### Verification
+
+- `npm run lint`: passed with zero warnings.
+- `npm run typecheck`: passed under strict TypeScript after explicit geometry/environment guards.
+- `npm test`: 13/13 Vitest tests passed across four files.
+- Chromium visual inspection at 1440×1000 and 390×844: title scale has visibly more breathing room, amber tagline hierarchy is stronger, mobile horizontal overflow measured `0`, and the low-opacity ambient curves remain behind the headline.
+- Chromium interaction inspection: title animation computed as `charged-tension`; sampled hover contained three branch-core paths and curved quadratic path data; the semantic heading box stayed stable at `x: 30`, `y: 435.09375`, `width: 1380`, `height: 127.671875` while only the inner text moved.
+- Chromium performance behavior: ambient SVG entered the running state in view and removed it after the hero scrolled offscreen.
+- `npm run test:e2e`: 6/6 Chromium workers reported passed for navigation/localization, routes, five target widths, charged motion and branching arcs, offscreen ambient pause, and reduced motion.
+- `npm run check`: passed formatting, zero-warning lint, strict typecheck, 13/13 Vitest tests, final AI-log validation, and production build. CSS is 42.68 kB (9.77 kB gzip); JavaScript is 712.11 kB (226.42 kB gzip). The existing main-chunk size warning remains.
+
+### Outcome and next steps
+
+The hero retains its centered dark campaign direction while gaining clearer hierarchy and more dimensional energy. Electricity is now curved, irregular, and visibly branched; title motion is deliberately sub-pixel; and crest-inspired amber trails remain original, abstract, intermittent, and low-opacity. Reduced-motion and coarse-pointer users retain the complete static hierarchy, and ambient work stops offscreen. No literal university logo asset or official branding claim was introduced.
+
+### Branch/commit/PR
+
+Local `chore/initialization-electric-hero` branch; no push, deployment, or PR is authorized.

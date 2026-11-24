@@ -68,7 +68,7 @@ Use a 4/8px spacing system. Typical card padding: 24–32px; section spacing: 64
 
 | Component                      | Appearance                                                               | Interaction                                                                                        |
 | ------------------------------ | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| Hero                           | Oversized campaign title, layered arena-inspired graphics                | Interaction follows the page-specific specification; the public landing title remains stationary   |
+| Hero                           | Oversized campaign title, layered arena-inspired graphics                | Interaction follows the page-specific specification; landing motion stays subtle and readable       |
 | Navigation                     | Rounded capsule controls, spacious labels                                | Oversized floating menu panel slides and rotates into view, then settles; clear close control      |
 | Primary button                 | Electric-blue pill or chunky rounded rectangle; strong label             | Small lift on hover; physical press on click; optional arrow movement                              |
 | Secondary button               | Navy outline or slate-white surface                                      | Subtle fill, lift, or border change                                                                |
@@ -114,7 +114,7 @@ Use subtle overshoot, squash-and-stretch, and bounce for selected game-like elem
 
 A possible landing-page sequence (adapt to the actual application):
 
-1. **Opening scene:** oversized championship title, layered arena-inspired atmosphere, a prominent action, and a capsule navigation bar. The public landing-page title is the centered, stationary exception defined in section 15.
+1. **Opening scene:** oversized championship title, layered arena-inspired atmosphere, a prominent action, and a capsule navigation bar. The public landing-page title uses the controlled charged treatment defined in section 15.
 2. **Explore scene:** asymmetric, rounded feature cards enter like game objects; each card offers a clear destination.
 3. **Competition scene:** a clean scoreboard, schedule, bracket, or other relevant functional content framed by the same playful visual language.
 4. **Closing scene:** a bold championship-inspired panel with a clear next step.
@@ -216,11 +216,13 @@ Management pages retain the same tokens, font hierarchy and status language but 
 
 ## 15. Public landing hero and electric title
 
-The signed-out landing hero uses a centered, single-column composition with generous negative space. Keep the floating capsule navigation, centered calls to action, and animated code-native dither field. The hierarchy is “ONE CAMPUS · EIGHT COLLEGES,” the oversized “COLLEGE CUP” brand title in Kanit 900 Italic, then “OWN THE MOMENT.” No descriptive paragraph sits between the title and actions. The Chinese locale may translate the supporting lines, but “COLLEGE CUP” remains the stable brand title.
+The signed-out landing hero uses a centered, single-column composition with generous negative space and a clean dark navy field. Do not add a dither or dot texture. Keep the floating capsule navigation and centered calls to action. The hierarchy is “ONE CAMPUS · EIGHT COLLEGES,” the large—but breathing-room-conscious—“COLLEGE CUP” brand title in Kanit 900 Italic, then the larger amber “OWN THE MOMENT.” No descriptive paragraph sits between the title and actions. The Chinese locale may translate the supporting lines, but “COLLEGE CUP” remains the stable brand title.
 
-The title is always upright and perfectly stationary: no rotation, tilt, scale, translation, pointer tracking, directional entrance sweep, or gradient shimmer. On hover from a fine pointer, immediately create multiple short, independent, randomized SVG arcs around different parts of the typography. Each arc lasts approximately 75–175ms and uses a thin bright-white core with a restrained electric-blue halo. Continue producing arcs only while hovered; on leave, stop new arcs and allow existing ones to expire naturally. A single subtle brightness flash may mark activation, but the entire title must not pulse repeatedly.
+The title remains upright and readable, but fine-pointer hover gives it controlled charged motion: sub-pixel irregular jitter, tiny elastic skew, and very small perspective pulses. Avoid large tilt, obvious displacement, strong scaling, or any motion that destabilizes the hierarchy. Hover immediately creates multiple short, independent, randomized SVG discharges around different parts of the typography. Each 75–175ms discharge follows a curved, bent, irregular main path with one or two smaller branch forks, using a thin bright-white core and restrained electric-blue halo. Continue producing discharges only while hovered; on leave, stop new arcs and allow existing ones to expire naturally. A single subtle brightness flash may mark activation, but the entire title must not pulse repeatedly.
 
-Arcs must read as small electrical discharges rather than a continuous rectangular border. Avoid long perimeter traces, large lightning strikes, heavy blur, excessive glow, or effects that reduce legibility. Coarse pointers do not need a simulated hover effect because the interaction conveys no essential information. Reduced-motion mode disables the dither animation, brightness flash, and generated arcs while preserving the complete static title and layout.
+Arcs must read as organic electrical discharges rather than flat polylines or a continuous rectangular border. Avoid long perimeter traces, large lightning strikes, heavy blur, excessive glow, or effects that reduce legibility. Coarse pointers do not need a simulated hover effect because the interaction conveys no essential information.
+
+Behind the title, use occasional low-opacity amber energy trails loosely evocative of rising wings and a coiling creature from the CUHK-Shenzhen crest. These are abstract atmospheric curves, never a traced or literal logo. Their short visible windows dissolve into the dark background and must not compete with the headline. Pause their animation whenever the hero is outside the viewport or the document is hidden. Reduced-motion mode hides ambient trails and disables the title flash, charged motion, and generated arcs while preserving the complete static hierarchy.
 
 Interaction reference: https://codepen.io/OfigenusMaximus/pen/wvRKMoO — use only its crisp white/blue voltage character; do not copy its continuous perimeter paths, long dash sweep, or particle flight.
 
