@@ -10,6 +10,6 @@ for (const folder of ['person-a', 'person-b', 'person-c', 'shared'])
         content: await readFile(path.join(root, folder, name), 'utf8'),
       });
 entries.sort((a, b) => a.name.localeCompare(b.name));
-const report = `# Team AI Collaboration Report\n\nGenerated from individual source-of-truth logs. Do not edit directly.\n\n${entries.map((entry) => `---\n\n_Source: ${entry.name}_\n\n${entry.content}`).join('\n\n')}\n`;
+const report = `# Team AI Collaboration Report\n\nGenerated from concise daily source logs. Do not edit directly.\n\n${entries.map((entry) => `---\n\n_Source: ${entry.name}_\n\n${entry.content}`).join('\n\n')}\n`;
 await writeFile(path.join(root, 'TEAM_COLLABORATION_REPORT.md'), report);
 console.log(`Wrote ${entries.length} entries.`);

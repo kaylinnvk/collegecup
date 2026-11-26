@@ -1,31 +1,20 @@
-# AI collaboration log: <task>
+# AI collaboration log — <YYYY-MM-DD>
 
-## Task/session ID
+## Member and tools
 
-<unique ID>
-## Date
-<YYYY-MM-DD and timezone>
-## Developer and feature
-<A/B/C or actual shared participants; feature>
-## AI tool/model
-<known value or unknown>
-## Task objective
-<objective>
-## Original prompt
-<verbatim prompt or faithful summary>
-## AI contribution
-<approach, generated work, and meaningful decisions>
-## Alternatives considered
-<alternatives or none>
-## Human feedback
-<decisions, corrections, rejected suggestions, or none received>
-## Files changed
-<paths or pending>
-## Errors and challenges
-<failed approaches and challenges or none>
-## Verification
-<commands and actual results; never planned claims>
-## Outcome and next steps
-<outcome, limitations, next steps>
-## Branch/commit/PR
-<reference or not available>
+<A/B/C, or actual shared participants; AI tools/models used>
+
+## Main objectives
+
+- <objective and prompt/reference>
+
+## Work by feature or phase
+
+### <feature or phase>
+
+- **AI contribution:** <meaningful assistance and implementation/research>
+- **Human contribution and decisions:** <feedback, direction, approval, or unknown>
+- **Iterations and lessons:** <rejected alternative, debugging discovery, or none>
+- **Outcome:** <result and artifacts/files>
+- **Verification:** <actual command, review, or result; never planned claims>
+- **Remaining issues / references:** <limitations, task IDs, commits, PRs, artifacts>
