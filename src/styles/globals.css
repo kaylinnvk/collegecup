@@ -5449,12 +5449,12 @@ html[lang^='zh'] .navbar--design-system .nav-links > a {
 }
 .campaign-hero__tagline {
   margin-top: clamp(16px, 2.4vh, 24px);
-  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  font-size: clamp(1rem, 2.3vw, 2rem);
   letter-spacing: 0.18em;
   animation: campaign-content-reveal 460ms 440ms var(--ease-out) both;
 }
 .campaign-hero__actions {
-  margin-top: clamp(20px, 3vh, 30px);
+  margin-top: clamp(20px, 4vh, 50px);
   animation: campaign-content-reveal 480ms 530ms var(--ease-out) both;
 }
 @keyframes campaign-content-reveal {
