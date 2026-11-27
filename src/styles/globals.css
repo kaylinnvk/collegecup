@@ -5430,7 +5430,7 @@ html[lang^='zh'] .navbar--campaign .nav-links > a {
 }
 .campaign-hero__tagline {
   margin-top: clamp(16px, 2.4vh, 24px);
-  font-size: clamp(0.8rem, 1.1vw, 0.98rem);
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
   letter-spacing: 0.18em;
   animation: campaign-content-reveal 460ms 440ms var(--ease-out) both;
 }
