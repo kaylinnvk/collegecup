@@ -6,7 +6,7 @@ test('navigates between foundation routes and switches language', async ({ page 
   await expect(page).toHaveURL(/\/login$/);
   await page.goto('/events');
   await expect(page.getByRole('heading', { name: 'Events' })).toBeVisible();
-  await page.getByRole('button', { name: '切换到中文' }).click();
+  await page.getByRole('button', { name: '中', exact: true }).click();
   await expect(page.getByRole('heading', { name: '活动', exact: true })).toBeVisible();
 });
 
@@ -17,7 +17,7 @@ test('Chinese locale preserves Latin brand and score font roles', async ({ page 
   const titleFontBefore = await title.evaluate((element) => getComputedStyle(element).fontFamily);
   const brandFontBefore = await brand.evaluate((element) => getComputedStyle(element).fontFamily);
 
-  await page.getByRole('button', { name: '切换到中文' }).click();
+  await page.getByRole('button', { name: '中', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh');
   await page.evaluate(() => document.fonts.ready);
   await expect(title).toBeVisible();

@@ -5061,6 +5061,83 @@ html {
   gap: clamp(16px, 1.5vw, 24px);
 }
 
+/* The campaign's active surface is one measured, athletic tab rather than a
+   per-link underline, so it can travel cleanly as scroll-spy changes state. */
+.navbar--campaign .nav-links {
+  position: relative;
+  isolation: isolate;
+}
+.navbar--campaign .nav-links > a {
+  z-index: 1;
+  padding: 10px 5px;
+  color: var(--color-slate-white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+html[lang='en'] .navbar--campaign .nav-links > a {
+  text-transform: uppercase;
+}
+html[lang^='zh'] .navbar--campaign .nav-links > a {
+  letter-spacing: 0.02em;
+}
+.navbar--campaign .nav-links > a::after {
+  display: none;
+}
+.navbar--campaign .nav-links > a:not(.active):hover {
+  color: var(--color-amber);
+}
+.navbar--campaign .nav-links > a.active {
+  color: var(--color-navy);
+}
+.campaign-nav-indicator {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 0;
+  width: var(--campaign-indicator-width, 0);
+  height: 36px;
+  background: var(--color-amber);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(var(--campaign-indicator-x, 0), -50%) skewX(-14deg);
+  transition:
+    width 300ms var(--ease-out),
+    transform 300ms var(--ease-out),
+    opacity 120ms linear;
+}
+.language-switcher {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #cbd5e1;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.language-switcher__option {
+  min-width: 24px;
+  min-height: 42px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+}
+.language-switcher__option:hover {
+  color: var(--color-amber);
+}
+.language-switcher__option.is-active {
+  color: var(--color-amber);
+}
+.language-switcher__separator {
+  color: rgba(203, 213, 225, 0.68);
+  font-weight: 700;
+}
+
 /* Public campaign scenes */
 .campaign-hero {
   min-height: max(680px, 100svh);
@@ -5310,8 +5387,35 @@ html {
   .nav-close {
     color: var(--color-slate-white);
   }
+  .navbar--campaign .campaign-nav-indicator {
+    display: none;
+  }
+  .navbar--campaign .nav-links > a.active {
+    color: var(--color-navy);
+  }
+  .navbar--campaign .nav-links > a.active::before {
+    position: absolute;
+    z-index: -1;
+    inset: 4px -6px;
+    background: var(--color-amber);
+    content: '';
+    transform: skewX(-14deg);
+  }
+  .language-switcher {
+    min-height: 38px;
+    font-size: 0.82rem;
+  }
+  .language-switcher__option {
+    min-height: 38px;
+  }
   .navbar--menu-open .nav-utilities {
     border-top-color: rgba(241, 245, 249, 0.16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campaign-nav-indicator {
+    transition: none;
   }
 }
 
