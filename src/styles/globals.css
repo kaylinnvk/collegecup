@@ -5488,6 +5488,17 @@ html[lang^='zh'] .campaign-hero .sports-kicker {
   line-height: 1.45;
   text-transform: none;
 }
+
+/* Give the closing call-to-action enough room to read as separate beats. */
+.closing-scene__content > .sports-kicker {
+  margin-bottom: clamp(24px, 3.2vh, 36px);
+}
+.closing-scene h2 {
+  margin-bottom: clamp(30px, 4vh, 44px);
+}
+.closing-scene h2 + p {
+  margin-bottom: clamp(34px, 5vh, 52px);
+}
 html[lang^='zh'] .about-copy > p,
 html[lang^='zh'] .editorial-heading > p,
 html[lang^='zh'] .competition-card p,
