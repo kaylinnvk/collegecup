@@ -90,6 +90,8 @@ Use a 4/8px spacing system. Typical card padding: 24–32px; section spacing: 64
 | Modal / drawer                 | Large rounded panel                                                      | Slide/scale with restrained spring settling; focus management and Escape support                   |
 | Loading / empty / error states | Friendly concise copy and simple graphical motifs                        | Useful feedback; non-blocking animation; clear recovery actions                                    |
 
+Shared text actions use a 12â€“15 degree forward-slanted parallelogram background and outline layer, while labels and icons remain upright. Centralize the slant, fill, border, text, spacing, state, and focus tokens in the shared Button primitive. Primary is electric blue with slate-white type, secondary is transparent with a surface-appropriate outline, ghost receives restrained angular hover feedback, destructive is saturated red with white type, and accent is amber with navy type. Keep icon-only buttons, inputs, selectors, checkboxes, radio controls, switches, cards, and dialogs in their existing rounded geometry. Disabled and loading actions retain the same silhouette; reduced-motion users receive the same states without nonessential transition movement.
+
 Only implement patterns relevant to actual product functionality. Do not invent features just to fit the aesthetic.
 
 ### Public navbar behavior

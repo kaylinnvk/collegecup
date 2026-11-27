@@ -158,7 +158,7 @@ export function AppShell() {
         <div className="nav-utilities">
           <LanguageSwitcher />
           {isCampaign && (
-            <NavLink className="nav-sign-in" to="/login" onClick={() => setOpen(false)}>
+            <NavLink className="button button--primary nav-sign-in" to="/login" onClick={() => setOpen(false)}>
               {t('actions.signIn')} <ArrowRight aria-hidden="true" />
             </NavLink>
           )}
@@ -166,7 +166,7 @@ export function AppShell() {
         <Button
           ref={menuButtonRef}
           className="nav-menu"
-          variant="secondary"
+          variant="icon"
           onClick={() => setOpen(true)}
           aria-label={t('actions.menu')}
           aria-expanded={open}

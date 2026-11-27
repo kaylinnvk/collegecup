@@ -21,7 +21,7 @@ export { SegmentedControl } from './segmented-control';
 export { Select, type SelectOption, type SelectProps } from './select';
 export { Switch } from './switch';
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive' | 'icon';
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive' | 'accent' | 'icon';
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   loading?: boolean;

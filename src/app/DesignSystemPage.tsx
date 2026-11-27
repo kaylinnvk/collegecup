@@ -204,10 +204,12 @@ export function DesignSystemPage() {
               <Button variant="secondary">Secondary</Button>
               <Button variant="ghost">Ghost</Button>
               <Button variant="destructive">Destructive</Button>
+              <Button variant="accent">Accent</Button>
               <Button variant="icon" aria-label="More actions">
                 <MoreHorizontal />
               </Button>
               <Button loading>Loading</Button>
+              <Button disabled>Disabled</Button>
             </div>
           </ControlGroup>
           <ControlGroup title="Text inputs and search">
