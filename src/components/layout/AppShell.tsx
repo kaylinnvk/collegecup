@@ -112,7 +112,7 @@ export function AppShell() {
         className={`navbar${isCampaign ? ' navbar--campaign' : ''}${isDesignSystem ? ' navbar--design-system' : ''}${!isCampaign || isCompact ? ' navbar--compact' : ''}${open ? ' navbar--menu-open' : ''}`}
       >
         <NavLink to="/" className="brand" aria-label="College Cup home">
-          <span>CC</span>
+          <img className="brand__icon" src="/images/logo/icon.png" alt="" />
           <strong>
             College Cup<small>书院杯</small>
           </strong>
@@ -184,9 +184,12 @@ export function Footer() {
   const { t } = useTranslation('common');
   return (
     <footer className="footer">
-      <div>
-        <strong>College Cup · 书院杯</strong>
-        <p>{t('footer.prototype')}</p>
+      <div className="footer__brand">
+        <img className="footer__icon" src="/images/logo/icon.png" alt="" />
+        <div>
+          <strong>College Cup · 书院杯</strong>
+          <p>{t('footer.prototype')}</p>
+        </div>
       </div>
       <NavLink to="/dev/design-system">{t('footer.designSystem')}</NavLink>
     </footer>
