@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui';
-import { DemoNotice } from '@/components/shared';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 const appNav = [
@@ -73,7 +72,6 @@ export function AppShell() {
 
   return (
     <div className="app-shell">
-      <DemoNotice />
       <header
         className={`navbar${isCampaign ? ' navbar--campaign' : ''}${!isCampaign || isCompact ? ' navbar--compact' : ''}${open ? ' navbar--menu-open' : ''}`}
       >

@@ -179,6 +179,9 @@ export function DesignSystemPage() {
           <p className="ds-chinese-heading" lang="zh">
             书院杯，热血开赛
           </p>
+          <p className="ds-locale-note" lang="zh">
+            中文展示字使用 Noto Sans SC 900、竖直字形、更宽松的行高与自然字间距。
+          </p>
           <p>
             Inter regular body copy stays upright and readable at 16px; controls retain a 44px
             minimum target.

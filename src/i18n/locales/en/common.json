@@ -21,8 +21,7 @@
   },
   "demo": {
     "role": "Demo role",
-    "data": "SIMULATED DATA",
-    "notice": "All visible content is simulated and is not official university information."
+    "data": "SIMULATED DATA"
   },
   "roles": { "student": "Student", "organizer": "Organizer", "administrator": "Administrator" },
   "status": { "approved": "Approved", "pending": "Pending", "draft": "Draft" },

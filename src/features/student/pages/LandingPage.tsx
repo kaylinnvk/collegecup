@@ -110,8 +110,8 @@ export function LandingPage() {
                   </span>
                   <CollegeEmblem college={college} size="lg" />
                   <span>
-                    <strong>{college.nameEn}</strong>
-                    <small>{college.nameZh}</small>
+                    <strong lang="en">{college.nameEn}</strong>
+                    <small lang="zh">{college.nameZh}</small>
                   </span>
                   <ArrowRight className="arrow-up-right" aria-hidden="true" />
                 </Link>

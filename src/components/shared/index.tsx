@@ -73,14 +73,6 @@ export function CollegeEmblem({
     </span>
   );
 }
-export function DemoNotice() {
-  return (
-    <div className="demo-notice" role="note">
-      SIMULATED DATA · 非官方模拟数据
-    </div>
-  );
-}
-
 export function CollegeIdentityCard({
   college,
   rank,
@@ -102,8 +94,8 @@ export function CollegeIdentityCard({
       <CollegeLogo college={college} className="college-identity-card__logo" />
       <div className="college-identity-card__identity">
         {rank && <span className="college-identity-card__rank">#{rank}</span>}
-        <h3>{college.nameEn}</h3>
-        <p>{college.nameZh}</p>
+        <h3 lang="en">{college.nameEn}</h3>
+        <p lang="zh">{college.nameZh}</p>
       </div>
       {points !== undefined && <strong className="college-identity-card__points"><span>{points}</span><small>PTS</small></strong>}
     </article>
@@ -117,7 +109,7 @@ export function StandingsTable({ rankings }: { rankings: Ranking[] }) {
         <li key={ranking.college.id}>
           <span className="standings-list__rank">{ranking.rank ?? '—'}</span>
           <CollegeLogo college={ranking.college} className="standings-list__logo" />
-          <strong>{ranking.college.nameEn}</strong>
+          <strong lang="en">{ranking.college.nameEn}</strong>
           <span className="standings-list__points">{ranking.championshipScore ?? '—'} <small>PTS</small></span>
         </li>
       ))}

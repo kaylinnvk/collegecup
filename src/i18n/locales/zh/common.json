@@ -21,8 +21,7 @@
   },
   "demo": {
     "role": "模拟角色",
-    "data": "模拟数据",
-    "notice": "所有可见内容均为模拟数据，并非大学官方信息。"
+    "data": "模拟数据"
   },
   "roles": { "student": "学生", "organizer": "组织者", "administrator": "管理员" },
   "status": { "approved": "已批准", "pending": "待审批", "draft": "草稿" },
