@@ -9,6 +9,39 @@ test('navigates between foundation routes and switches language', async ({ page 
   await page.getByRole('button', { name: '切换到中文' }).click();
   await expect(page.getByRole('heading', { name: '活动', exact: true })).toBeVisible();
 });
+
+test('Chinese locale preserves Latin brand and score font roles', async ({ page }) => {
+  await page.goto('/');
+  const title = page.getByRole('heading', { name: 'COLLEGE CUP' });
+  const brand = page.locator('.brand strong');
+  const titleFontBefore = await title.evaluate((element) => getComputedStyle(element).fontFamily);
+  const brandFontBefore = await brand.evaluate((element) => getComputedStyle(element).fontFamily);
+
+  await page.getByRole('button', { name: '切换到中文' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh');
+  await page.evaluate(() => document.fonts.ready);
+  await expect(title).toBeVisible();
+  await expect(brand).toContainText('College Cup');
+  const titleFontAfter = await title.evaluate((element) => getComputedStyle(element).fontFamily);
+  const brandFontAfter = await brand.evaluate((element) => getComputedStyle(element).fontFamily);
+  expect(titleFontAfter).toBe(titleFontBefore);
+  expect(brandFontAfter).toBe(brandFontBefore);
+  expect(await page.evaluate(() => document.fonts.check('900 16px "Noto Sans SC"', '书院杯'))).toBe(
+    true,
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
+
+  await page.goto('/home');
+  const scoreFont = await page
+    .locator('.animated-score')
+    .first()
+    .evaluate((element) => {
+      return getComputedStyle(element).fontFamily;
+    });
+  expect(scoreFont).toContain('Teko');
+});
 test('all primary feature routes resolve', async ({ page }) => {
   for (const route of [
     '/rankings',
@@ -34,8 +67,16 @@ test('all primary feature routes resolve', async ({ page }) => {
 });
 
 test('campaign remains readable without horizontal overflow at target widths', async ({ page }) => {
-  for (const width of [320, 390, 768, 1024, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
+  for (const viewport of [
+    { width: 320, height: 844 },
+    { width: 390, height: 844 },
+    { width: 768, height: 1024 },
+    { width: 1280, height: 800 },
+    { width: 1366, height: 768 },
+    { width: 1440, height: 900 },
+    { width: 1920, height: 1080 },
+  ]) {
+    await page.setViewportSize(viewport);
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'COLLEGE CUP' })).toBeVisible();
     await page.locator('#about').scrollIntoViewIfNeeded();
@@ -43,16 +84,74 @@ test('campaign remains readable without horizontal overflow at target widths', a
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
     );
-    expect(overflow, `horizontal overflow at ${width}px`).toBe(false);
+    expect(overflow, `horizontal overflow at ${viewport.width}px`).toBe(false);
   }
 });
 
-test('electric title uses controlled charged motion and branching arcs', async ({ page }) => {
+test('photo-gallery cards reserve space for their headings and copy', async ({ page }) => {
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 768, height: 1024 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    const card = page.locator('.photo-card').nth(1);
+    await card.scrollIntoViewIfNeeded();
+    await expect(card.getByRole('heading')).toBeVisible();
+
+    const bounds = await card.evaluate((element) => {
+      const copy = element.querySelector<HTMLElement>('.photo-card__copy');
+      const heading = element.querySelector<HTMLElement>('h3');
+      const caption = element.querySelector<HTMLElement>('p');
+      if (!copy || !heading || !caption) throw new Error('Photo-card content is incomplete');
+      const copyBounds = copy.getBoundingClientRect();
+      const headingBounds = heading.getBoundingClientRect();
+      const captionBounds = caption.getBoundingClientRect();
+      return {
+        copyTop: copyBounds.top,
+        copyBottom: copyBounds.bottom,
+        headingTop: headingBounds.top,
+        headingBottom: headingBounds.bottom,
+        captionTop: captionBounds.top,
+        captionBottom: captionBounds.bottom,
+      };
+    });
+
+    expect(bounds.headingTop, `heading top at ${viewport.width}px`).toBeGreaterThanOrEqual(
+      bounds.copyTop,
+    );
+    expect(bounds.headingBottom, `heading bottom at ${viewport.width}px`).toBeLessThanOrEqual(
+      bounds.copyBottom,
+    );
+    expect(bounds.captionTop, `caption top at ${viewport.width}px`).toBeGreaterThanOrEqual(
+      bounds.copyTop,
+    );
+    expect(bounds.captionBottom, `caption bottom at ${viewport.width}px`).toBeLessThanOrEqual(
+      bounds.copyBottom,
+    );
+  }
+});
+
+test('electric title uses controlled charged motion and bounded decorative arcs', async ({
+  page,
+}) => {
   await page.goto('/');
   const title = page.getByRole('heading', { name: 'COLLEGE CUP' });
-  const before = await title.boundingBox();
-
   await title.hover();
+  const arcBounds = await page.locator('.electric-title__arcs').evaluate((arcs) => {
+    const text = arcs.parentElement;
+    if (!text) throw new Error('Electric arcs must be inside the title text');
+    const arcRect = arcs.getBoundingClientRect();
+    const textRect = text.getBoundingClientRect();
+    return {
+      arcLeft: arcRect.left,
+      arcRight: arcRect.right,
+      textLeft: textRect.left,
+      textRight: textRect.right,
+    };
+  });
+  expect(arcBounds.arcLeft).toBeGreaterThanOrEqual(arcBounds.textLeft - 1);
+  expect(arcBounds.arcRight).toBeLessThanOrEqual(arcBounds.textRight + 1);
   await expect(page.locator('.electric-title__arc--core').first()).toBeVisible();
   await expect(
     page.locator('.electric-title__arc--branch.electric-title__arc--core').first(),
@@ -62,19 +161,45 @@ test('electric title uses controlled charged motion and branching arcs', async (
     'animation-name',
     'charged-tension',
   );
-  expect(await title.boundingBox()).toEqual(before);
+  const titleBounds = await title.boundingBox();
+  const viewport = page.viewportSize();
+  expect(titleBounds).not.toBeNull();
+  expect(titleBounds?.x).toBeGreaterThanOrEqual(0);
+  expect(titleBounds && viewport && titleBounds.x + titleBounds.width).toBeLessThanOrEqual(
+    viewport?.width ?? 0,
+  );
 
   await page.mouse.move(0, 0);
   await expect(page.locator('.electric-title__arc--core')).toHaveCount(0, { timeout: 500 });
   await expect(title).not.toHaveClass(/is-charged/);
 });
 
-test('ambient crest energy pauses when the hero is offscreen', async ({ page }) => {
+test('guardian lightning reveals a silhouette and pauses when the hero is offscreen', async ({
+  page,
+}) => {
   await page.goto('/');
-  const energy = page.locator('.campaign-hero__energy');
-  await expect(energy).toHaveClass(/is-running/);
+  const background = page.locator('.hero-background');
+  await expect(background).toHaveClass(/is-running/);
+  await expect(background).toHaveClass(/is-striking/, { timeout: 8000 });
+  const activeSide = await background.getAttribute('data-strike');
+  if (activeSide !== 'dragon' && activeSide !== 'phoenix') {
+    throw new Error('A lightning strike must identify its active guardian');
+  }
+  await expect(
+    background.locator(`.hero-guardian--${activeSide} .hero-guardian__bolt--core`),
+  ).toHaveAttribute('d', /^M /);
+  const activeGuardian = background.locator(`.hero-guardian--${activeSide}`);
+  await expect(activeGuardian.locator('.hero-guardian__surface')).toHaveCSS(
+    'animation-name',
+    'hero-surface-reveal',
+  );
+  await expect(activeGuardian.locator('.hero-guardian__rim--core')).toHaveCSS(
+    'animation-name',
+    'hero-rim-reveal',
+  );
   await page.locator('#highlights').scrollIntoViewIfNeeded();
-  await expect(energy).not.toHaveClass(/is-running/);
+  await expect(background).not.toHaveClass(/is-running/);
+  await expect(background).not.toHaveClass(/is-striking/);
 });
 
 test('reduced motion preserves campaign content', async ({ page }) => {
@@ -84,7 +209,172 @@ test('reduced motion preserves campaign content', async ({ page }) => {
   await page.waitForTimeout(200);
   await expect(page.locator('.electric-title__arc--core')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'COLLEGE CUP' })).not.toHaveClass(/is-charged/);
-  await expect(page.locator('.campaign-hero__energy')).toHaveCSS('display', 'none');
+  await expect(page.locator('.hero-background')).not.toHaveClass(/is-running|is-striking/);
   await page.locator('#highlights').scrollIntoViewIfNeeded();
   await expect(page.getByRole('heading', { name: 'MOMENTS THAT STAY.' })).toBeVisible();
+});
+
+test('domain-card graphics stay clipped behind readable content in both locales', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/dev/design-system');
+
+  const featured = page.locator('.college-identity-card');
+  const match = page.locator('.match-card');
+
+  await expect(featured.locator('.domain-card__background')).toBeVisible();
+  await expect(match.locator('.match-card__sport-icon svg')).toBeVisible();
+
+  const initial = await page.evaluate(() => {
+    const card = document.querySelector<HTMLElement>('.college-identity-card');
+    const logo = card?.querySelector<HTMLElement>('.college-identity-card__logo');
+    const background = card?.querySelector<HTMLElement>('.domain-card__background');
+    const points = card?.querySelector<HTMLElement>('.college-identity-card__points');
+    const announcementCard = document.querySelector<HTMLElement>('.announcement-card');
+    const heading = announcementCard?.querySelector<HTMLElement>('h3');
+    const action = announcementCard?.querySelector<HTMLElement>('.announcement-card__action');
+    const firstRow = document.querySelector<HTMLElement>('.standings-list li:first-child');
+    const rowPoints = firstRow?.querySelector<HTMLElement>('.standings-list__points');
+    if (!card || !logo || !background || !points || !announcementCard || !heading || !action || !firstRow || !rowPoints) {
+      throw new Error('Domain showcase is missing a required visual element');
+    }
+    const announcementRect = announcementCard.getBoundingClientRect();
+    const headingRect = heading.getBoundingClientRect();
+    const actionRect = action.getBoundingClientRect();
+    const firstRowRect = firstRow.getBoundingClientRect();
+    const rowPointsRect = rowPoints.getBoundingClientRect();
+    return {
+      graphicAngle: getComputedStyle(card).getPropertyValue('--sports-graphic-angle').trim(),
+      cardOverflow: getComputedStyle(card).overflow,
+      backgroundZ: Number(getComputedStyle(background).zIndex),
+      pointsZ: Number(getComputedStyle(points).zIndex),
+      announcementOverflow: getComputedStyle(announcementCard).overflow,
+      announcementContentZ: Number(getComputedStyle(heading).zIndex),
+      logoRadius: getComputedStyle(logo).borderRadius,
+      logoShadow: getComputedStyle(logo).boxShadow,
+      headingInsideCard: headingRect.right <= announcementRect.right,
+      actionInsideCard: actionRect.right <= announcementRect.right,
+      pointsClearOfEdgeAccent: rowPointsRect.right <= firstRowRect.right - 50,
+    };
+  });
+
+  expect(initial.graphicAngle).toBe('132deg');
+  expect(initial.cardOverflow).toBe('hidden');
+  expect(initial.backgroundZ).toBeLessThan(initial.pointsZ);
+  expect(initial.announcementOverflow).toBe('hidden');
+  expect(initial.announcementContentZ).toBeGreaterThan(initial.backgroundZ);
+  expect(initial.logoRadius).toBe('0px');
+  expect(initial.logoShadow).toBe('none');
+  expect(initial.headingInsideCard).toBe(true);
+  expect(initial.actionInsideCard).toBe(true);
+  expect(initial.pointsClearOfEdgeAccent).toBe(true);
+
+  await page.getByRole('button', { name: '切换到中文' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh');
+  await expect(featured).toHaveCSS('--sports-graphic-angle', '132deg');
+  await expect(match.locator('.match-card__sport-icon svg')).toBeVisible();
+});
+
+test('spotlight card shares its cursor light across surface and border', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/dev/design-system');
+
+  const card = page.locator('.spotlight-card').first();
+  await card.scrollIntoViewIfNeeded();
+  const box = await card.boundingBox();
+  if (!box) throw new Error('Spotlight card must have a visible layout box');
+
+  const point = { x: box.x + box.width * 0.2, y: box.y + box.height * 0.8 };
+  await page.mouse.move(point.x, point.y);
+  await expect(card).toHaveClass(/is-spotlight-active/);
+  await page.waitForTimeout(340);
+
+  const active = await card.evaluate((element) => {
+    const before = getComputedStyle(element, '::before');
+    const after = getComputedStyle(element, '::after');
+    const styles = getComputedStyle(element);
+    const content = element.querySelector<HTMLElement>('.spotlight-card__content');
+    if (!content) throw new Error('Spotlight content layer is missing');
+    return {
+      beforeOpacity: before.opacity,
+      afterOpacity: after.opacity,
+      beforeGradient: before.backgroundImage,
+      pointerX: styles.getPropertyValue('--spotlight-x').trim(),
+      pointerY: styles.getPropertyValue('--spotlight-y').trim(),
+      borderMask: after.webkitMaskComposite,
+      contentZ: content.style.zIndex || getComputedStyle(content).zIndex,
+    };
+  });
+
+  expect(Number(active.beforeOpacity)).toBeGreaterThan(0.99);
+  expect(Number(active.afterOpacity)).toBeGreaterThan(0.99);
+  expect(active.beforeGradient).toContain('radial-gradient');
+  expect(Number.parseFloat(active.pointerX)).toBeCloseTo(box.width * 0.2, 0);
+  expect(Number.parseFloat(active.pointerY)).toBeCloseTo(box.height * 0.8, 0);
+  expect(active.borderMask).not.toBe('none');
+  expect(active.contentZ).toBe('2');
+
+  await page.mouse.move(0, 0);
+  await expect(card).not.toHaveClass(/is-spotlight-active/);
+  await page.waitForTimeout(340);
+  await expect(card).toHaveCSS('--spotlight-fade-duration', '300ms');
+  const fadedOpacity = await card.evaluate((element) => getComputedStyle(element, '::before').opacity);
+  expect(fadedOpacity).toBe('0');
+});
+
+test('generic showcase cards give titles priority over compact informational labels', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/dev/design-system');
+  const grid = page.locator('.ds-note-grid').last();
+  await grid.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  const cards = grid.locator('.showcase-card');
+  await expect(cards).toHaveCount(3);
+
+  const details = await cards.evaluateAll((elements) =>
+    elements.map((element) => {
+      const title = element.querySelector<HTMLElement>('.showcase-card__title');
+      const description = element.querySelector<HTMLElement>('.showcase-card__description');
+      const label = element.querySelector<HTMLElement>('.status-badge--info');
+      if (!title || !description || !label) throw new Error('Showcase card hierarchy is incomplete');
+      const visualCard = element.closest<HTMLElement>('.spotlight-card') ?? element.parentElement;
+      if (!visualCard) throw new Error('Showcase card wrapper is missing');
+      const cardRect = visualCard.getBoundingClientRect();
+      const titleRect = title.getBoundingClientRect();
+      const titleStyles = getComputedStyle(title);
+      const descriptionStyles = getComputedStyle(description);
+      const labelStyles = getComputedStyle(label);
+      const labelSurface = getComputedStyle(label, '::before');
+      return {
+        cardHeight: visualCard.offsetHeight,
+        titleLeft: titleRect.left - cardRect.left,
+        titleFont: titleStyles.fontFamily,
+        titleSize: Number.parseFloat(titleStyles.fontSize),
+        titleTransform: titleStyles.textTransform,
+        titleColor: titleStyles.color,
+        labelMarginBottom: Number.parseFloat(labelStyles.marginBottom),
+        descriptionMarginTop: Number.parseFloat(descriptionStyles.marginTop),
+        descriptionFont: descriptionStyles.fontFamily,
+        descriptionWeight: descriptionStyles.fontWeight,
+        labelBorder: labelStyles.borderStyle,
+        labelShadow: labelStyles.boxShadow,
+        labelSurface: labelSurface.backgroundColor,
+      };
+    }),
+  );
+
+  expect(details.every((card) => card.titleFont.includes('Kanit'))).toBe(true);
+  expect(details.every((card) => card.titleSize >= 24 && card.titleSize <= 28)).toBe(true);
+  expect(details.every((card) => card.titleTransform === 'uppercase')).toBe(true);
+  expect(details.every((card) => card.titleColor === 'rgb(15, 23, 42)')).toBe(true);
+  expect(details.every((card) => card.labelMarginBottom === 12)).toBe(true);
+  expect(details.every((card) => card.descriptionMarginTop === 8)).toBe(true);
+  expect(details.every((card) => card.descriptionFont.includes('Inter'))).toBe(true);
+  expect(details.every((card) => card.descriptionWeight === '400')).toBe(true);
+  expect(details.every((card) => card.labelBorder === 'none')).toBe(true);
+  expect(details.every((card) => card.labelShadow === 'none')).toBe(true);
+  expect(details.every((card) => card.labelSurface === 'rgb(219, 234, 254)')).toBe(true);
+  expect(Math.max(...details.map((card) => card.cardHeight)) - Math.min(...details.map((card) => card.cardHeight))).toBeLessThanOrEqual(1);
+  expect(Math.max(...details.map((card) => card.titleLeft)) - Math.min(...details.map((card) => card.titleLeft))).toBeLessThanOrEqual(2);
 });

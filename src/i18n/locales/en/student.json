@@ -1,11 +1,10 @@
 {
   "landing": {
-    "eyebrow": "One campus · Eight colleges",
+    "eyebrow": "CUHK-Shenzhen 2026/2027",
     "title": "COLLEGE CUP",
     "tagline": "OWN THE MOMENT.",
     "heroImage": "Authorized championship hero photo placeholder",
     "season": "Championship season",
-    "scroll": "Enter the arena",
     "about": {
       "eyebrow": "The championship",
       "title": "MORE THAN A SCORE.",
@@ -24,42 +23,46 @@
       "eyebrow": "Featured competitions",
       "title": "THE SEASON STARTS HERE.",
       "all": "Explore the schedule",
+      "demoNote": "Illustrative schedule — dates and details are subject to confirmation.",
       "items": {
         "festival": {
           "type": "Multi-sport series",
           "title": "Sports Festival",
           "body": "Forty days of competition, teamwork, and college pride across the campus.",
-          "date": "Spring · Demo listing"
+          "date": "Spring"
         },
         "freshman": {
           "type": "Opening series",
           "title": "Freshman Cup",
           "body": "New students meet the arena through team sport and shared first moments.",
-          "date": "Autumn · Demo listing"
+          "date": "Autumn"
         },
         "basketball": {
           "type": "League",
           "title": "Campus Basketball",
           "body": "Fixtures, provisional live scores, results, and championship point awards.",
-          "date": "Season-long · Demo listing"
+          "date": "Season-long"
         }
       }
     },
     "highlights": {
       "eyebrow": "Sporting highlights",
       "title": "MOMENTS THAT STAY.",
-      "body": "Authorized event photography will replace these explicit layout placeholders before launch.",
+      "body": "A rotating selection of student sport and shared championship energy.",
       "track": {
         "title": "Track-side energy",
-        "caption": "A wide editorial placeholder for Sports Festival action."
+        "category": "Sports festival · Sample moment",
+        "caption": "A sample editorial highlight from the energy around campus sport."
       },
       "court": {
         "title": "Under the lights",
-        "caption": "A dramatic court-side placeholder for a published match recap."
+        "category": "Court side · Sample moment",
+        "caption": "A sample highlight focused on focus, teamwork, and the atmosphere of play."
       },
       "finish": {
         "title": "Together at the finish",
-        "caption": "A celebration placeholder for a verified championship moment."
+        "category": "Community · Sample moment",
+        "caption": "A sample celebration of the people and moments that bring the championship together."
       }
     },
     "closing": {

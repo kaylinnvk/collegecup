@@ -20,13 +20,11 @@ export function HomePage() {
       id: 'moment-1',
       title: t('student:home.moments.items.rally.title'),
       caption: t('student:home.moments.items.rally.caption'),
-      tone: 'blue',
     },
     {
       id: 'moment-2',
       title: t('student:home.moments.items.finish.title'),
       caption: t('student:home.moments.items.finish.caption'),
-      tone: 'amber',
     },
   ];
 

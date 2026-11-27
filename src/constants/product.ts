@@ -1,4 +1,4 @@
-import type { Category, College, UserRole } from '@/types/domain';
+import type { Category, College, CollegeSlug, UserRole } from '@/types/domain';
 
 export const COLLEGES: College[] = [
   ['shaw', 'Shaw', '逸夫书院'],
@@ -26,3 +26,15 @@ export const CATEGORY_LABELS: Record<Category, { en: string; zh: string }> = {
   culture: { en: 'Culture & Inclusion', zh: '文化与包容' },
 };
 export const DEMO_ROLES: UserRole[] = ['student', 'organizer', 'administrator'];
+
+/** Presentation accents for shared UI only; these are not claimed as official college brand colors. */
+export const COLLEGE_PRESENTATION: Record<CollegeSlug, { accent: string; surface: string }> = {
+  shaw: { accent: '#2563EB', surface: '#DBEAFE' },
+  diligentia: { accent: '#F59E0B', surface: '#FEF3C7' },
+  muse: { accent: '#7C3AED', surface: '#EDE9FE' },
+  harmonia: { accent: '#059669', surface: '#D1FAE5' },
+  ling: { accent: '#E11D48', surface: '#FFE4E6' },
+  minerva: { accent: '#0891B2', surface: '#CFFAFE' },
+  'duan-family': { accent: '#EA580C', surface: '#FFEDD5' },
+  eighth: { accent: '#475569', surface: '#E2E8F0' },
+};

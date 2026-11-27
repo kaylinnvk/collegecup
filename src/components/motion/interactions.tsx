@@ -15,9 +15,9 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react';
-import { Expand, Image as ImageIcon } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Button, Dialog } from '@/components/ui';
+import { Dialog } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { AnimatedNumber } from './index';
 
@@ -137,48 +137,84 @@ export function ParallaxLayer({
   );
 }
 
-export function CursorSpotlight({
-  children,
-  className,
-}: {
+export interface SpotlightCardProps {
   children: ReactNode;
   className?: string;
-}) {
+  color?: string;
+  fadeDuration?: string;
+  intensity?: number;
+  radius?: string;
+  surface?: 'light' | 'dark';
+}
+
+export function SpotlightCard({
+  children,
+  className,
+  color = '37, 99, 235',
+  fadeDuration = '300ms',
+  intensity = 0.32,
+  radius = 'clamp(200px, 32vw, 350px)',
+  surface = 'light',
+}: SpotlightCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const handleMove = (event: PointerEvent<HTMLDivElement>) => {
+  const updatePointer = (event: PointerEvent<HTMLDivElement>) => {
     if (reduced || event.pointerType === 'touch') return;
-    const point = pointerProgress(event);
-    ref.current?.style.setProperty('--spotlight-x', `${point.x * 100}%`);
-    ref.current?.style.setProperty('--spotlight-y', `${point.y * 100}%`);
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = Math.min(Math.max(event.clientX - rect.left, 0), rect.width);
+    const y = Math.min(Math.max(event.clientY - rect.top, 0), rect.height);
+    const card = ref.current;
+    card?.style.setProperty('--spotlight-x', `${x}px`);
+    card?.style.setProperty('--spotlight-y', `${y}px`);
+    card?.classList.add('is-spotlight-active');
   };
+  const clearPointer = () => ref.current?.classList.remove('is-spotlight-active');
+
+  const style = {
+    '--spotlight-color': color,
+    '--spotlight-fade-duration': fadeDuration,
+    '--spotlight-intensity': String(Math.min(Math.max(intensity, 0), 1)),
+    '--spotlight-radius': radius,
+  } as SpotlightStyle;
+
   return (
-    <div ref={ref} className={cn('cursor-spotlight', className)} onPointerMove={handleMove}>
-      {children}
+    <div
+      ref={ref}
+      className={cn('spotlight-card', 'cursor-spotlight', `spotlight-card--${surface}`, className)}
+      style={style}
+      onPointerEnter={updatePointer}
+      onPointerMove={updatePointer}
+      onPointerLeave={clearPointer}
+    >
+      <div className="spotlight-card__content">{children}</div>
     </div>
   );
 }
 
+/** @deprecated Use SpotlightCard for the reusable card-lighting contract. */
+export const CursorSpotlight = SpotlightCard;
+
 export function ImagePlaceholder({
   label,
   className,
-  tone = 'blue',
+  src,
 }: {
   label: string;
   className?: string;
-  tone?: 'blue' | 'amber' | 'navy';
+  src?: string;
 }) {
-  const { t } = useTranslation('common');
+  const fallback = '/images/placeholders/sports-photo-fallback.png';
+
   return (
-    <div
-      className={cn('image-placeholder', `image-placeholder--${tone}`, className)}
-      role="img"
-      aria-label={label}
-    >
-      <div className="image-placeholder__court" aria-hidden="true" />
-      <ImageIcon aria-hidden="true" />
-      <span>{label}</span>
-      <small>{t('media.replacePhoto')}</small>
+    <div className={cn('image-placeholder', className)}>
+      <img
+        src={src ?? fallback}
+        alt={label}
+        onError={(event) => {
+          event.currentTarget.src = fallback;
+        }}
+      />
+      <span className="sr-only">Replace with authorized event photo</span>
     </div>
   );
 }
@@ -213,39 +249,42 @@ export interface PhotoItem {
   id: string;
   title: string;
   caption: string;
-  tone?: 'blue' | 'amber' | 'navy';
+  category?: string;
+  imageSrc?: string;
 }
 
 export function EventPhotoCard({ item, onOpen }: { item: PhotoItem; onOpen?: () => void }) {
   const { t } = useTranslation('common');
   return (
     <TiltCard className="photo-card">
-      <ImageReveal>
-        <ImagePlaceholder label={item.title} tone={item.tone} />
-      </ImageReveal>
-      <div className="photo-card__copy">
-        <div>
-          <small>{t('media.concept')}</small>
-          <h3>{item.title}</h3>
-          <p>{item.caption}</p>
+      <button
+        className="photo-card__button"
+        type="button"
+        onClick={onOpen}
+        aria-label={onOpen ? t('media.open', { title: item.title }) : undefined}
+      >
+        <div className="photo-card__image">
+          <ImagePlaceholder label={item.title} src={item.imageSrc} />
         </div>
-        {onOpen && (
-          <Button
-            variant="secondary"
-            onClick={onOpen}
-            aria-label={t('media.open', { title: item.title })}
-          >
-            <Expand aria-hidden="true" />
-          </Button>
-        )}
-      </div>
+        <div className="photo-card__copy">
+          <div>
+            {item.category && <small>{item.category}</small>}
+            <h3>{item.title}</h3>
+            <p>{item.caption}</p>
+          </div>
+          {onOpen && (
+            <span className="photo-card__action" aria-hidden="true">
+              <ArrowUpRight />
+            </span>
+          )}
+        </div>
+      </button>
     </TiltCard>
   );
 }
 
 export function PhotoGallery({ items, title }: { items: PhotoItem[]; title: string }) {
   const [selected, setSelected] = useState<PhotoItem | null>(null);
-  const { t } = useTranslation('common');
   return (
     <>
       <div className="photo-gallery">
@@ -260,9 +299,8 @@ export function PhotoGallery({ items, title }: { items: PhotoItem[]; title: stri
       >
         {selected && (
           <div className="gallery-dialog">
-            <ImagePlaceholder label={selected.title} tone={selected.tone} />
+            <ImagePlaceholder label={selected.title} src={selected.imageSrc} />
             <p>{selected.caption}</p>
-            <p className="placeholder-credit">{t('media.disclaimer')}</p>
           </div>
         )}
       </Dialog>
@@ -270,4 +308,15 @@ export function PhotoGallery({ items, title }: { items: PhotoItem[]; title: stri
   );
 }
 
-export type SpotlightStyle = CSSProperties & Record<'--spotlight-x' | '--spotlight-y', string>;
+export type SpotlightStyle = CSSProperties &
+  Partial<
+    Record<
+      | '--spotlight-x'
+      | '--spotlight-y'
+      | '--spotlight-color'
+      | '--spotlight-fade-duration'
+      | '--spotlight-intensity'
+      | '--spotlight-radius',
+      string
+    >
+  >;

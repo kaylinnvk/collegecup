@@ -209,14 +209,22 @@ export function ElectricTitle({ id, children }: { id: string; children: string }
 
   return (
     <h1 ref={rootRef} id={id} className="campaign-title">
-      <span className="campaign-title__text">{children}</span>
-      <svg
-        ref={svgRef}
-        className="electric-title__arcs"
-        viewBox="0 0 1000 280"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      />
+      <span className="campaign-title__text" data-title={children}>
+        {children}
+        <span className="campaign-title__illumination" aria-hidden="true">
+          {children}
+        </span>
+        <span className="campaign-title__cursor-light" aria-hidden="true">
+          {children}
+        </span>
+        <svg
+          ref={svgRef}
+          className="electric-title__arcs"
+          viewBox="0 0 1000 280"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        />
+      </span>
     </h1>
   );
 }

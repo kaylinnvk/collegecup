@@ -2,7 +2,7 @@
 
 ## 1. Design vision
 
-Build a youthful, energetic, sports-oriented web experience that feels like a polished indie game's interface combined with a modern championship event website. Inspired by the playful composition of the CUHK-Shenzhen iGEM 2026 Team page, use oversized rounded shapes, expressive typography, tilted floating panels, layered scenery, and physical-feeling motion. Adapt the visual language, not the reference site's branding or assets.
+Build a youthful, energetic, sports-oriented web experience that feels like a polished indie game's interface combined with a modern championship event website. Use playful composition: use oversized rounded shapes, expressive typography, tilted floating panels, layered scenery, and physical-feeling motion. Adapt the visual language.
 
 **Core principle:** Make users feel like they are exploring a championship, not operating a generic dashboard.
 
@@ -15,6 +15,8 @@ The interface should be creative, tactile, competitive, welcoming, and easy to n
 | Deep navy     | `#0F172A` | Primary text, dark surfaces, outlines, depth             |
 | Electric blue | `#2563EB` | Primary actions, active navigation, major graphics       |
 | Amber         | `#F59E0B` | Highlights, achievements, key moments, secondary accents |
+| Gold          | `#FBBF24` | Secondary hero illumination and lightning bloom          |
+| Pale gold     | `#FEF3C7` | Brief lightning cores and close surface highlights       |
 | Slate white   | `#F1F5F9` | Light canvas, cards, text on dark surfaces               |
 
 Use navy and slate white as the foundation, blue as the primary interactive color, and amber sparingly for emphasis. Alternate light and dark scenes where useful; do not make every section visually identical. Derive subtle borders, shadows, and hover states from these tokens rather than introducing unrelated colors.
@@ -24,6 +26,8 @@ Use navy and slate white as the foundation, blue as the primary interactive colo
   --color-navy: #0f172a;
   --color-blue: #2563eb;
   --color-amber: #f59e0b;
+  --color-gold: #fbbf24;
+  --color-pale-gold: #fef3c7;
   --color-slate-white: #f1f5f9;
   --color-bg: var(--color-slate-white);
   --color-text: var(--color-navy);
@@ -41,6 +45,12 @@ Use navy and slate white as the foundation, blue as the primary interactive colo
 Use slate-white text on navy or blue, and navy text on amber. Avoid white text on amber and amber text on light backgrounds for important information. Verify contrast for all derived states; meet WCAG AA. Never rely on color alone to communicate results or status.
 
 ## 3. Visual language
+
+### Scale reference
+
+Design and review at **100% browser zoom**. The primary desktop reference viewport is **1440 × 900**; also validate 1920 × 1080, 1366 × 768, 1280 × 800, 768 × 1024, and 390 × 844. Never use global CSS zoom, transforms, root-font-size reductions, or JavaScript viewport scaling to compensate for layout scale. User-controlled browser zoom, including 200%, must remain supported.
+
+The shared scale uses a 4/8px rhythm with 16–24px standard-card padding, 24–32px featured-card padding, 16–24px card gaps, 16–24px card radii, and 64–96px desktop scene spacing. Keep normal body copy at 16px (14px only for supporting metadata), bold navigation at 16–18px, and interactive controls at least 44px high. Apply responsive type tokens and `clamp()` to dramatic display type so hierarchy remains athletic without clipping or consuming excess vertical space.
 
 ### Geometry and composition
 
@@ -81,6 +91,18 @@ Use a 4/8px spacing system. Typical card padding: 24–32px; section spacing: 64
 | Loading / empty / error states | Friendly concise copy and simple graphical motifs                        | Useful feedback; non-blocking animation; clear recovery actions                                    |
 
 Only implement patterns relevant to actual product functionality. Do not invent features just to fit the aesthetic.
+
+### Public navbar behavior
+
+The public landing navbar is a single reusable header with three desktop groups: College Cup bilingual brand at the left, campaign navigation independently centered, and language plus the electric-blue Sign in action at the right. At the top of the page it is a 60px transparent header, inset 24px from the hero top, with a wide 32px minimum viewport gutter and no field, border, shadow, or backdrop blur. Its wider 1240px content boundary intentionally pulls the brand and utilities outward while the navigation remains centered, giving each of the three groups clear breathing room. After a scroll threshold with hysteresis (enter at 80px; restore below 48px), it continuously morphs over 360ms into a 54px, full-width, square-cornered fixed header with roughly 95% navy opacity and a subtle bottom border. Ordinary pages, including the design-system reference, use that same compact rectangular header from first paint rather than a floating pill. Use the established strong Kanit brand treatment and Inter 700 navigation/action typography; navigation is slate white with amber active/underline feedback, and language remains a muted slate Inter 500 utility. Keep the blue logo and electric-blue Sign in pill. The mobile header uses proportionate 58px/54px states and retains the same transition and dark material; its controls move into an accessible, Escape-dismissable dark drawer. Respect reduced motion, maintain visible focus, and set homepage section scroll offsets so fixed navigation never obscures a heading.
+
+### Featured competition cards
+
+Landing competition cards use the reusable student `CompetitionCard` composition: a single accessible link with information on the left (about 60–65%) and an image surface on the right (about 35–40%). Use 24–32px information padding, a slightly lifted navy surface, a restrained slate border, Kanit 900 Italic uppercase titles, Inter category/body/metadata, and a 44px lower-right arrow target. Do not use decorative item numbers or right-edge accent strips. Reuse the shared dark `SpotlightCard` so the card surface and localized border highlight share one pointer position; hover may gently elevate the card, zoom the image, and translate the arrow, while touch and reduced-motion modes remain static. Use approved CUHK-Shenzhen event photography when supplied; until then, use the local `sports-photo-fallback.png` without implying it documents a real event. On small screens, stack the information above the image while preserving the card link and focus treatment.
+
+### Featured competition cards
+
+Landing competition cards use the reusable student `CompetitionCard` composition: a single accessible link with information on the left (about 60–65%) and an image surface on the right (about 35–40%). Use 24–32px information padding, a slightly lifted navy surface, a restrained slate border, Kanit 900 Italic uppercase titles, Inter category/body/metadata, and a 44px lower-right arrow target. Do not use decorative item numbers or right-edge accent strips. Reuse the shared dark `SpotlightCard` so the card surface and localized border highlight share one pointer position; hover may gently elevate the card, zoom the image, and translate the arrow, while touch and reduced-motion modes remain static. Use approved CUHK-Shenzhen event photography when supplied; until then, use the local `sports-photo-fallback.png` without implying it documents a real event. On small screens, stack the information above the image while preserving the card link and focus treatment.
 
 ## 5. Motion design
 
@@ -180,6 +202,46 @@ The application self-hosts WOFF2 files through Fontsource packages; production p
 
 Display text uses tight line height and letter spacing, responsive `clamp()` sizing, and uppercase/italic styling only where it reinforces the sports hierarchy. Body text, forms, announcements and dense functional content remain upright. Teko numerals always use tabular figures. Do not simulate a missing weight in the browser.
 
+## 16. Shared-system contract for parallel work
+
+Shared UI lives in `src/components/ui`; shared College Cup presentation components live in `src/components/shared`; product data and feature workflows remain in their owning feature modules. Feature teams must import these public modules before creating a feature-local primitive. Keep production data in repositories/contracts and use clearly marked mock data only in the design-system route.
+
+Foundations are CSS custom properties: semantic navy/blue/amber surfaces, the 4/8px spacing rhythm, `--border-hairline`/`--border-strong`, five standard radii, `--shadow-offset`/`--shadow-elevated`/`--shadow-floating`, z layers (`0`, `10`, `30`, `50`), and the existing motion tokens/spring. The breakpoints are 620px (mobile), 900px (tablet), and the existing 1000px/1440px campaign tuning points. Page content uses the shared container; `html` provides a fixed-header scroll offset and in-page sections retain a local `scroll-margin-top`.
+
+Form controls must use the custom `Select`, `Combobox`, `ListSelector`, `SegmentedControl`, `Radio`, `RadioCard`, `Checkbox`, and `Switch` components. They preserve native button/input semantics, visible focus, 44px targets, disabled/error states, keyboard access, and reduced-motion-safe transitions. Do not reintroduce browser-native select visuals in product surfaces. `Select` supports a label, controlled or uncontrolled value, description, leading content, error, disabled options, Escape, and arrow-key movement. Use `SegmentedControl` for mutually exclusive filters, not tab panels; `Tabs` retains tab semantics.
+
+Shared inputs use a 44–48px target, Inter typography, a two-pixel quiet border, `--radius-sm`, and the common electric-blue focus ring. Search fields remain pill-shaped; selects, comboboxes, date pickers, and text inputs use rounded rectangles. `Combobox` is one trigger with an in-panel search field, rather than adjacent search and select controls. Segmented controls are horizontal single-row pills by default; use a non-pill rectangular container only for an explicitly vertical variant. Date selection uses the shared `DatePicker` popover and its validated `YYYY-MM-DD` manual entry, never a browser-native calendar popup.
+
+Selection indicators have fixed square metrics, no intrinsic padding, `flex-shrink: 0`, and centered block SVGs so checked and unchecked states never shift. A segmented-control parent must not override its flex display or direction: its adjacent options remain in one unwrapped row with a four-pixel inset around the selected blue pill at every breakpoint.
+
+`COLLEGE_PRESENTATION` provides non-official UI presentation accents alongside local emblem assets. It must never be represented as official college branding. Use shared `CollegeIdentityCard`, `StandingsTable`, `MatchCard`, `AnnouncementCard`, `EventTimeline`, `ImpactCard`, and `PointsBreakdown` for presentational domain surfaces. Keep labels such as “sample” or “demo” visible whenever mock records are displayed.
+
+In grouped domain showcases and dashboard summaries, hierarchy comes from composition and type: the featured college leader is dominant; a live fixture is secondary; standings stay compact, stable, and directly comparable; notices are quiet informational surfaces. Use Teko with tabular numerals for ranks, points, scores, and timers. Live-match team logos use the supplied plain local PNG files directly beside the team names—never in a badge, ring, or decorative container.
+
+The sports graphic language for reusable domain cards uses clipped CSS geometry: layered diagonal panels, thin speed stripes, and oversized arcs stay behind content and never receive pointer events. The leader card derives its amber championship treatment from rank, while other cards retain the same navy-and-electric-blue structure without claiming an achievement. Preserve the asymmetric 7/5 then 5/7 showcase composition on desktop and stack the four cards at small widths.
+
+Motion primitives are opt-in: tilt, spotlight, magnetic, parallax, image reveal, scroll reveal, and counters use the shared timing/spring tokens. Use them only for decorative or confidence-building feedback; never make functional controls depend on pointer motion. Fine-pointer effects disable on touch and reduced motion removes continuous transforms while retaining content and state. `SpotlightCard` uses one card-relative cursor position for a broad Electric Blue surface glow and a masked border highlight. Keep its white or dark surface, rounded geometry, navy base border, and offset shadow; the light fades over 300ms on leave, stays beneath content, and must never become a uniform neon outline or a second independent light source.
+
+Generic showcase cards use the reusable `showcase-card` hierarchy: a compact informational `StatusBadge` precedes a left-aligned Kanit 900 Italic uppercase title (24–28px desktop, 1.12 line height), followed by Inter 400 muted supporting text. Use 20–24px card padding, 12px label-to-title spacing, and 8px title-to-description spacing. Preserve the card’s existing navy border, rounded geometry, and offset shadow; labels stay visually subordinate and do not replace the title as the primary scanning cue.
+
+Shared data displays offer neutral and sport variants. Sport tables use a clipped navy header, compact Inter labels, Teko rank/value columns, aligned numerical cells, a light-blue first-place row with amber rank, and only a quiet row-hover state. `ImpactCard` supports light and expressive navy-to-blue variants with prop-driven label, value, unit, detail, and achievement emphasis. `PointsBreakdown` supports an optional heading, data-derived contribution bars, semantic positive/negative values, bonus emphasis, and an additive total; do not show bars without a meaningful nonzero comparison.
+
+On the public landing page, the single campaign navbar is transparent and integrated into the hero at the top: no pill field, outer border, shadow, or backdrop blur. Keep its shared content-width alignment, white navigation, amber active state, and three-group layout. The existing hysteresis changes it after 80px of scroll (restoring below 48px) into the fixed, full-width, square-corner dark navy header with 95% opacity, subtle blur, bottom border, and restrained shadow. Other pages retain the dark rectangular header; mobile preserves the same transparent-at-top campaign state and existing accessible drawer.
+
+Shared data displays offer neutral and sport variants. Sport tables use a clipped navy header, compact Inter labels, Teko rank/value columns, aligned numerical cells, a light-blue first-place row with amber rank, and only a quiet row-hover state. `ImpactCard` supports light and expressive navy-to-blue variants with prop-driven label, value, unit, detail, and achievement emphasis. `PointsBreakdown` supports an optional heading, data-derived contribution bars, semantic positive/negative values, bonus emphasis, and an additive total; do not show bars without a meaningful nonzero comparison.
+
+## 16. Shared-system contract for parallel work
+
+Shared UI lives in `src/components/ui`; shared College Cup presentation components live in `src/components/shared`; product data and feature workflows remain in their owning feature modules. Feature teams must import these public modules before creating a feature-local primitive. Keep production data in repositories/contracts and use clearly marked mock data only in the design-system route.
+
+Foundations are CSS custom properties: semantic navy/blue/amber surfaces, the 4/8px spacing rhythm, `--border-hairline`/`--border-strong`, five standard radii, `--shadow-offset`/`--shadow-elevated`/`--shadow-floating`, z layers (`0`, `10`, `30`, `50`), and the existing motion tokens/spring. The breakpoints are 620px (mobile), 900px (tablet), and the existing 1000px/1440px campaign tuning points. Page content uses the shared container; `html` provides a fixed-header scroll offset and in-page sections retain a local `scroll-margin-top`.
+
+Form controls must use the custom `Select`, `Combobox`, `ListSelector`, `SegmentedControl`, `Radio`, `RadioCard`, `Checkbox`, and `Switch` components. They preserve native button/input semantics, visible focus, 44px targets, disabled/error states, keyboard access, and reduced-motion-safe transitions. Do not reintroduce browser-native select visuals in product surfaces. `Select` supports a label, controlled or uncontrolled value, description, leading content, error, disabled options, Escape, and arrow-key movement. Use `SegmentedControl` for mutually exclusive filters, not tab panels; `Tabs` retains tab semantics.
+
+`COLLEGE_PRESENTATION` provides non-official UI presentation accents alongside local emblem assets. It must never be represented as official college branding. Use shared `CollegeIdentityCard`, `StandingsTable`, `MatchCard`, `AnnouncementCard`, `EventTimeline`, `ImpactCard`, and `PointsBreakdown` for presentational domain surfaces. Keep labels such as “sample” or “demo” visible whenever mock records are displayed.
+
+Motion primitives are opt-in: tilt, spotlight, magnetic, parallax, image reveal, scroll reveal, and counters use the shared timing/spring tokens. Use them only for decorative or confidence-building feedback; never make functional controls depend on pointer motion. Fine-pointer effects disable on touch and reduced motion removes continuous transforms while retaining content and state.
+
 ## 12. Reusable interaction patterns
 
 Shared pointer primitives live in `src/components/motion/interactions.tsx`:
@@ -208,23 +270,61 @@ Until authorized media is supplied, use the code-native `ImagePlaceholder` compo
 4. Preserve a gradient/scrim where required for WCAG AA text contrast.
 5. Provide a graceful local fallback if an upload is missing or fails.
 
+The standard fallback for image-driven cards, galleries, news surfaces, and dialogs is `public/images/placeholders/sports-photo-fallback.png`: a neutral gray mountain-and-sun bitmap displayed inside the real image container with `object-fit: cover`. It must reserve the same dimensions and inherit the same radius, crop, hover zoom, and loading treatment as a real photograph. Use descriptive alt text for the intended image; never substitute a blank or white rectangle, developer-facing placeholder copy, or invented event imagery.
+
 ## 14. Student and management expression
 
 The signed-out `/` campaign is the most expressive surface: oversized display type, controlled overlap, code-native sports geometry, selective parallax and editorial media layouts. The signed-in `/home` view keeps standings first, followed by live matches, upcoming fixtures, moments and college announcements. It shares typography and geometry but uses stable grids and calmer motion so scores and schedules remain readable.
 
 Management pages retain the same tokens, font hierarchy and status language but prioritize tables, forms, validation, audit context and keyboard speed. Do not add magnetic controls, ambient parallax, tilted form surfaces or decorative gallery transitions to management workflows.
 
+## Domain sports-graphic system
+
+Domain cards use a dedicated, non-interactive background layer for sports graphics. The layer is absolutely positioned inside the card, clips at the card's rounded outer boundary, uses `pointer-events: none`, and remains below all functional content through the shared z-layer tokens. Do not place decorative shapes in the content flow or allow them to overlap labels, emblems, scores, actions, or status indicators.
+
+Centralize the domain treatment through `--sports-graphic-angle` (132deg), stripe width, gap, and opacity tokens. Use a restrained family of diagonal speed stripes, large angular panels, layered translucent shapes, and directional gradients. Keep them low contrast and consistent in angle; fade stripes toward content with a mask or gradient instead of abruptly clipping a pattern inside a card. Decoration should adapt to available card area and extend past its outer edge only where the card itself clips it.
+
+Featured college cards use the transparent emblem asset directly, with no circular container, halo, ring, arc, or logo shadow. Preserve the navy-to-electric-blue field and amber first-place rank/points, while using a small number of broad overlapping angular panels behind content. Leaderboard first place may use a light-blue row and a thin far-edge accent only; numerical data and its PTS label always retain clear space. Match cards select a sport-specific icon from sport data (with an explicit override where needed); sport icons, teams, and scores remain above any subtle background accent.
+
+## Shared dialog system
+
+The shared `Dialog` is a compact, content-led surface for confirmation, information, destructive, and form workflows. It uses a white or slate-white field, navy border, 20–28px rounded corners, and a soft navy shadow—never a thick blue offset shadow. A single, low-opacity group of light-blue diagonal stripes may sit in the top-right background and fade toward the content; clip it within the dialog radius and keep it below all content and controls.
+
+Use 24–32px padding, an upright left-aligned content block, and natural content height. Standard confirmation dialogs are responsive up to 620px wide. Titles use Kanit 900 Italic in navy; descriptions use Inter in muted slate with an 8–12px gap. Footer actions align right with a 24–32px gap from the description; use existing outlined secondary and electric-blue primary buttons, or semantic destructive styling where appropriate. Do not add a visual header divider, label, badge, underline, or redundant icon.
+
+The close control is a navy X in a 44px transparent hit target at the top right, with quiet hover/focus feedback and no circular chrome, border, or offset shadow. The dialog must use modal semantics, trap focus, close with Escape, restore focus to its trigger, and honor reduced motion with no transform animation. The translucent navy backdrop uses only a subtle blur.
+
+## 19. Feedback and component state language
+
+Use shared `StatusBadge`, `Skeleton`, `Spinner`, `EmptyState`, `ErrorState`, and `Toast` primitives for loading and feedback rather than feature-local imitations. Status badges use a compact forward-slanted silhouette with subtly clipped corners, formed by a clipped background layer; keep the text and LIVE dot undistorted and centered, with no heavy border, offset shadow, or bevel. English labels are uppercase Kanit 900 Italic with restrained tracking; Chinese labels use Noto Sans SC 700 or 900 without synthetic slant. Width follows content while height and padding remain consistent. LIVE is electric blue with white type and a centered white activity dot; published uses saturated green with white type, draft uses amber with navy type, and issue uses saturated red with white type. Maintain WCAG AA text contrast and never use pastel-only status fills as the primary semantic signal.
+
+Loading surfaces reserve final content space with purposeful skeleton bars and a contained spinner; shimmer is subtle and respects reduced motion. Empty and error cards use a clear visual marker, concise hierarchy, and one recoverable next action where applicable. Success toasts are compact, retain a clear dismiss target, and use a quiet green surface with strong readable type. Feedback motion is short and functional; reduced-motion users receive the same content without repeating shimmer, pulse, or entrance effects.
+
+## 18. Bilingual typography contract
+
+Locale changes translate content but never replace role typography. Every role stack is Latin-first: display and headings use `Kanit, Noto Sans SC, sans-serif`; body and controls use `Inter, Noto Sans SC, sans-serif`; scores use `Teko, Noto Sans SC, sans-serif`. This preserves the COLLEGE CUP title, College Cup wordmark, English college names, and numerical displays in their established fonts in both locales, while Noto Sans SC supplies Chinese glyphs through normal font fallback.
+
+Keep `html[lang]` accurate for accessibility, but never apply a locale-wide `font-family` override. Noto Sans SC is self-hosted at 400, 700, and 900 weights. Chinese display headings use upright 900 weight with modest tracking and a more open line height; secondary Chinese headings use 700â€“800, controls use 600â€“700, and body/metadata remain 400â€“600. Do not force English and Chinese into identical line breaks or dimensions; preserve hierarchy, targets, spacing, and interaction behavior while allowing each script to occupy its natural width.
+
+## 17. Premium campaign title-screen refinement
+
+The opening hero is a premium championship title screen, not an informational panel. Keep its centered hierarchy compact: a minimal translated campus identifier, followed directly by the metallic title, amber tagline, and two actions. The title must never sit in a frosted, white, or glass panel; its silver-white material is text-clipped to the glyphs and remains crisp against the navy field. Never invent a season, score, sponsor, or event fact. Keep the primary blue action clearly dominant while retaining its accessible 44px target; the secondary action stays visually quieter.
+
+Hero entrances are coordinated and brief: atmosphere and the title are immediately available; only supporting tagline and action content may use a short stagger. The hero remains completely usable before each animation finishes. Keep the background deliberately sparse: subtle atmosphere, grain, and restrained amber/blue illumination stay behind the title; do not add long framing lines, extra ornamental UI, or haze that softens legibility. Guardian silhouettes hold a visible but restrained idle presence with soft amber rims; all guardian and headline cursor illumination remains one broad hero-space light source. Reduced motion removes entry transforms while retaining all content.
+
 ## 15. Public landing hero and electric title
 
-The signed-out landing hero uses a centered, single-column composition with generous negative space and a clean dark navy field. Do not add a dither or dot texture. Keep the floating capsule navigation and centered calls to action. The hierarchy is “ONE CAMPUS · EIGHT COLLEGES,” the large—but breathing-room-conscious—“COLLEGE CUP” brand title in Kanit 900 Italic, then the larger amber “OWN THE MOMENT.” No descriptive paragraph sits between the title and actions. The Chinese locale may translate the supporting lines, but “COLLEGE CUP” remains the stable brand title.
+The signed-out landing hero uses a deep-navy field, a centered single-column composition, the floating capsule navigation, and centered actions. Preserve the hierarchy of “ONE CAMPUS · EIGHT COLLEGES,” the large Kanit 900 Italic “COLLEGE CUP” title, and the amber “OWN THE MOMENT” tagline. Do not insert descriptive copy between the title and actions. The Chinese locale may translate supporting lines, but “COLLEGE CUP” remains the stable brand title.
 
-The title remains upright and readable, but fine-pointer hover gives it controlled charged motion: sub-pixel irregular jitter, tiny elastic skew, and very small perspective pulses. Avoid large tilt, obvious displacement, strong scaling, or any motion that destabilizes the hierarchy. Hover immediately creates multiple short, independent, randomized SVG discharges around different parts of the typography. Each 75–175ms discharge follows a curved, bent, irregular main path with one or two smaller branch forks, using a thin bright-white core and restrained electric-blue halo. Continue producing discharges only while hovered; on leave, stop new arcs and allow existing ones to expire naturally. A single subtle brightness flash may mark activation, but the entire title must not pulse repeatedly.
+`HeroBackground` layers reduced-scale, opposing dragon and phoenix contours behind the title using the original geometry from `public/images/hero/dragon-contour.svg` and `phoenix-contour.svg`. The dragon faces right from the left edge; the phoenix faces left from the right, with heads framing the central title. Their open silhouettes extend beyond the hero viewport and remain behind readable content. In the idle state, use a broad, clipped amber horizon glow rising from the bottom center, 7–9% amber silhouette fill, 15–25% selected amber contour illumination, guardian-local glow, restrained navy depth, light vignette, and near-imperceptible grain; the arena must feel cinematic without a strike but remain predominantly clean `#0F172A`. The horizon has no hard edge or literal disc and stays behind both guardians and title.
 
-Arcs must read as organic electrical discharges rather than flat polylines or a continuous rectangular border. Avoid long perimeter traces, large lightning strikes, heavy blur, excessive glow, or effects that reduce legibility. Coarse pointers do not need a simulated hover effect because the interaction conveys no essential information.
+A single visibility-aware controller schedules sparse lightning strikes and synchronizes each bolt with a localized radial surface gradient, contour rim, atmospheric bloom, nearby energy trails, and a title-surface reflection. The contour paths are inlined so they can be used as local SVG mask content; their geometry matches the public hero SVG assets. Each event provides position, radius, intensity, duration, and decay/afterglow through shared CSS properties, rather than independent random flashes. Vary strike side, anatomical target, intensity, decay, and interval. Use `--color-amber`, `--color-gold`, and `--color-pale-gold` for the shared glow system; reserve electric blue for UI such as the primary action. Reveal surface areas as well as edges, then decay gradually to the idle scene. Avoid persistent neon outlines, disconnected decorative arcs, rapid flashing, or illumination that competes with the title.
 
-Behind the title, use occasional low-opacity amber energy trails loosely evocative of rising wings and a coiling creature from the CUHK-Shenzhen crest. These are abstract atmospheric curves, never a traced or literal logo. Their short visible windows dissolve into the dark background and must not compete with the headline. Pause their animation whenever the hero is outside the viewport or the document is hidden. Reduced-motion mode hides ambient trails and disables the title flash, charged motion, and generated arcs while preserving the complete static hierarchy.
+The same controller also provides one fine-pointer environmental light: one cursor position, broad radius, and intensity model are written as CSS properties without React render work. The cursor position is measured from `clientX`/`clientY` against the hero `getBoundingClientRect()`; do not use element-relative pointer coordinates or interpolate the light center. Render one full-hero SVG radial field, then project the actual rendered guardian SVG bounds into that field for masks and rims. This avoids separate creature-local gradients and ensures exactly one spatial illumination center through the title, guardians, and atmosphere. Cursor light is medium-intensity and local; it coexists with low ambient contour visibility and high-intensity lightning. Fade its intensity smoothly on hero exit, disable it for coarse pointers and reduced motion, and pause its work with the hero when offscreen or hidden. Never replace the user’s cursor or apply a hard-edged spotlight.
 
-Interaction reference: https://codepen.io/OfigenusMaximus/pen/wvRKMoO — use only its crisp white/blue voltage character; do not copy its continuous perimeter paths, long dash sweep, or particle flight.
+The guardian layers use independent, small cursor offsets with interpolated requestAnimationFrame updates, restrained CSS float/breathing, slow amber haze drift, and capped scroll parallax. Pointer handlers must not trigger React renders. Touch devices use lower-frequency strikes without cursor tracking. Pause strikes and ambient motion when the hero is offscreen or the document is hidden. Reduced-motion mode keeps the static navy composition and disables strikes, parallax, floating, and haze drift.
+
+The title stays upright and readable as a large Kanit 900 Italic championship billboard (about 80–85% of desktop viewport width where space permits). Give the italic wordmark sufficient inline padding and slightly open tracking so its first and last letters, surface reflections, and slant retain breathing room without overflow. Its idle material is a bright, restrained satin gradient from white through slate-white to silver (`#FFFFFF`, `#F1F5F9`, `#CBD5E1`), with only a fine highlight and soft depth—never a dark bevel, outline, or embossed treatment. Separate aria-hidden, additive text-clipped layers receive broad local amber/gold/pale-gold illumination from the shared cursor or strike position; lightning fades over roughly 1–2 seconds. These reflections must not darken the title or turn it orange. Fine-pointer hover may produce sparse, branching amber-and-pale-gold discharges confined to the text bounds, with subtle jitter and no large displacement or scaling. Coarse pointers and reduced-motion mode do not simulate title hover.
 
 ## 11. Finalized typography system
 

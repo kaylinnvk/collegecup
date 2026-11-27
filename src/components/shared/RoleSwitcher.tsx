@@ -20,14 +20,9 @@ export function RoleSwitcher() {
       <span>{t('demo.role')}</span>
       <Select
         value={user.data?.role ?? 'student'}
-        onChange={(event) => mutation.mutate(event.target.value as UserRole)}
-      >
-        {DEMO_ROLES.map((role) => (
-          <option value={role} key={role}>
-            {t(`roles.${role}`)}
-          </option>
-        ))}
-      </Select>
+        onValueChange={(role) => mutation.mutate(role as UserRole)}
+        options={DEMO_ROLES.map((role) => ({ value: role, label: t(`roles.${role}`) }))}
+      />
     </label>
   );
 }

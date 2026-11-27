@@ -1,5 +1,8 @@
-import { Brain, Dumbbell, HandHeart, Leaf, Palette, Users } from 'lucide-react';
-import type { Category, College } from '@/types/domain';
+import { ArrowUpRight, Brain, Clock3, Dumbbell, Goal, HandHeart, Leaf, MapPin, Palette, Trophy, Users, Volleyball } from 'lucide-react';
+import type { ReactNode } from 'react';
+import type { Category, College, CollegeSlug, Ranking } from '@/types/domain';
+import { COLLEGE_PRESENTATION } from '@/constants/product';
+import { StatusBadge } from '@/components/ui';
 import { cn } from '@/lib/cn';
 
 const icons = {
@@ -10,6 +13,43 @@ const icons = {
   sustainability: Leaf,
   culture: Users,
 };
+const collegeEmblemImages: Record<CollegeSlug, string> = {
+  shaw: 'shaw.png',
+  diligentia: 'diligentia.png',
+  muse: 'muse.png',
+  harmonia: 'harmonia.png',
+  ling: 'ling.png',
+  minerva: 'minerva.png',
+  'duan-family': 'duan.png',
+  eighth: 'eighth.png',
+};
+const whiteCollegeEmblems = new Set<CollegeSlug>(['ling', 'minerva']);
+
+function collegeEmblemSrc(college: College) {
+  return `/images/colleges/${collegeEmblemImages[college.slug]}`;
+}
+
+function CollegeLogo({ college, className }: { college: College; className?: string }) {
+  return <img className={className} src={collegeEmblemSrc(college)} alt="" />;
+}
+
+function BasketballIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M5.2 6.9c4.4 1.4 7.5 5.3 8.4 10.1M18.8 6.9c-4.4 1.4-7.5 5.3-8.4 10.1M3.6 12h16.8" />
+    </svg>
+  );
+}
+
+function SportGlyph({ sport }: { sport?: string }) {
+  const sportName = sport?.toLocaleLowerCase() ?? '';
+  if (sportName.includes('basketball')) return <BasketballIcon />;
+  if (sportName.includes('volleyball')) return <Volleyball />;
+  if (sportName.includes('football') || sportName.includes('soccer')) return <Goal />;
+  return <Dumbbell />;
+}
+
 export function CategoryIcon({ category, className }: { category: Category; className?: string }) {
   const Icon = icons[category];
   return <Icon className={className} aria-hidden="true" />;
@@ -21,12 +61,15 @@ export function CollegeEmblem({
   college: College;
   size?: 'sm' | 'md' | 'lg';
 }) {
+  const hasWhiteEmblem = whiteCollegeEmblems.has(college.slug);
+
   return (
-    <span
-      className={cn('emblem', `emblem--${size}`)}
-      aria-label={`${college.nameEn} emblem placeholder`}
-    >
-      {college.nameEn.slice(0, 2).toUpperCase()}
+    <span className={cn('emblem', `emblem--${size}`, hasWhiteEmblem && 'emblem--blue')}>
+      <img
+        className="emblem__image"
+        src={collegeEmblemSrc(college)}
+        alt={`${college.nameEn} college badge`}
+      />
     </span>
   );
 }
@@ -36,4 +79,135 @@ export function DemoNotice() {
       SIMULATED DATA · 非官方模拟数据
     </div>
   );
+}
+
+export function CollegeIdentityCard({
+  college,
+  rank,
+  points,
+  champion = rank === 1,
+}: {
+  college: College;
+  rank?: number;
+  points?: number;
+  champion?: boolean;
+}) {
+  return (
+    <article
+      className="college-identity-card"
+      data-champion={champion || undefined}
+      style={{ '--college-accent': COLLEGE_PRESENTATION[college.slug].accent, '--college-surface': COLLEGE_PRESENTATION[college.slug].surface } as React.CSSProperties}
+    >
+      <span className="domain-card__background domain-card__background--feature" aria-hidden="true" />
+      <CollegeLogo college={college} className="college-identity-card__logo" />
+      <div className="college-identity-card__identity">
+        {rank && <span className="college-identity-card__rank">#{rank}</span>}
+        <h3>{college.nameEn}</h3>
+        <p>{college.nameZh}</p>
+      </div>
+      {points !== undefined && <strong className="college-identity-card__points"><span>{points}</span><small>PTS</small></strong>}
+    </article>
+  );
+}
+
+export function StandingsTable({ rankings }: { rankings: Ranking[] }) {
+  return (
+    <ol className="standings-list" aria-label="Demo college standings">
+      {rankings.map((ranking) => (
+        <li key={ranking.college.id}>
+          <span className="standings-list__rank">{ranking.rank ?? '—'}</span>
+          <CollegeLogo college={ranking.college} className="standings-list__logo" />
+          <strong>{ranking.college.nameEn}</strong>
+          <span className="standings-list__points">{ranking.championshipScore ?? '—'} <small>PTS</small></span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export type MatchTeam = {
+  name: string;
+  logoSrc?: string;
+  logoAlt?: string;
+};
+
+function normalizeMatchTeam(team: string | MatchTeam): MatchTeam {
+  return typeof team === 'string' ? { name: team } : team;
+}
+
+export function MatchCard({
+  title,
+  status,
+  home,
+  away,
+  score,
+  detail,
+  competition,
+  venue,
+  sport,
+  sportIcon,
+  phase,
+}: {
+  title: string;
+  status: 'live' | 'upcoming' | 'completed';
+  home: string | MatchTeam;
+  away: string | MatchTeam;
+  score?: string;
+  detail?: string;
+  competition?: string;
+  venue?: string;
+  sport?: string;
+  sportIcon?: ReactNode;
+  phase?: string;
+}) {
+  const homeTeam = normalizeMatchTeam(home);
+  const awayTeam = normalizeMatchTeam(away);
+
+  return (
+    <article className="match-card">
+      <span className="domain-card__background domain-card__background--match" aria-hidden="true" />
+      <div className="match-card__meta">
+        <StatusBadge tone={status === 'live' ? 'live' : status === 'completed' ? 'success' : 'warning'}>
+          {status}
+        </StatusBadge>
+        <span>{sport ?? competition ?? title}</span>
+        <span className="match-card__sport-icon" aria-hidden="true">{sportIcon ?? <SportGlyph sport={sport ?? competition ?? title} />}</span>
+      </div>
+      <div className="match-card__score" aria-label={`${homeTeam.name} ${score ?? 'versus'} ${awayTeam.name}`}>
+        <div className="match-card__team match-card__team--home">
+          {homeTeam.logoSrc && <img src={homeTeam.logoSrc} alt={homeTeam.logoAlt ?? ''} />}
+          <strong>{homeTeam.name}</strong>
+        </div>
+        <b>{score ?? 'VS'}</b>
+        <div className="match-card__team match-card__team--away">
+          {awayTeam.logoSrc && <img src={awayTeam.logoSrc} alt={awayTeam.logoAlt ?? ''} />}
+          <strong>{awayTeam.name}</strong>
+        </div>
+      </div>
+      {(detail || venue || phase) && <footer className="match-card__footer">
+        {detail && <span><Clock3 aria-hidden="true" />{detail}</span>}
+        {phase && <span>{phase}</span>}
+        {venue && <span><MapPin aria-hidden="true" />{venue}</span>}
+      </footer>}
+    </article>
+  );
+}
+
+export function AnnouncementCard({ title, body, meta, action }: { title: string; body: string; meta: string; action?: ReactNode }) {
+  return <article className="announcement-card"><span className="domain-card__background domain-card__background--announcement" aria-hidden="true" /><span className="announcement-card__meta"><Trophy aria-hidden="true" /> {meta}</span><h3>{title}</h3><p>{body}</p>{action && <span className="announcement-card__action">{action}<ArrowUpRight aria-hidden="true" /></span>}</article>;
+}
+
+export function EventTimeline({ items }: { items: Array<{ time: string; title: string; detail: string }> }) {
+  return <ol className="event-timeline">{items.map((item) => <li key={`${item.time}-${item.title}`}><time>{item.time}</time><div><strong>{item.title}</strong><p>{item.detail}</p></div></li>)}</ol>;
+}
+
+export function ImpactCard({ label, value, detail, unit, variant = 'light', achievement = false }: { label: string; value: number; detail?: string; unit?: string; variant?: 'light' | 'featured'; achievement?: boolean }) {
+  return <article className={cn('impact-card', `impact-card--${variant}`, achievement && 'impact-card--achievement')}><span>{label}</span><strong>{value}<small>{unit}</small></strong>{detail && <p>{detail}</p>}</article>;
+}
+
+export function PointsBreakdown({ items, title, showBars = false, showTotal = true }: { items: Array<{ label: string; points: number; tone?: 'standard' | 'bonus' }>; title?: string; showBars?: boolean; showTotal?: boolean }) {
+  const maximum = Math.max(...items.map((item) => Math.abs(item.points)), 0);
+  const total = items.reduce((sum, item) => sum + item.points, 0);
+  const canShowBars = showBars && maximum > 0;
+  return <section className="points-breakdown">{title && <h3>{title}</h3>}<dl>{items.map((item) => <div className={cn('points-breakdown__item', item.tone === 'bonus' && 'points-breakdown__item--bonus')} key={item.label}><dt>{item.label}{canShowBars && <span className="points-breakdown__bar" aria-hidden="true"><i style={{ width: `${(Math.abs(item.points) / maximum) * 100}%` }} /></span>}</dt><dd className={item.points < 0 ? 'is-negative' : undefined}>{item.points > 0 ? '+' : ''}{item.points}</dd></div>)}{showTotal && <div className="points-breakdown__total"><dt>Total points</dt><dd>{total > 0 ? '+' : ''}{total} <small>PTS</small></dd></div>}</dl></section>;
 }

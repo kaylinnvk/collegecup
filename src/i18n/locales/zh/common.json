@@ -28,9 +28,7 @@
   "status": { "approved": "已批准", "pending": "待审批", "draft": "草稿" },
   "media": {
     "replacePhoto": "请替换为获得授权的活动照片",
-    "concept": "概念占位",
-    "open": "打开 {{title}}",
-    "disclaimer": "概念占位 · 并非真实活动画面"
+    "open": "打开 {{title}}"
   },
   "footer": { "prototype": "独立开发基础 · 仅使用模拟数据", "designSystem": "设计系统" },
   "placeholder": {

@@ -19,7 +19,7 @@ describe('application integration', () => {
   it('renders the championship landing action', () => {
     renderRoute(<LandingPage />);
     expect(screen.getByRole('heading', { level: 1, name: 'COLLEGE CUP' })).toBeInTheDocument();
-    expect(screen.getByText(/one campus · eight colleges/i)).toBeInTheDocument();
+    expect(screen.getByText(/cuhk-shenzhen 2026\/2027/i)).toBeInTheDocument();
     expect(screen.getByText('OWN THE MOMENT.')).toBeInTheDocument();
     expect(screen.queryByText(/follow every match, every college/i)).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /sign in/i })).toBeInTheDocument();

@@ -1,22 +1,44 @@
 import {
   forwardRef,
   useEffect,
+  useId,
   useRef,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type InputHTMLAttributes,
   type ReactNode,
-  type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
 } from 'react';
-import { LoaderCircle, TriangleAlert } from 'lucide-react';
+import { CalendarDays, LoaderCircle, Search, TriangleAlert, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
+export { Checkbox } from './checkbox';
+export { Combobox } from './combobox';
+export { DatePicker } from './date-picker';
+export { ListSelector } from './list-selector';
+export { Radio, RadioGroup } from './radio-group';
+export { RadioCard } from './radio-card';
+export { SegmentedControl } from './segmented-control';
+export { Select, type SelectOption, type SelectProps } from './select';
+export { Switch } from './switch';
 
-export const Button = forwardRef<
-  HTMLButtonElement,
-  ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'ghost' }
->(({ className, variant = 'primary', ...props }, ref) => (
-  <button ref={ref} className={cn('button', `button--${variant}`, className)} {...props} />
-));
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive' | 'icon';
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: ButtonVariant;
+  loading?: boolean;
+};
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ className, variant = 'primary', loading = false, children, disabled, ...props }, ref) => (
+    <button
+      ref={ref}
+      className={cn('button', `button--${variant}`, loading && 'button--loading', className)}
+      disabled={disabled || loading}
+      {...props}
+    >
+      {loading && <LoaderCircle className="button__spinner" aria-hidden="true" />}
+      {children}
+    </button>
+  ),
+);
 Button.displayName = 'Button';
 export const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => <div ref={ref} className={cn('card', className)} {...props} />,
@@ -31,12 +53,19 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
   ),
 );
 Input.displayName = 'Input';
-export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(
-  ({ className, ...props }, ref) => (
-    <select ref={ref} className={cn('field', className)} {...props} />
-  ),
-);
-Select.displayName = 'Select';
+export const Textarea = forwardRef<
+  HTMLTextAreaElement,
+  TextareaHTMLAttributes<HTMLTextAreaElement>
+>(({ className, ...props }, ref) => <textarea ref={ref} className={cn('field field--textarea', className)} {...props} />);
+Textarea.displayName = 'Textarea';
+export function SearchField({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <label className={cn('search-field', className)}>
+      <Search aria-hidden="true" />
+      <input type="search" {...props} />
+    </label>
+  );
+}
 export function Tabs({
   items,
   value,
@@ -62,24 +91,94 @@ export function Tabs({
     </div>
   );
 }
+export function Pagination({ page, pages, onPageChange }: { page: number; pages: number; onPageChange: (page: number) => void }) {
+  return (
+    <nav className="pagination" aria-label="Pagination">
+      <Button variant="secondary" onClick={() => onPageChange(page - 1)} disabled={page <= 1}>Previous</Button>
+      <span aria-current="page">Page {page} of {pages}</span>
+      <Button variant="secondary" onClick={() => onPageChange(page + 1)} disabled={page >= pages}>Next</Button>
+    </nav>
+  );
+}
+export function StatusBadge({
+  tone = 'neutral',
+  children,
+  className,
+}: {
+  tone?: 'neutral' | 'info' | 'success' | 'warning' | 'error' | 'live';
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <span className={cn('status-badge', `status-badge--${tone}`, className)}>
+      {tone === 'live' && <i aria-hidden="true" />}
+      <span className="status-badge__label">{children}</span>
+    </span>
+  );
+}
+export function Toast({ tone = 'success', children, onDismiss }: { tone?: 'success' | 'error' | 'info'; children: ReactNode; onDismiss?: () => void }) {
+  return (
+    <div className={cn('toast', `toast--${tone}`)} role={tone === 'error' ? 'alert' : 'status'}>
+      <span className="toast__message">{children}</span>
+      {onDismiss && <Button className="toast__dismiss" variant="icon" onClick={onDismiss} aria-label="Dismiss notification"><X /></Button>}
+    </div>
+  );
+}
+export function Tooltip({ label, children }: { label: string; children: ReactNode }) {
+  return <span className="tooltip" data-tooltip={label}>{children}</span>;
+}
+export function DataTable({ headers, rows, variant = 'neutral', numericColumns = [], highlightFirst = false, interactive = false }: { headers: string[]; rows: ReactNode[][]; variant?: 'neutral' | 'sport'; numericColumns?: number[]; highlightFirst?: boolean; interactive?: boolean }) {
+  return (
+    <div className="data-table-wrap" tabIndex={0}>
+      <table className={cn('data-table', `data-table--${variant}`, interactive && 'data-table--interactive')}>
+        <thead><tr>{headers.map((header, index) => <th className={numericColumns.includes(index) ? 'data-table__number' : undefined} key={header} scope="col">{header}</th>)}</tr></thead>
+        <tbody>{rows.map((row, rowIndex) => <tr className={highlightFirst && rowIndex === 0 ? 'data-table__row--leader' : undefined} key={rowIndex}>{row.map((cell, cellIndex) => <td className={numericColumns.includes(cellIndex) ? 'data-table__number' : undefined} key={cellIndex}>{cell}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  );
+}
 export function Dialog({
   open,
   title,
+  description,
   children,
+  footer,
   onClose,
 }: {
   open: boolean;
-  title: string;
-  children: ReactNode;
+  title: ReactNode;
+  description?: ReactNode;
+  children?: ReactNode;
+  footer?: ReactNode;
   onClose: () => void;
 }) {
   const panelRef = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const titleId = useId();
+  const descriptionId = useId();
   useEffect(() => {
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
-    panelRef.current?.focus();
+    closeRef.current?.focus();
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+      }
+      if (event.key !== 'Tab') return;
+      const focusable = panelRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusable?.length) return;
+      const first = focusable[0]!;
+      const last = focusable[focusable.length - 1]!;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => {
@@ -99,16 +198,17 @@ export function Dialog({
         className="dialog"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="dialog-title"
+        aria-labelledby={titleId}
+        aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
       >
-        <div className="row">
-          <h2 id="dialog-title">{title}</h2>
-          <Button variant="ghost" onClick={onClose} aria-label="Close">
-            ×
-          </Button>
-        </div>
-        {children}
+        <button ref={closeRef} className="dialog__close" type="button" onClick={onClose} aria-label="Close">
+          <X aria-hidden="true" />
+        </button>
+        <h2 className="dialog__title" id={titleId}>{title}</h2>
+        {description && <p className="dialog__description" id={descriptionId}>{description}</p>}
+        {children && <div className="dialog__content">{children}</div>}
+        {footer && <footer className="dialog__footer">{footer}</footer>}
       </section>
     </div>
   );
@@ -130,19 +230,21 @@ export function EmptyState({
   title,
   description,
   action,
+  icon = <CalendarDays />,
 }: {
-  title: string;
-  description: string;
+  title?: ReactNode;
+  description?: ReactNode;
   action?: ReactNode;
+  icon?: ReactNode;
 }) {
   return (
-    <Card className="state">
+    <Card className="state state--empty">
       <div className="state__icon" aria-hidden="true">
-        ○
+        {icon}
       </div>
-      <h2>{title}</h2>
-      <p>{description}</p>
-      {action}
+      {title && <h2>{title}</h2>}
+      {description && <p>{description}</p>}
+      {action && <div className="state__action">{action}</div>}
     </Card>
   );
 }

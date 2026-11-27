@@ -1,23 +1,23 @@
-import { ArrowDownRight, ArrowRight, CalendarDays, Flag, LogIn, Sparkles } from 'lucide-react';
+import { ArrowRight, Flag, LogIn } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { COLLEGES } from '@/constants/product';
 import { CollegeEmblem } from '@/components/shared';
 import {
-  CursorSpotlight,
   MagneticButton,
   PhotoGallery,
   TiltCard,
   type PhotoItem,
 } from '@/components/motion/interactions';
 import { MotionReveal } from '@/components/motion';
-import { AmbientEnergyTrails } from '../components/AmbientEnergyTrails';
+import { CompetitionCard } from '../components/CompetitionCard';
 import { ElectricTitle } from '../components/ElectricTitle';
+import { HeroBackground } from '../components/HeroBackground';
 
 const competitions = [
-  { key: 'festival', number: '09', tone: 'blue' as const },
-  { key: 'freshman', number: '10', tone: 'amber' as const },
-  { key: 'basketball', number: '03', tone: 'navy' as const },
+  { key: 'festival' },
+  { key: 'freshman' },
+  { key: 'basketball' },
 ];
 
 export function LandingPage() {
@@ -27,26 +27,26 @@ export function LandingPage() {
       id: 'track',
       title: t('student:landing.highlights.track.title'),
       caption: t('student:landing.highlights.track.caption'),
-      tone: 'blue',
+      category: t('student:landing.highlights.track.category'),
     },
     {
       id: 'court',
       title: t('student:landing.highlights.court.title'),
       caption: t('student:landing.highlights.court.caption'),
-      tone: 'navy',
+      category: t('student:landing.highlights.court.category'),
     },
     {
       id: 'finish',
       title: t('student:landing.highlights.finish.title'),
       caption: t('student:landing.highlights.finish.caption'),
-      tone: 'amber',
+      category: t('student:landing.highlights.finish.category'),
     },
   ];
 
   return (
     <main className="landing">
       <section className="campaign-hero" aria-labelledby="campaign-title">
-        <AmbientEnergyTrails />
+        <HeroBackground />
         <div className="campaign-hero__content">
           <div className="campaign-hero__copy">
             <p className="sports-kicker">{t('student:landing.eyebrow')}</p>
@@ -64,9 +64,6 @@ export function LandingPage() {
             </div>
           </div>
         </div>
-        <a className="scroll-cue" href="#about">
-          {t('student:landing.scroll')} <ArrowDownRight aria-hidden="true" />
-        </a>
       </section>
 
       <section id="about" className="story-section story-section--amber">
@@ -137,29 +134,18 @@ export function LandingPage() {
           </div>
           <div className="competition-stack">
             {competitions.map((competition) => (
-              <CursorSpotlight key={competition.key} className="competition-card">
-                <Link to="/events">
-                  <span className="competition-card__number">{competition.number}</span>
-                  <div>
-                    <small>{t(`student:landing.competitions.items.${competition.key}.type`)}</small>
-                    <h3>{t(`student:landing.competitions.items.${competition.key}.title`)}</h3>
-                    <p>{t(`student:landing.competitions.items.${competition.key}.body`)}</p>
-                  </div>
-                  <div className="competition-card__meta">
-                    <CalendarDays />
-                    <span>{t(`student:landing.competitions.items.${competition.key}.date`)}</span>
-                  </div>
-                  <span className="competition-card__arrow">
-                    <ArrowRight />
-                  </span>
-                  <span
-                    className={`competition-card__stripe competition-card__stripe--${competition.tone}`}
-                    aria-hidden="true"
-                  />
-                </Link>
-              </CursorSpotlight>
+              <MotionReveal key={competition.key}>
+                <CompetitionCard
+                  category={t(`student:landing.competitions.items.${competition.key}.type`)}
+                  title={t(`student:landing.competitions.items.${competition.key}.title`)}
+                  description={t(`student:landing.competitions.items.${competition.key}.body`)}
+                  date={t(`student:landing.competitions.items.${competition.key}.date`)}
+                  to="/events"
+                />
+              </MotionReveal>
             ))}
           </div>
+          <p className="competition-stack__note">{t('student:landing.competitions.demoNote')}</p>
         </div>
       </section>
 
@@ -186,7 +172,7 @@ export function LandingPage() {
           <div className="campaign-hero__actions">
             <MagneticButton>
               <Link className="button button--primary button--campaign" to="/register">
-                {t('common:actions.register')} <Sparkles />
+                {t('common:actions.register')}
               </Link>
             </MagneticButton>
             <Link className="button button--secondary" to="/rankings">
