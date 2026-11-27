@@ -29,6 +29,7 @@ export function AppShell() {
   const campaignLinkRefs = useRef(new Map<string, HTMLAnchorElement>());
   const location = useLocation();
   const isCampaign = location.pathname === '/';
+  const isDesignSystem = location.pathname === '/dev/design-system';
 
   useEffect(() => {
     if (!isCampaign) return;
@@ -108,7 +109,7 @@ export function AppShell() {
   return (
     <div className="app-shell">
       <header
-        className={`navbar${isCampaign ? ' navbar--campaign' : ''}${!isCampaign || isCompact ? ' navbar--compact' : ''}${open ? ' navbar--menu-open' : ''}`}
+        className={`navbar${isCampaign ? ' navbar--campaign' : ''}${isDesignSystem ? ' navbar--design-system' : ''}${!isCampaign || isCompact ? ' navbar--compact' : ''}${open ? ' navbar--menu-open' : ''}`}
       >
         <NavLink to="/" className="brand" aria-label="College Cup home">
           <span>CC</span>

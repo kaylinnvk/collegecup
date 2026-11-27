@@ -5090,6 +5090,25 @@ html[lang^='zh'] .navbar--campaign .nav-links > a {
 .navbar--campaign .nav-links > a.active {
   color: var(--color-navy);
 }
+.navbar--design-system .nav-links > a {
+  padding: 10px 5px;
+  color: var(--color-slate-white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+html[lang='en'] .navbar--design-system .nav-links > a {
+  text-transform: uppercase;
+}
+html[lang^='zh'] .navbar--design-system .nav-links > a {
+  letter-spacing: 0.02em;
+}
+.navbar--design-system .nav-links > a::after {
+  display: none;
+}
+.navbar--design-system .nav-links > a:hover {
+  color: var(--color-amber);
+}
 .campaign-nav-indicator {
   position: absolute;
   z-index: 0;
