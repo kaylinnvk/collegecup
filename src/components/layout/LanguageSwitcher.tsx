@@ -4,26 +4,21 @@ export function LanguageSwitcher() {
   const { i18n } = useTranslation();
   const isZh = i18n.resolvedLanguage?.startsWith('zh');
   return (
-    <div className="language-switcher" role="group" aria-label="Language">
-      <button
-        type="button"
-        className={isZh ? 'language-switcher__option is-active' : 'language-switcher__option'}
-        aria-pressed={isZh}
-        onClick={() => void i18n.changeLanguage('zh')}
-      >
+    <button
+      type="button"
+      className="language-switcher"
+      aria-label={isZh ? 'Switch to English' : '切换到中文'}
+      onClick={() => void i18n.changeLanguage(isZh ? 'en' : 'zh')}
+    >
+      <span className={isZh ? 'language-switcher__option is-active' : 'language-switcher__option'}>
         中
-      </button>
+      </span>
       <span className="language-switcher__separator" aria-hidden="true">
         /
       </span>
-      <button
-        type="button"
-        className={!isZh ? 'language-switcher__option is-active' : 'language-switcher__option'}
-        aria-pressed={!isZh}
-        onClick={() => void i18n.changeLanguage('en')}
-      >
+      <span className={!isZh ? 'language-switcher__option is-active' : 'language-switcher__option'}>
         EN
-      </button>
-    </div>
+      </span>
+    </button>
   );
 }

@@ -5111,23 +5111,21 @@ html[lang^='zh'] .navbar--campaign .nav-links > a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
   color: #cbd5e1;
   font-family: var(--font-body);
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.04em;
+  line-height: 1;
 }
 .language-switcher__option {
   min-width: 24px;
-  min-height: 42px;
-  padding: 8px 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  line-height: 1;
+  transition: color var(--motion-micro) var(--ease-out);
 }
-.language-switcher__option:hover {
+.language-switcher:hover .language-switcher__option {
   color: var(--color-amber);
 }
 .language-switcher__option.is-active {
@@ -5404,9 +5402,6 @@ html[lang^='zh'] .navbar--campaign .nav-links > a {
   .language-switcher {
     min-height: 38px;
     font-size: 0.82rem;
-  }
-  .language-switcher__option {
-    min-height: 38px;
   }
   .navbar--menu-open .nav-utilities {
     border-top-color: rgba(241, 245, 249, 0.16);
