@@ -85,6 +85,7 @@ function GuardianVisual({
 }: GuardianVisualProps) {
   const shape = guardianPaths[name];
   const silhouetteId = `${name}-shape-mask`;
+  const baseGradientId = `${name}-base-gradient`;
   const surfaceGradientId = `${name}-surface-gradient`;
   const glowFilterId = `${name}-light-glow`;
   return (
@@ -96,6 +97,19 @@ function GuardianVisual({
       focusable="false"
     >
       <defs>
+        <linearGradient
+          id={baseGradientId}
+          gradientUnits="userSpaceOnUse"
+          x1={bounds.x + bounds.width / 2}
+          y1={bounds.y}
+          x2={bounds.x + bounds.width / 2}
+          y2={bounds.y + bounds.height}
+        >
+          <stop offset="0" stopColor="#2A2118" />
+          <stop offset="0.45" stopColor="#43301F" />
+          <stop offset="0.78" stopColor="#5A4024" />
+          <stop offset="1" stopColor="#6B4A26" />
+        </linearGradient>
         <radialGradient
           ref={surfaceGradientRef}
           id={surfaceGradientId}
@@ -135,7 +149,7 @@ function GuardianVisual({
           </feMerge>
         </filter>
       </defs>
-      <path className="hero-guardian__silhouette" d={shape.silhouette} fill="currentColor" />
+      <path className="hero-guardian__base" d={shape.silhouette} fill={`url(#${baseGradientId})`} />
       <g mask={`url(#${silhouetteId})`}>
         <rect
           className="hero-guardian__surface"
@@ -586,6 +600,9 @@ export function HeroBackground() {
       <div className="hero-background__vignette" />
       <div className="hero-background__cursor-glow" />
       <div className="hero-background__horizon-glow" />
+      <div className="hero-background__chinese-type" aria-hidden="true">
+        书院杯
+      </div>
       <div className="hero-background__grain" />
       <div className="hero-background__energy hero-background__energy--left" />
       <div className="hero-background__energy hero-background__energy--right" />

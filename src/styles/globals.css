@@ -3169,7 +3169,8 @@ html[lang^='zh'] .campaign-hero__tagline {
 .hero-background__grain,
 .hero-background__energy,
 .hero-background__cursor-glow,
-.hero-background__horizon-glow {
+.hero-background__horizon-glow,
+.hero-background__chinese-type {
   position: absolute;
   pointer-events: none;
 }
@@ -3226,6 +3227,37 @@ html[lang^='zh'] .campaign-hero__tagline {
     transparent 74%
   );
   filter: blur(8px);
+}
+.hero-background__chinese-type {
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  color: transparent;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: min(38vw, 58vh);
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  line-height: 0.82;
+  white-space: nowrap;
+  background:
+    radial-gradient(
+      circle 38rem at var(--cursor-x) var(--cursor-y),
+      rgba(254, 243, 199, calc(var(--cursor-intensity) * 0.12)) 0%,
+      rgba(251, 191, 36, calc(var(--cursor-intensity) * 0.055)) 30%,
+      transparent 62%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(148, 163, 184, 0.1) 0%,
+      rgba(100, 116, 139, 0.075) 48%,
+      rgba(245, 158, 11, 0.17) 100%
+    );
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: blur(0.35px);
+  opacity: 0.88;
+  transform: translate(-50%, -50%) scaleY(2.15);
 }
 .hero-background__grain {
   z-index: 1;
@@ -3307,17 +3339,10 @@ html[lang^='zh'] .campaign-hero__tagline {
   height: auto;
   overflow: visible;
 }
-.hero-guardian__silhouette {
-  color: var(--color-amber);
-  opacity: 0.088;
-  filter: saturate(0.72) drop-shadow(0 18px 34px rgba(245, 158, 11, 0.075));
-}
-.hero-guardian--dragon .hero-guardian__silhouette {
-  color: var(--color-amber);
-  opacity: 0.085;
-}
-.hero-background.is-running .hero-guardian__silhouette {
-  animation: hero-guardian-breathe 10s ease-in-out infinite;
+.hero-guardian__base {
+  opacity: 1;
+  fill-opacity: 1;
+  mix-blend-mode: normal;
 }
 .hero-guardian__surface,
 .hero-guardian__bolt {
@@ -4536,6 +4561,10 @@ html[lang^='zh'] .campaign-hero__tagline {
   .hero-guardian__bolt--glow {
     stroke-width: 5;
   }
+  .hero-background__chinese-type {
+    font-size: min(120vw, 58vh);
+    letter-spacing: -0.1em;
+  }
   .about-layout,
   .editorial-heading {
     grid-template-columns: 1fr;
@@ -4699,8 +4728,7 @@ html[lang^='zh'] .campaign-hero__tagline {
     animation: none;
   }
   .hero-background__haze,
-  .hero-guardian,
-  .hero-guardian__silhouette {
+  .hero-guardian {
     animation: none !important;
   }
   .hero-guardian__surface,

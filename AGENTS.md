@@ -25,7 +25,7 @@ Never edit an applied migration. Add a new versioned migration and coordinate sh
 
 ## Workflow and verification
 
-Inspect existing work, keep PRs small, and do not overwrite others or force-push shared branches. Branches: `feat/championship-*`, `feat/events-*`, `feat/student-*`, or `chore/*`. Run relevant checks and report actual results. Do not claim database/RLS, mainland connectivity, or browser results unless executed.
+Inspect existing work, keep PRs small, and do not overwrite others or force-push shared branches. Branches: `feat/championship-*`, `feat/events-*`, `feat/student-*`, or `chore/*`. Do not stage or commit changes unless the user explicitly requests it. Run relevant checks and report actual results. Do not claim database/RLS, mainland connectivity, or browser results unless executed.
 
 ## Mandatory AI collaboration log
 
