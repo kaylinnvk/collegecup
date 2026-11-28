@@ -12,6 +12,13 @@ interface StrikeZone {
   radius: number;
 }
 
+interface GuardianLightLayout {
+  x: number;
+  y: number;
+  scaleX: number;
+  scaleY: number;
+}
+
 interface GuardianVisualProps {
   name: GuardianName;
   viewBox: string;
@@ -286,8 +293,13 @@ export function HeroBackground() {
     let isVisible = false;
     let isRunning = false;
     let strikeTimer: number | undefined;
-    let pointerFrame = 0;
-    let scrollFrame = 0;
+    let animationFrame = 0;
+    let pointerDirty = false;
+    let scrollDirty = false;
+    let heroBounds: DOMRect | undefined;
+    let titleBounds: DOMRect | undefined;
+    let dragonLightLayout: GuardianLightLayout | undefined;
+    let phoenixLightLayout: GuardianLightLayout | undefined;
     let currentDragonX = 0;
     let currentDragonY = 0;
     let currentPhoenixX = 0;
@@ -300,44 +312,90 @@ export function HeroBackground() {
     let currentLightY = 50;
     let targetLightX = 50;
     let targetLightY = 50;
+    let targetLightPixelX = 0;
+    let targetLightPixelY = 0;
     let currentLightIntensity = 0;
     let targetLightIntensity = 0;
     let currentTitleX = 50;
     let targetTitleX = 50;
+    let dragonScrollY = 0;
+    let phoenixScrollY = 0;
 
-    const updateGlobalCursorLight = () => {
-      const heroBounds = hero.getBoundingClientRect();
-      if (!heroBounds.width || !heroBounds.height) return;
+    const applyGlobalCursorLight = () => {
+      const bounds = heroBounds;
+      if (!bounds?.width || !bounds.height) return;
       globalCursorGradientRef.current?.setAttribute('cx', (currentLightX * 10).toFixed(1));
       globalCursorGradientRef.current?.setAttribute('cy', (currentLightY * 10).toFixed(1));
       globalCursorGradientRef.current?.setAttribute('r', '460');
 
       const setTransform = (
         target: SVGGElement | null,
-        svg: Element | null,
-        viewBox: { x: number; y: number; width: number; height: number },
+        layout: GuardianLightLayout | undefined,
+        translateX: number,
+        translateY: number,
       ) => {
-        if (!target || !(svg instanceof SVGSVGElement)) return;
-        const bounds = svg.getBoundingClientRect();
-        if (!bounds.width || !bounds.height) return;
-        const x = ((bounds.left - heroBounds.left) / heroBounds.width) * 1000;
-        const y = ((bounds.top - heroBounds.top) / heroBounds.height) * 1000;
-        const scaleX = ((bounds.width / heroBounds.width) * 1000) / viewBox.width;
-        const scaleY = ((bounds.height / heroBounds.height) * 1000) / viewBox.height;
+        if (!target || !layout) return;
+        const x = layout.x + (translateX / bounds.width) * 1000;
+        const y = layout.y + (translateY / bounds.height) * 1000;
         target.setAttribute(
           'transform',
-          `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scaleX.toFixed(5)} ${scaleY.toFixed(5)}) translate(${-viewBox.x} ${-viewBox.y})`,
+          `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${layout.scaleX.toFixed(5)} ${layout.scaleY.toFixed(5)})`,
         );
       };
 
-      const dragonSvg = background.querySelector('.hero-guardian--dragon .hero-guardian__svg');
-      const phoenixSvg = background.querySelector('.hero-guardian--phoenix .hero-guardian__svg');
-      const dragonViewBox = { x: 20, y: 95, width: 650, height: 640 };
-      const phoenixViewBox = { x: 970, y: 35, width: 700, height: 780 };
-      setTransform(dragonMaskRef.current, dragonSvg, dragonViewBox);
-      setTransform(dragonRimRef.current, dragonSvg, dragonViewBox);
-      setTransform(phoenixMaskRef.current, phoenixSvg, phoenixViewBox);
-      setTransform(phoenixRimRef.current, phoenixSvg, phoenixViewBox);
+      setTransform(
+        dragonMaskRef.current,
+        dragonLightLayout,
+        currentDragonX,
+        currentDragonY + dragonScrollY,
+      );
+      setTransform(
+        dragonRimRef.current,
+        dragonLightLayout,
+        currentDragonX,
+        currentDragonY + dragonScrollY,
+      );
+      setTransform(
+        phoenixMaskRef.current,
+        phoenixLightLayout,
+        currentPhoenixX,
+        currentPhoenixY + phoenixScrollY,
+      );
+      setTransform(
+        phoenixRimRef.current,
+        phoenixLightLayout,
+        currentPhoenixX,
+        currentPhoenixY + phoenixScrollY,
+      );
+    };
+
+    const cacheLayout = () => {
+      heroBounds = hero.getBoundingClientRect();
+      titleBounds = hero.querySelector<HTMLElement>('.campaign-title__text')?.getBoundingClientRect();
+      const heroRect = heroBounds;
+      if (!heroRect.width || !heroRect.height) return;
+
+      const toLightLayout = (svg: SVGSVGElement | null, viewBox: { x: number; y: number; width: number; height: number }) => {
+        if (!svg) return undefined;
+        const svgBounds = svg.getBoundingClientRect();
+        if (!svgBounds.width || !svgBounds.height) return undefined;
+        return {
+          x: ((svgBounds.left - heroRect.left) / heroRect.width) * 1000 - viewBox.x * (((svgBounds.width / heroRect.width) * 1000) / viewBox.width),
+          y: ((svgBounds.top - heroRect.top) / heroRect.height) * 1000 - viewBox.y * (((svgBounds.height / heroRect.height) * 1000) / viewBox.height),
+          scaleX: ((svgBounds.width / heroRect.width) * 1000) / viewBox.width,
+          scaleY: ((svgBounds.height / heroRect.height) * 1000) / viewBox.height,
+        };
+      };
+
+      dragonLightLayout = toLightLayout(
+        background.querySelector<SVGSVGElement>('.hero-guardian--dragon .hero-guardian__svg'),
+        { x: 20, y: 95, width: 650, height: 640 },
+      );
+      phoenixLightLayout = toLightLayout(
+        background.querySelector<SVGSVGElement>('.hero-guardian--phoenix .hero-guardian__svg'),
+        { x: 970, y: 35, width: 700, height: 780 },
+      );
+      applyGlobalCursorLight();
     };
 
     const clearStrikeTimer = () => {
@@ -406,7 +464,6 @@ export function HeroBackground() {
       background.dataset.strike = side;
       hero.classList.remove('is-lightning');
       background.classList.remove('is-striking');
-      void background.offsetWidth;
       background.classList.add('is-striking');
       hero.classList.add('is-lightning');
 
@@ -419,7 +476,21 @@ export function HeroBackground() {
       }, decay);
     };
 
-    const animatePointer = () => {
+    const runAnimationFrame = () => {
+      animationFrame = 0;
+      if (!isRunning) return;
+
+      if (scrollDirty && heroBounds) {
+        cacheLayout();
+        const top = hero.getBoundingClientRect().top;
+        dragonScrollY = Math.max(0, Math.min(68, -top * 0.08));
+        phoenixScrollY = dragonScrollY * 0.62;
+        background.style.setProperty('--dragon-scroll-y', `${dragonScrollY.toFixed(2)}px`);
+        background.style.setProperty('--phoenix-scroll-y', `${phoenixScrollY.toFixed(2)}px`);
+        scrollDirty = false;
+      }
+
+      if (!pointerDirty) return;
       currentDragonX += (targetDragonX - currentDragonX) * 0.09;
       currentDragonY += (targetDragonY - currentDragonY) * 0.09;
       currentPhoenixX += (targetPhoenixX - currentPhoenixX) * 0.09;
@@ -435,10 +506,12 @@ export function HeroBackground() {
       background.style.setProperty('--phoenix-y', `${currentPhoenixY.toFixed(2)}px`);
       background.style.setProperty('--cursor-x', `${currentLightX.toFixed(2)}%`);
       background.style.setProperty('--cursor-y', `${currentLightY.toFixed(2)}%`);
+      background.style.setProperty('--cursor-x-px', `${targetLightPixelX.toFixed(1)}px`);
+      background.style.setProperty('--cursor-y-px', `${targetLightPixelY.toFixed(1)}px`);
       background.style.setProperty('--cursor-intensity', currentLightIntensity.toFixed(3));
       hero.style.setProperty('--cursor-intensity', currentLightIntensity.toFixed(3));
       hero.style.setProperty('--cursor-title-x', `${currentTitleX.toFixed(2)}%`);
-      updateGlobalCursorLight();
+      applyGlobalCursorLight();
 
       const remaining =
         Math.abs(targetDragonX - currentDragonX) +
@@ -448,14 +521,18 @@ export function HeroBackground() {
         Math.abs(targetLightIntensity - currentLightIntensity) * 100 +
         Math.abs(targetTitleX - currentTitleX);
       if (remaining > 0.1) {
-        pointerFrame = window.requestAnimationFrame(animatePointer);
+        animationFrame = window.requestAnimationFrame(runAnimationFrame);
       } else {
         currentDragonX = targetDragonX;
         currentDragonY = targetDragonY;
         currentPhoenixX = targetPhoenixX;
         currentPhoenixY = targetPhoenixY;
-        pointerFrame = 0;
+        pointerDirty = false;
       }
+    };
+
+    const scheduleAnimationFrame = () => {
+      if (!animationFrame) animationFrame = window.requestAnimationFrame(runAnimationFrame);
     };
 
     const resetPointer = () => {
@@ -464,32 +541,31 @@ export function HeroBackground() {
       targetPhoenixX = 0;
       targetPhoenixY = 0;
       targetLightIntensity = 0;
-      if (!pointerFrame) pointerFrame = window.requestAnimationFrame(animatePointer);
+      pointerDirty = true;
+      scheduleAnimationFrame();
     };
 
     const handlePointerMove = (event: PointerEvent) => {
       if (!window.matchMedia(FINE_POINTER_QUERY).matches || event.pointerType === 'touch') return;
-      const bounds = hero.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      if (!heroBounds?.width || !heroBounds.height) return;
+      const x = (event.clientX - heroBounds.left) / heroBounds.width - 0.5;
+      const y = (event.clientY - heroBounds.top) / heroBounds.height - 0.5;
       targetDragonX = -x * 22;
       targetDragonY = -y * 12;
       targetPhoenixX = x * 18;
       targetPhoenixY = y * 10;
       targetLightX = Math.max(
         0,
-        Math.min(100, ((event.clientX - bounds.left) / bounds.width) * 100),
+        Math.min(100, ((event.clientX - heroBounds.left) / heroBounds.width) * 100),
       );
       targetLightY = Math.max(
         0,
-        Math.min(100, ((event.clientY - bounds.top) / bounds.height) * 100),
+        Math.min(100, ((event.clientY - heroBounds.top) / heroBounds.height) * 100),
       );
+      targetLightPixelX = event.clientX - heroBounds.left;
+      targetLightPixelY = event.clientY - heroBounds.top;
       targetLightIntensity = 0.62;
-      currentLightX = targetLightX;
-      currentLightY = targetLightY;
-      const title = hero.querySelector<HTMLElement>('.campaign-title__text');
-      if (title) {
-        const titleBounds = title.getBoundingClientRect();
+      if (titleBounds?.width && titleBounds.height) {
         const nearestX = Math.max(titleBounds.left, Math.min(event.clientX, titleBounds.right));
         const nearestY = Math.max(titleBounds.top, Math.min(event.clientY, titleBounds.bottom));
         const distance = Math.hypot(event.clientX - nearestX, event.clientY - nearestY);
@@ -500,22 +576,18 @@ export function HeroBackground() {
         // distance falloff read as a metallic surface reflection rather than a second light.
         targetLightIntensity = Math.max(0, Math.min(0.52, 0.52 * (1 - distance / 560)));
       }
-      if (!pointerFrame) pointerFrame = window.requestAnimationFrame(animatePointer);
+      pointerDirty = true;
+      scheduleAnimationFrame();
     };
 
     const handleScroll = () => {
-      if (!isRunning || reducedMotion.matches || scrollFrame) return;
-      scrollFrame = window.requestAnimationFrame(() => {
-        const top = hero.getBoundingClientRect().top;
-        const parallax = Math.max(0, Math.min(68, -top * 0.08));
-        background.style.setProperty('--dragon-scroll-y', `${parallax.toFixed(2)}px`);
-        background.style.setProperty('--phoenix-scroll-y', `${(parallax * 0.62).toFixed(2)}px`);
-        scrollFrame = 0;
-      });
+      if (!isRunning || reducedMotion.matches) return;
+      scrollDirty = true;
+      scheduleAnimationFrame();
     };
 
     const handleResize = () => {
-      updateGlobalCursorLight();
+      cacheLayout();
     };
 
     const stopMotion = () => {
@@ -529,10 +601,10 @@ export function HeroBackground() {
       hero.removeEventListener('pointerleave', resetPointer);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
-      if (pointerFrame) window.cancelAnimationFrame(pointerFrame);
-      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
-      pointerFrame = 0;
-      scrollFrame = 0;
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+      pointerDirty = false;
+      scrollDirty = false;
       currentDragonX = 0;
       currentDragonY = 0;
       currentPhoenixX = 0;
@@ -541,6 +613,8 @@ export function HeroBackground() {
       targetDragonY = 0;
       targetPhoenixX = 0;
       targetPhoenixY = 0;
+      dragonScrollY = 0;
+      phoenixScrollY = 0;
       background.style.setProperty('--dragon-x', '0px');
       background.style.setProperty('--dragon-y', '0px');
       background.style.setProperty('--phoenix-x', '0px');
@@ -548,6 +622,8 @@ export function HeroBackground() {
       background.style.setProperty('--dragon-scroll-y', '0px');
       background.style.setProperty('--phoenix-scroll-y', '0px');
       background.style.setProperty('--cursor-intensity', '0');
+      background.style.setProperty('--cursor-x-px', '50%');
+      background.style.setProperty('--cursor-y-px', '50%');
       hero.style.setProperty('--cursor-intensity', '0');
     };
 
@@ -565,8 +641,9 @@ export function HeroBackground() {
       hero.addEventListener('pointerleave', resetPointer);
       window.addEventListener('scroll', handleScroll, { passive: true });
       window.addEventListener('resize', handleResize, { passive: true });
-      handleScroll();
-      handleResize();
+      cacheLayout();
+      scrollDirty = true;
+      scheduleAnimationFrame();
       scheduleStrike(
         window.matchMedia('(pointer: coarse)').matches
           ? randomBetween(3200, 4700)
@@ -584,11 +661,15 @@ export function HeroBackground() {
     );
 
     observer.observe(hero);
+    const resizeObserver =
+      typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(cacheLayout);
+    resizeObserver?.observe(hero);
     document.addEventListener('visibilitychange', syncMotion);
     reducedMotion.addEventListener('change', syncMotion);
 
     return () => {
       observer.disconnect();
+      resizeObserver?.disconnect();
       document.removeEventListener('visibilitychange', syncMotion);
       reducedMotion.removeEventListener('change', syncMotion);
       stopMotion();

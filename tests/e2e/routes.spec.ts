@@ -219,10 +219,12 @@ test('domain-card graphics stay clipped behind readable content in both locales'
   await page.goto('/dev/design-system');
 
   const featured = page.locator('.college-identity-card');
-  const match = page.locator('.match-card');
+  const match = page.locator('.match-card').first();
+  const responsiveMatch = page.locator('.ds-responsive-preview .match-card');
 
   await expect(featured.locator('.domain-card__background')).toBeVisible();
   await expect(match.locator('.match-card__sport-icon svg')).toBeVisible();
+  await expect(responsiveMatch.locator('.match-card__sport-icon svg')).toBeVisible();
 
   const initial = await page.evaluate(() => {
     const card = document.querySelector<HTMLElement>('.college-identity-card');
@@ -272,6 +274,38 @@ test('domain-card graphics stay clipped behind readable content in both locales'
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh');
   await expect(featured).toHaveCSS('--sports-graphic-angle', '132deg');
   await expect(match.locator('.match-card__sport-icon svg')).toBeVisible();
+});
+
+test('responsive dashboard composes shared cards without viewport clipping', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/dev/design-system');
+
+  await page.getByRole('button', { name: /Mobile 390px/i }).click();
+  const preview = page.locator('.ds-responsive-preview');
+  await preview.scrollIntoViewIfNeeded();
+
+  await expect(preview.locator('.impact-card')).toHaveCount(3);
+  await expect(preview.locator('.match-card')).toBeVisible();
+  await expect(preview.locator('.announcement-card')).toBeVisible();
+  await expect(preview.locator('.standings-table')).toBeVisible();
+  await expect(preview.locator('.standings-table__header')).toBeVisible();
+
+  const layout = await preview.evaluate((element) => {
+    const items = Array.from(element.querySelectorAll<HTMLElement>('.impact-card, .match-card, .announcement-card, .standings-table'));
+    const rect = element.getBoundingClientRect();
+    return {
+      itemsWithinPreview: items.every((item) => {
+        const itemRect = item.getBoundingClientRect();
+        return itemRect.left >= rect.left && itemRect.right <= rect.right;
+      }),
+      previewOverflow: element.scrollWidth > element.clientWidth,
+      documentOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    };
+  });
+
+  expect(layout.itemsWithinPreview).toBe(true);
+  expect(layout.previewOverflow).toBe(false);
+  expect(layout.documentOverflow).toBe(false);
 });
 
 test('spotlight card shares its cursor light across surface and border', async ({ page }) => {

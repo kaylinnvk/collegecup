@@ -23,6 +23,27 @@ Use strict TypeScript, accessible semantics, translated UI strings, async reposi
 
 Never edit an applied migration. Add a new versioned migration and coordinate shared schema/contract/dependency changes. Person A owns final achievement normalization; no other feature duplicates scoring.
 
+## Design system compliance
+
+Before implementing a page, feature, or UI component:
+
+1. Read `DESIGN.md` and `docs/COMPONENTS.md`.
+2. Search the existing shared component library for a suitable implementation.
+3. Reuse existing components and variants whenever possible.
+4. Compose complex interfaces from existing primitives.
+5. Extend a shared component when genuinely reusable functionality is missing.
+6. Create a new shared component only when no suitable implementation exists.
+
+Do not recreate existing components with local HTML/CSS, duplicate shared styles, make page-specific versions of approved components without justification, hardcode design values when suitable tokens exist, introduce incompatible button or badge geometry, apply English typography rules indiscriminately to Chinese, modify a shared component solely for one page, or use global zoom/arbitrary scaling to repair responsive layouts.
+
+Shared components are the single source of truth for appearance and behavior. Feature pages provide data, state, event handlers, layout, composition, and appropriate variants; reusable visual implementation belongs in shared components. Preserve compatibility for existing consumers when changing a shared component.
+
+New reusable components must follow `DESIGN.md`, use current tokens/primitives, support applicable responsive, accessibility, and bilingual behavior, appear in the design-system showcase, be documented in `docs/COMPONENTS.md`, and have significant decisions recorded in the current AI collaboration log.
+
+Before finishing a frontend task, verify reuse/no needless duplication, surface-specific contrast, typography, approved button/badge and card geometry, desktop/tablet/mobile responsiveness, English/Chinese layout, keyboard access, and reduced-motion behavior. Run the applicable lint, typecheck, tests, build, and rendered 100%-zoom screenshot checks.
+
+Before implementing or materially revising a student or admin dashboard layout, consult the applicable visual references in `docs/design-references/dashboard/` as well as `DESIGN.md` and `docs/COMPONENTS.md`. Treat those references as composition and hierarchy guidance only: retain approved tokens, typography, geometry, accessibility requirements, shared components, and verified product data. The responsive dashboard in the design-system showcase is a temporary component-composition demonstration, not an approved final dashboard layout.
+
 ## Workflow and verification
 
 Inspect existing work, keep PRs small, and do not overwrite others or force-push shared branches. Branches: `feat/championship-*`, `feat/events-*`, `feat/student-*`, or `chore/*`. Do not stage or commit changes unless the user explicitly requests it. Run relevant checks and report actual results. Do not claim database/RLS, mainland connectivity, or browser results unless executed.

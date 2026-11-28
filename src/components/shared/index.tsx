@@ -104,16 +104,26 @@ export function CollegeIdentityCard({
 
 export function StandingsTable({ rankings }: { rankings: Ranking[] }) {
   return (
-    <ol className="standings-list" aria-label="Demo college standings">
-      {rankings.map((ranking) => (
-        <li key={ranking.college.id}>
-          <span className="standings-list__rank">{ranking.rank ?? '—'}</span>
-          <CollegeLogo college={ranking.college} className="standings-list__logo" />
-          <strong lang="en">{ranking.college.nameEn}</strong>
-          <span className="standings-list__points">{ranking.championshipScore ?? '—'} <small>PTS</small></span>
-        </li>
-      ))}
-    </ol>
+    <section className="standings-table" aria-label="Demo college standings">
+      <div className="standings-table__header" aria-hidden="true">
+        <span>Rank</span>
+        <span>College</span>
+        <span>Points</span>
+      </div>
+      <ol className="standings-list">
+        {rankings.map((ranking) => (
+          <li key={ranking.college.id}>
+            <span className="standings-list__rank">{ranking.rank ?? '—'}</span>
+            <CollegeLogo college={ranking.college} className="standings-list__logo" />
+            <span className="standings-list__college">
+              <strong lang="en">{ranking.college.nameEn}</strong>
+              <small lang="zh">{ranking.college.nameZh}</small>
+            </span>
+            <span className="standings-list__points">{ranking.championshipScore ?? '—'} <small>PTS</small></span>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
@@ -189,8 +199,28 @@ export function AnnouncementCard({ title, body, meta, action }: { title: string;
   return <article className="announcement-card"><span className="domain-card__background domain-card__background--announcement" aria-hidden="true" /><span className="announcement-card__meta"><Trophy aria-hidden="true" /> {meta}</span><h3>{title}</h3><p>{body}</p>{action && <span className="announcement-card__action">{action}<ArrowUpRight aria-hidden="true" /></span>}</article>;
 }
 
-export function EventTimeline({ items }: { items: Array<{ time: string; title: string; detail: string }> }) {
-  return <ol className="event-timeline">{items.map((item) => <li key={`${item.time}-${item.title}`}><time>{item.time}</time><div><strong>{item.title}</strong><p>{item.detail}</p></div></li>)}</ol>;
+export type TimelineItem = {
+  time: string;
+  title: string;
+  detail: string;
+  state?: 'completed' | 'active' | 'upcoming';
+};
+
+export function EventTimeline({ items }: { items: TimelineItem[] }) {
+  return (
+    <ol className="event-timeline">
+      {items.map((item) => (
+        <li key={`${item.time}-${item.title}`} data-state={item.state ?? 'upcoming'}>
+          <time>{item.time}</time>
+          <span className="event-timeline__marker" aria-hidden="true" />
+          <div className="event-timeline__content">
+            <strong>{item.title}</strong>
+            <p>{item.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 export function ImpactCard({ label, value, detail, unit, variant = 'light', achievement = false }: { label: string; value: number; detail?: string; unit?: string; variant?: 'light' | 'featured'; achievement?: boolean }) {

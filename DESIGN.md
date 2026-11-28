@@ -254,6 +254,14 @@ Motion primitives are opt-in: tilt, spotlight, magnetic, parallax, image reveal,
 
 ## 12. Reusable interaction patterns
 
+## Responsive layout foundations
+
+Build production layouts from the shared container and spacing tokens rather than one-off viewport calculations. The standard content container is `--content-width` (1160px); wide public compositions may use `--content-width-wide` (1240px). Keep a 16px minimum page gutter on narrow screens and 24px on the design-system/wide documentation surface. Use the 4px-based `--space-*` rhythm: responsive sections step from 48px desktop (`--space-12`) to 40px on small screens, and component grids use 24px / 20px / 16px gaps as their available width changes.
+
+Desktop layouts begin with a 12-column intent, tablet layouts use 8 columns, and mobile layouts use 4 columns. Equal-card groups divide their available columns evenly; primary-content/sidebar layouts use 8/4 on desktop and stack at tablet width. Preserve dense comparison tables in an intentional horizontal-scroll wrapper rather than collapsing their columns into unreadable text. Navigation and action groups wrap or stack before controls fall below their 44px minimum target. Use container queries for reusable compositions that must respond to their allocated width (including embedded previews); do not use CSS zoom or transform scaling to simulate a breakpoint.
+
+The design-system responsive preview renders an unscaled 1440px, 768px, or 390px container with these same grid rules. It must demonstrate actual shared card, match, table, navigation, and action components. `EventTimeline` is the shared schedule primitive: Teko times, Kanit headings, Inter descriptions, a single terminating connector, and explicit `completed`, `active`, or `upcoming` marker states. Its content columns may shrink for narrow space, but long bilingual descriptions must wrap naturally.
+
 Shared pointer primitives live in `src/components/motion/interactions.tsx`:
 
 - `TiltCard`: restrained pointer-relative 3D rotation using motion values and the shared championship spring.
@@ -288,6 +296,30 @@ The signed-out `/` campaign is the most expressive surface: oversized display ty
 
 Management pages retain the same tokens, font hierarchy and status language but prioritize tables, forms, validation, audit context and keyboard speed. Do not add magnetic controls, ambient parallax, tilted form surfaces or decorative gallery transitions to management workflows.
 
+## Dashboard art direction (future implementation)
+
+Consult `docs/design-references/dashboard/README.md` and the relevant approved reference assets before designing a major dashboard layout. These references establish visual direction; they do not override the shared component system, documented tokens, reliable domain contracts, accessibility requirements, or this file's media-rights rules.
+
+### Student dashboard
+
+The future signed-in student dashboard is a premium digital championship experience rather than a generic SaaS or administrative portal. Its primary purpose is engagement, college identity, sporting excitement, and personal relevance. Use an intentional asymmetric bento composition on the 12-column foundation: establish a clear focal surface, vary card spans by importance, and combine immersive editorial media, standing data, functional controls, and personal context. Do not turn the page into an equal-sized grid of white cards.
+
+Prioritize the composition according to available, reliable data: personalized college and season overview; championship standings; live or featured matches; meaningful performance visualizations; upcoming fixtures; sporting moments; college announcements; and personal participation or contribution history. Dark navy featured surfaces may sit alongside lighter functional surfaces. Use layered foreground type, low-contrast background typography, oversized ranks or values, local college identity, restrained diagonal speed geometry, and localized blue/amber illumination only where they improve the hierarchy. Decorative layers stay non-interactive, clipped, low contrast, and below content.
+
+Photography is central to this surface. Prefer authorized CUHK-Shenzhen sports-event photography of athletes, teams, competitions, venues, and college communities. Use full-bleed crops with an appropriate gradient or translucent scrim whenever text overlays an image. Never present stock or generated imagery as university coverage, and never substitute a generic sports icon for event photography. When approved photography is unavailable, use the shared `ImagePlaceholder` with an explicit replacement label.
+
+Visualizations must answer a product question, not decorate empty space. Depending on reliable available data, use appropriate accessible charts for season points progression, college comparisons, points by competition or category, rank movement, participation, individual contributions, or match statistics. Use semantic colors, readable labels, responsive containers, Teko tabular numerals for data emphasis, and meaningful loading, empty, and error states. Do not imply facts, trends, or results that the data does not support.
+
+Use approved shared motion selectively: score transitions, chart entrances or updates, focused cursor illumination, image reveal/parallax, card expansion, and restrained scroll reveals. The dashboard must remain visually compelling without hover. Fine-pointer effects never gate content; touch and reduced-motion modes retain an equally complete static experience, and motion must remain performant and secondary to reading tasks.
+
+### Admin dashboard
+
+The admin dashboard shares the Modern Championship palette, type roles, angular action language, rounded component geometry, and shared controls, but it is deliberately more functional and information-dense. Favor stable tables, filters, forms, audit context, bulk or operational actions, and clear status feedback. Minimize large photographic surfaces and decorative or cursor-reactive motion. Use editorial hierarchy only where it improves scanning or prioritization; never compromise accuracy, keyboard speed, or readability for spectacle.
+
+### Showcase status
+
+The responsive dashboard in the design-system showcase is a temporary component-composition demonstration. It validates shared primitives and responsive behavior only; its temporary content hierarchy, bento layout, and visual composition are not approved as the final student dashboard design. Do not use it as a product-design brief or reproduce it as the production dashboard.
+
 ## Domain sports-graphic system
 
 Domain cards use a dedicated, non-interactive background layer for sports graphics. The layer is absolutely positioned inside the card, clips at the card's rounded outer boundary, uses `pointer-events: none`, and remains below all functional content through the shared z-layer tokens. Do not place decorative shapes in the content flow or allow them to overlap labels, emblems, scores, actions, or status indicators.
@@ -309,6 +341,10 @@ The close control is a navy X in a 44px transparent hit target at the top right,
 Use shared `StatusBadge`, `Skeleton`, `Spinner`, `EmptyState`, `ErrorState`, and `Toast` primitives for loading and feedback rather than feature-local imitations. Status badges use a compact forward-slanted silhouette with subtly clipped corners, formed by a clipped background layer; keep the text and LIVE dot undistorted and centered, with no heavy border, offset shadow, or bevel. English labels are uppercase Kanit 900 Italic with restrained tracking; Chinese labels use Noto Sans SC 700 or 900 without synthetic slant. Width follows content while height and padding remain consistent. LIVE is electric blue with white type and a centered white activity dot; published uses saturated green with white type, draft uses amber with navy type, and issue uses saturated red with white type. Maintain WCAG AA text contrast and never use pastel-only status fills as the primary semantic signal.
 
 Loading surfaces reserve final content space with purposeful skeleton bars and a contained spinner; shimmer is subtle and respects reduced motion. Empty and error cards use a clear visual marker, concise hierarchy, and one recoverable next action where applicable. Success toasts are compact, retain a clear dismiss target, and use a quiet green surface with strong readable type. Feedback motion is short and functional; reduced-motion users receive the same content without repeating shimmer, pulse, or entrance effects.
+
+## 20. Shared dashboard components
+
+The shared `StandingsTable` is the single standings presentation: retain its navy column header, aligned rank/college/points columns, local emblems, bilingual names, Teko numerical hierarchy, and first-place highlight. Do not recreate it with a generic table in a dashboard or responsive example. `ImpactCard` foregrounds are surface-semantic: light cards use navy label/value/unit text and muted slate support text; featured cards use slate-white foregrounds, with amber reserved for the explicit `achievement` accent. Responsive dashboard compositions use shared cards, badges, actions, and feedback states, with `minmax(0, 1fr)`/`min-width: 0` for adaptable grids; table scrolling is local and only used where comparison columns require it.
 
 ## 18. Bilingual typography contract
 
@@ -337,6 +373,10 @@ Guardian base silhouettes are fully opaque, normal-compositing dark navy/slate S
 A single visibility-aware controller schedules sparse lightning strikes and synchronizes each bolt with a localized radial surface gradient, contour rim, atmospheric bloom, nearby energy trails, and a title-surface reflection. The contour paths are inlined so they can be used as local SVG mask content; their geometry matches the public hero SVG assets. Each event provides position, radius, intensity, duration, and decay/afterglow through shared CSS properties, rather than independent random flashes. Vary strike side, anatomical target, intensity, decay, and interval. Use `--color-amber`, `--color-gold`, and `--color-pale-gold` for the shared glow system; reserve electric blue for UI such as the primary action. Reveal surface areas as well as edges, then decay gradually to the idle scene. Avoid persistent neon outlines, disconnected decorative arcs, rapid flashing, or illumination that competes with the title.
 
 The same controller also provides one fine-pointer environmental light: one cursor position, broad radius, and intensity model are written as CSS properties without React render work. The cursor position is measured from `clientX`/`clientY` against the hero `getBoundingClientRect()`; do not use element-relative pointer coordinates or interpolate the light center. Render one full-hero SVG radial field, then project the actual rendered guardian SVG bounds into that field for masks and rims. This avoids separate creature-local gradients and ensures exactly one spatial illumination center through the title, guardians, and atmosphere. Cursor light is medium-intensity and local; it coexists with low ambient contour visibility and high-intensity lightning. Fade its intensity smoothly on hero exit, disable it for coarse pointers and reduced motion, and pause its work with the hero when offscreen or hidden. Never replace the user’s cursor or apply a hard-edged spotlight.
+
+Hero cursor performance is part of that controller contract: pointer events only record the latest coordinates, and one requestAnimationFrame coordinator applies all visual writes. Cache hero/title/guardian geometry and refresh it through resize or layout lifecycle work rather than reading bounding rectangles on each pointer event or animation frame. Keep the single shared SVG illumination source; do not add component state, duplicate pointer listeners, or independent animation loops for individual guardians or title layers. Prefer transform/opacity movement for ambient layers, reserve expensive SVG blur for brief lightning moments, and cancel the frame, timers, observers, and listeners when the hero is offscreen, hidden, reduced-motion, or unmounted.
+
+Hero cursor performance is part of that controller contract: pointer events only record the latest coordinates, and one requestAnimationFrame coordinator applies all visual writes. Cache hero/title/guardian geometry and refresh it through resize or layout lifecycle work rather than reading bounding rectangles on each pointer event or animation frame. Keep the single shared SVG illumination source; do not add component state, duplicate pointer listeners, or independent animation loops for individual guardians or title layers. Prefer transform/opacity movement for ambient layers, reserve expensive SVG blur for brief lightning moments, and cancel the frame, timers, observers, and listeners when the hero is offscreen, hidden, reduced-motion, or unmounted.
 
 The guardian layers use independent, small cursor offsets with interpolated requestAnimationFrame updates, restrained CSS float/breathing, slow amber haze drift, and capped scroll parallax. Pointer handlers must not trigger React renders. Touch devices use lower-frequency strikes without cursor tracking. Pause strikes and ambient motion when the hero is offscreen or the document is hidden. Reduced-motion mode keeps the static navy composition and disables strikes, parallax, floating, and haze drift.
 

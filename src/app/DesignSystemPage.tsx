@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { Bell, ChevronRight, Filter, MoreHorizontal } from 'lucide-react';
 import { PageContainer, SectionHeading } from '@/components/layout/PageContainer';
 import { AnimatedNumber, MotionReveal, StaggerContainer } from '@/components/motion';
@@ -91,6 +91,12 @@ const collegeOptions = COLLEGES.slice(0, 3).map((college) => ({
     />
   ),
 }));
+const responsivePreviewWidths = {
+  desktop: '1440px',
+  tablet: '768px',
+  mobile: '390px',
+} as const;
+type ResponsivePreview = keyof typeof responsivePreviewWidths;
 function ShowcaseSection({
   title,
   description,
@@ -135,6 +141,7 @@ export function DesignSystemPage() {
   const [page, setPage] = useState(1);
   const [open, setOpen] = useState(false);
   const [toast, setToast] = useState(true);
+  const [responsivePreview, setResponsivePreview] = useState<ResponsivePreview>('desktop');
   return (
     <PageContainer className="design-system-page">
       <SectionHeading
@@ -474,20 +481,101 @@ export function DesignSystemPage() {
       </ShowcaseSection>
       <ShowcaseSection
         title="11. Responsive layout examples"
-        description="Start from the shared container and 12-column desktop intent, then stack only when content needs it."
+        description="These isolated previews use the same card, match, table, navigation, and action primitives at their actual container widths—not a scaled desktop mockup."
       >
-        <div className="ds-responsive-grid">
-          <div>12-column desktop container</div>
-          <div>Two-column tablet region</div>
-          <div>One-column mobile stack</div>
+        <div className="ds-responsive-layout">
+          <div className="ds-responsive-layout__controls" role="group" aria-label="Responsive preview width">
+            {(Object.keys(responsivePreviewWidths) as ResponsivePreview[]).map((preview) => (
+              <Button
+                key={preview}
+                variant={responsivePreview === preview ? 'accent' : 'ghost'}
+                aria-pressed={responsivePreview === preview}
+                onClick={() => setResponsivePreview(preview)}
+              >
+                {preview[0]!.toUpperCase() + preview.slice(1)}
+                <small>{responsivePreviewWidths[preview]}</small>
+              </Button>
+            ))}
+          </div>
+          <p className="ds-responsive-layout__note">
+            Container: {responsivePreviewWidths[responsivePreview]} · shared 24px / 20px / 16px gutters · 24px / 20px / 16px grid gaps
+          </p>
+          <div className="ds-responsive-preview__viewport">
+            <section
+              className="ds-responsive-preview"
+              data-preview={responsivePreview}
+              aria-label={`${responsivePreview} responsive layout preview`}
+              style={{ '--responsive-preview-width': responsivePreviewWidths[responsivePreview] } as CSSProperties}
+            >
+              <header className="ds-responsive-preview__header">
+                <div>
+                  <span className="sports-kicker">DEMO DASHBOARD</span>
+                  <h3>Championship overview</h3>
+                </div>
+                <nav className="ds-responsive-preview__nav" aria-label="Preview navigation">
+                  <a href="#responsive-layouts">Standings</a>
+                  <a href="#responsive-layouts">Fixtures</a>
+                  <a href="#responsive-layouts">Moments</a>
+                </nav>
+                <div className="ds-responsive-preview__actions">
+                  <Button variant="ghost">Filter</Button>
+                  <Button>View schedule</Button>
+                </div>
+              </header>
+              <div className="ds-responsive-preview__metrics">
+                <ImpactCard label="College rank" value={1} unit="/ 8" />
+                <ImpactCard label="Championship points" value={180} unit="PTS" variant="featured" />
+                <ImpactCard label="Upcoming fixtures" value={4} unit="MATCHES" />
+              </div>
+              <div className="ds-responsive-preview__grid">
+                <div className="ds-responsive-preview__match">
+                  <MatchCard
+                    title="Basketball"
+                    sport="Basketball"
+                    status="live"
+                    home={{ name: 'Shaw', logoSrc: '/images/colleges/shaw.png' }}
+                    away={{ name: 'Muse', logoSrc: '/images/colleges/muse.png' }}
+                    score="42–38"
+                    detail="08:20 remaining"
+                    venue="Campus Court"
+                  />
+                </div>
+                <aside className="ds-responsive-preview__sidebar">
+                  <AnnouncementCard
+                    meta="Sample update"
+                    title="Registration closes Friday"
+                    body="Keep supporting information beside primary match content until the layout needs to stack."
+                    action="View details"
+                  />
+                </aside>
+                <section className="ds-responsive-preview__table" aria-labelledby="responsive-table-title">
+                  <div className="ds-responsive-preview__table-heading">
+                    <div>
+                      <span className="sports-kicker">RESPONSIVE TABLE</span>
+                      <h4 id="responsive-table-title">College standings</h4>
+                    </div>
+                    <span>Horizontal scroll remains available when columns must stay comparable.</span>
+                  </div>
+                  <StandingsTable rankings={demoRankings} />
+                </section>
+              </div>
+            </section>
+          </div>
         </div>
-        <EventTimeline
-          items={[
-            { time: '09:00', title: 'Check-in', detail: 'Sample timeline item' },
-            { time: '10:00', title: 'Opening play', detail: 'Sample timeline item' },
-            { time: '12:00', title: 'Results', detail: 'Sample timeline item' },
-          ]}
-        />
+        <section className="ds-timeline-panel" aria-labelledby="schedule-timeline-title">
+          <div>
+            <span className="sports-kicker">SCHEDULE COMPONENT</span>
+            <h3 id="schedule-timeline-title">Event timeline</h3>
+            <p>Use the shared schedule component for completed, active, and upcoming sessions; it remains readable with longer bilingual copy.</p>
+          </div>
+          <EventTimeline
+            items={[
+              { time: '09:00', title: 'Check-in complete', detail: 'Teams have confirmed attendance at the Campus Court entrance.', state: 'completed' },
+              { time: '10:00', title: 'Basketball semifinal', detail: 'Shaw College vs Muse College · Live score updates are manually published.', state: 'active' },
+              { time: '12:00', title: 'Awards and closing', detail: '颁奖与闭幕安排将于赛事结果确认后公布。', state: 'upcoming' },
+            ]}
+          />
+        </section>
       </ShowcaseSection>
       <Dialog
         open={open}
