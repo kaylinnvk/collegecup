@@ -202,6 +202,60 @@ test('guardian lightning reveals a silhouette and pauses when the hero is offscr
   await expect(background).not.toHaveClass(/is-striking/);
 });
 
+test('shared cursor illumination remains projected onto both guardian silhouettes', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.mouse.move(1020, 360);
+  await page.waitForTimeout(250);
+
+  const alignment = await page.evaluate(() => {
+    const pointFor = {
+      dragon: { x: 300, y: 234 },
+      phoenix: { x: 1300, y: 430 },
+    } as const;
+    const applyMatrix = (matrix: DOMMatrix, point: { x: number; y: number }) => ({
+      x: matrix.a * point.x + matrix.c * point.y + matrix.e,
+      y: matrix.b * point.x + matrix.d * point.y + matrix.f,
+    });
+    const compare = (side: 'dragon' | 'phoenix', index: number) => {
+      const guardian = document.querySelector<SVGSVGElement>(
+        `.hero-guardian--${side} .hero-guardian__svg`,
+      );
+      const lightGroup = document.querySelectorAll<SVGGElement>('#hero-global-guardian-mask g')[
+        index
+      ];
+      const light = document.querySelector<SVGSVGElement>('.hero-global-light');
+      const point = pointFor[side];
+      const transform = lightGroup?.getAttribute('transform');
+      if (!guardian || !lightGroup || !light || !transform?.startsWith('matrix(')) {
+        throw new Error(`Missing ${side} shared-light projection`);
+      }
+      const values = transform.slice(7, -1).trim().split(/[ ,]+/).map(Number);
+      if (values.length !== 6 || values.some(Number.isNaN)) {
+        throw new Error(`Invalid ${side} shared-light transform`);
+      }
+      const guardianPoint = applyMatrix(guardian.getScreenCTM()!, point);
+      const projected = {
+        x: values[0]! * point.x + values[2]! * point.y + values[4]!,
+        y: values[1]! * point.x + values[3]! * point.y + values[5]!,
+      };
+      const lightBounds = light.getBoundingClientRect();
+      const lightPoint = {
+        x: lightBounds.left + (projected.x / 1000) * lightBounds.width,
+        y: lightBounds.top + (projected.y / 1000) * lightBounds.height,
+      };
+      return { x: Math.abs(lightPoint.x - guardianPoint.x), y: Math.abs(lightPoint.y - guardianPoint.y) };
+    };
+
+    return { dragon: compare('dragon', 0), phoenix: compare('phoenix', 1) };
+  });
+
+  expect(alignment.dragon.x).toBeLessThan(3);
+  expect(alignment.dragon.y).toBeLessThan(3);
+  expect(alignment.phoenix.x).toBeLessThan(3);
+  expect(alignment.phoenix.y).toBeLessThan(3);
+});
+
 test('reduced motion preserves campaign content', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');

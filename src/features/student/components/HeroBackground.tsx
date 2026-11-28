@@ -13,10 +13,14 @@ interface StrikeZone {
 }
 
 interface GuardianLightLayout {
-  x: number;
-  y: number;
-  scaleX: number;
-  scaleY: number;
+  a: number;
+  b: number;
+  c: number;
+  d: number;
+  e: number;
+  f: number;
+  translateX: number;
+  translateY: number;
 }
 
 interface GuardianVisualProps {
@@ -295,6 +299,7 @@ export function HeroBackground() {
     let strikeTimer: number | undefined;
     let animationFrame = 0;
     let pointerDirty = false;
+    let pointerInside = false;
     let scrollDirty = false;
     let heroBounds: DOMRect | undefined;
     let titleBounds: DOMRect | undefined;
@@ -335,11 +340,11 @@ export function HeroBackground() {
         translateY: number,
       ) => {
         if (!target || !layout) return;
-        const x = layout.x + (translateX / bounds.width) * 1000;
-        const y = layout.y + (translateY / bounds.height) * 1000;
+        const x = layout.e + ((translateX - layout.translateX) / bounds.width) * 1000;
+        const y = layout.f + ((translateY - layout.translateY) / bounds.height) * 1000;
         target.setAttribute(
           'transform',
-          `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${layout.scaleX.toFixed(5)} ${layout.scaleY.toFixed(5)})`,
+          `matrix(${layout.a.toFixed(5)} ${layout.b.toFixed(5)} ${layout.c.toFixed(5)} ${layout.d.toFixed(5)} ${x.toFixed(2)} ${y.toFixed(2)})`,
         );
       };
 
@@ -369,32 +374,44 @@ export function HeroBackground() {
       );
     };
 
-    const cacheLayout = () => {
-      heroBounds = hero.getBoundingClientRect();
-      titleBounds = hero.querySelector<HTMLElement>('.campaign-title__text')?.getBoundingClientRect();
+    const cacheGuardianLightProjection = () => {
       const heroRect = heroBounds;
-      if (!heroRect.width || !heroRect.height) return;
-
-      const toLightLayout = (svg: SVGSVGElement | null, viewBox: { x: number; y: number; width: number; height: number }) => {
-        if (!svg) return undefined;
-        const svgBounds = svg.getBoundingClientRect();
-        if (!svgBounds.width || !svgBounds.height) return undefined;
+      if (!heroRect?.width || !heroRect.height) return;
+      const toLightLayout = (
+        svg: SVGSVGElement | null,
+        translateX: number,
+        translateY: number,
+      ) => {
+        const matrix = svg?.getScreenCTM?.();
+        if (!matrix) return undefined;
         return {
-          x: ((svgBounds.left - heroRect.left) / heroRect.width) * 1000 - viewBox.x * (((svgBounds.width / heroRect.width) * 1000) / viewBox.width),
-          y: ((svgBounds.top - heroRect.top) / heroRect.height) * 1000 - viewBox.y * (((svgBounds.height / heroRect.height) * 1000) / viewBox.height),
-          scaleX: ((svgBounds.width / heroRect.width) * 1000) / viewBox.width,
-          scaleY: ((svgBounds.height / heroRect.height) * 1000) / viewBox.height,
+          a: (matrix.a / heroRect.width) * 1000,
+          b: (matrix.b / heroRect.height) * 1000,
+          c: (matrix.c / heroRect.width) * 1000,
+          d: (matrix.d / heroRect.height) * 1000,
+          e: ((matrix.e - heroRect.left) / heroRect.width) * 1000,
+          f: ((matrix.f - heroRect.top) / heroRect.height) * 1000,
+          translateX,
+          translateY,
         };
       };
 
       dragonLightLayout = toLightLayout(
         background.querySelector<SVGSVGElement>('.hero-guardian--dragon .hero-guardian__svg'),
-        { x: 20, y: 95, width: 650, height: 640 },
+        currentDragonX,
+        currentDragonY + dragonScrollY,
       );
       phoenixLightLayout = toLightLayout(
         background.querySelector<SVGSVGElement>('.hero-guardian--phoenix .hero-guardian__svg'),
-        { x: 970, y: 35, width: 700, height: 780 },
+        currentPhoenixX,
+        currentPhoenixY + phoenixScrollY,
       );
+    };
+
+    const cacheLayout = () => {
+      heroBounds = hero.getBoundingClientRect();
+      titleBounds = hero.querySelector<HTMLElement>('.campaign-title__text')?.getBoundingClientRect();
+      cacheGuardianLightProjection();
       applyGlobalCursorLight();
     };
 
@@ -490,7 +507,12 @@ export function HeroBackground() {
         scrollDirty = false;
       }
 
-      if (!pointerDirty) return;
+      if (pointerInside) cacheGuardianLightProjection();
+      if (!pointerDirty) {
+        applyGlobalCursorLight();
+        animationFrame = window.requestAnimationFrame(runAnimationFrame);
+        return;
+      }
       currentDragonX += (targetDragonX - currentDragonX) * 0.09;
       currentDragonY += (targetDragonY - currentDragonY) * 0.09;
       currentPhoenixX += (targetPhoenixX - currentPhoenixX) * 0.09;
@@ -520,7 +542,7 @@ export function HeroBackground() {
         Math.abs(targetPhoenixY - currentPhoenixY) +
         Math.abs(targetLightIntensity - currentLightIntensity) * 100 +
         Math.abs(targetTitleX - currentTitleX);
-      if (remaining > 0.1) {
+      if (remaining > 0.1 || pointerInside) {
         animationFrame = window.requestAnimationFrame(runAnimationFrame);
       } else {
         currentDragonX = targetDragonX;
@@ -541,6 +563,7 @@ export function HeroBackground() {
       targetPhoenixX = 0;
       targetPhoenixY = 0;
       targetLightIntensity = 0;
+      pointerInside = false;
       pointerDirty = true;
       scheduleAnimationFrame();
     };
@@ -548,6 +571,7 @@ export function HeroBackground() {
     const handlePointerMove = (event: PointerEvent) => {
       if (!window.matchMedia(FINE_POINTER_QUERY).matches || event.pointerType === 'touch') return;
       if (!heroBounds?.width || !heroBounds.height) return;
+      pointerInside = true;
       const x = (event.clientX - heroBounds.left) / heroBounds.width - 0.5;
       const y = (event.clientY - heroBounds.top) / heroBounds.height - 0.5;
       targetDragonX = -x * 22;
@@ -604,6 +628,7 @@ export function HeroBackground() {
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
       animationFrame = 0;
       pointerDirty = false;
+      pointerInside = false;
       scrollDirty = false;
       currentDragonX = 0;
       currentDragonY = 0;
