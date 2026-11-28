@@ -11,18 +11,21 @@ import zhStudent from './locales/zh/student.json';
 
 const initialLanguage = localStorage.getItem('college-cup-language') ?? 'en';
 
-void i18n.use(initReactI18next).init({
-  resources: {
-    en: { common: enCommon, championship: enChampionship, events: enEvents, student: enStudent },
-    zh: { common: zhCommon, championship: zhChampionship, events: zhEvents, student: zhStudent },
-  },
-  lng: initialLanguage,
-  fallbackLng: 'en',
-  defaultNS: 'common',
-  interpolation: { escapeValue: false },
-}).then(() => {
-  document.documentElement.lang = i18n.resolvedLanguage ?? initialLanguage;
-});
+void i18n
+  .use(initReactI18next)
+  .init({
+    resources: {
+      en: { common: enCommon, championship: enChampionship, events: enEvents, student: enStudent },
+      zh: { common: zhCommon, championship: zhChampionship, events: zhEvents, student: zhStudent },
+    },
+    lng: initialLanguage,
+    fallbackLng: 'en',
+    defaultNS: 'common',
+    interpolation: { escapeValue: false },
+  })
+  .then(() => {
+    document.documentElement.lang = i18n.resolvedLanguage ?? initialLanguage;
+  });
 i18n.on('languageChanged', (language) => {
   localStorage.setItem('college-cup-language', language);
   document.documentElement.lang = language;

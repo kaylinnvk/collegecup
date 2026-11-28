@@ -1,11 +1,17 @@
 import {
   categories,
+  type Announcement,
   type Attendance,
+  type Competition,
   type Event,
+  type Match,
+  type MatchResult,
   type PointTransaction,
   type Ranking,
   type Registration,
   type Result,
+  type Sport,
+  type Standing,
   type User,
   type UserRole,
 } from '@/types/domain';
@@ -37,6 +43,78 @@ export const demoUsers: Record<UserRole, User> = {
     isDemo: true,
   },
 };
+export const demoSports: Sport[] = [
+  {
+    id: 'demo-sport-basketball',
+    slug: 'basketball',
+    nameEn: 'Demo basketball',
+    nameZh: '模拟篮球',
+    isDemo: true,
+  },
+];
+export const demoCompetitions: Competition[] = [
+  {
+    id: 'demo-competition-sports-festival',
+    seasonId: 'demo-season-2026',
+    sportIds: ['demo-sport-basketball'],
+    titleEn: 'Demo Sports Festival',
+    titleZh: '模拟体育节',
+    status: 'published',
+    startsAt: '2026-12-01T09:00:00+08:00',
+    endsAt: '2026-12-07T18:00:00+08:00',
+    isDemo: true,
+  },
+];
+export const demoMatches: Match[] = [
+  {
+    id: 'demo-match-1',
+    competitionId: 'demo-competition-sports-festival',
+    sportId: 'demo-sport-basketball',
+    homeCollegeSlug: 'shaw',
+    awayCollegeSlug: 'muse',
+    status: 'completed',
+    scheduledAt: '2026-12-01T14:00:00+08:00',
+    venueEn: 'Demo Sports Hall',
+    venueZh: '模拟体育馆',
+    updatedAt: '2026-12-01T16:00:00+08:00',
+    isDemo: true,
+  },
+];
+export const demoMatchResults: MatchResult[] = [
+  {
+    id: 'demo-match-result-1',
+    matchId: 'demo-match-1',
+    homeScore: 48,
+    awayScore: 42,
+    status: 'published',
+    publishedAt: '2026-12-01T16:00:00+08:00',
+    updatedAt: '2026-12-01T16:00:00+08:00',
+    isDemo: true,
+  },
+];
+export const demoStandings: Standing[] = COLLEGES.map((college, index) => ({
+  seasonId: 'demo-season-2026',
+  competitionId: null,
+  collegeSlug: college.slug,
+  rank: index + 1,
+  points: 80 - index * 8,
+  updatedAt: '2026-12-01T16:00:00+08:00',
+  isDemo: true,
+}));
+export const demoAnnouncements: Announcement[] = [
+  {
+    id: 'demo-announcement-1',
+    collegeSlug: null,
+    audience: 'university',
+    titleEn: 'Demo match-day guidance',
+    titleZh: '模拟比赛日提示',
+    bodyEn: 'Simulated announcement for development and testing.',
+    bodyZh: '用于开发和测试的模拟公告。',
+    status: 'published',
+    publishedAt: '2026-11-28T09:00:00+08:00',
+    isDemo: true,
+  },
+];
 const starts = new Date('2026-11-15T09:00:00+08:00');
 export const demoEvents: Event[] = Array.from({ length: 18 }, (_, index) => {
   const college = COLLEGES[index % COLLEGES.length]!;

@@ -8,8 +8,7 @@ const errors = [];
 for (const folder of folders) {
   for (const name of await readdir(path.join(root, folder))) {
     if (!name.endsWith('.md')) continue;
-    if (!/^\d{4}-\d{2}-\d{2}\.md$/.test(name))
-      errors.push(`${folder}/${name}: invalid filename`);
+    if (!/^\d{4}-\d{2}-\d{2}\.md$/.test(name)) errors.push(`${folder}/${name}: invalid filename`);
     const content = await readFile(path.join(root, folder, name), 'utf8');
     for (const heading of required)
       if (!content.includes(`## ${heading}`))

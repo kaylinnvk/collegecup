@@ -293,7 +293,11 @@ export function HeroBackground() {
     const reducedMotion =
       typeof window.matchMedia === 'function'
         ? window.matchMedia(REDUCED_MOTION_QUERY)
-        : ({ matches: true, addEventListener: () => undefined, removeEventListener: () => undefined } as unknown as MediaQueryList);
+        : ({
+            matches: true,
+            addEventListener: () => undefined,
+            removeEventListener: () => undefined,
+          } as unknown as MediaQueryList);
     let isVisible = false;
     let isRunning = false;
     let strikeTimer: number | undefined;
@@ -377,11 +381,7 @@ export function HeroBackground() {
     const cacheGuardianLightProjection = () => {
       const heroRect = heroBounds;
       if (!heroRect?.width || !heroRect.height) return;
-      const toLightLayout = (
-        svg: SVGSVGElement | null,
-        translateX: number,
-        translateY: number,
-      ) => {
+      const toLightLayout = (svg: SVGSVGElement | null, translateX: number, translateY: number) => {
         const matrix = svg?.getScreenCTM?.();
         if (!matrix) return undefined;
         return {
@@ -410,7 +410,9 @@ export function HeroBackground() {
 
     const cacheLayout = () => {
       heroBounds = hero.getBoundingClientRect();
-      titleBounds = hero.querySelector<HTMLElement>('.campaign-title__text')?.getBoundingClientRect();
+      titleBounds = hero
+        .querySelector<HTMLElement>('.campaign-title__text')
+        ?.getBoundingClientRect();
       cacheGuardianLightProjection();
       applyGlobalCursorLight();
     };

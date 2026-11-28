@@ -14,11 +14,7 @@ import { CompetitionCard } from '../components/CompetitionCard';
 import { ElectricTitle } from '../components/ElectricTitle';
 import { HeroBackground } from '../components/HeroBackground';
 
-const competitions = [
-  { key: 'festival' },
-  { key: 'freshman' },
-  { key: 'basketball' },
-];
+const competitions = [{ key: 'festival' }, { key: 'freshman' }, { key: 'basketball' }];
 
 export function LandingPage() {
   const { t } = useTranslation(['student', 'common']);

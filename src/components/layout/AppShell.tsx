@@ -158,7 +158,11 @@ export function AppShell() {
         <div className="nav-utilities">
           <LanguageSwitcher />
           {isCampaign && (
-            <NavLink className="button button--primary nav-sign-in" to="/login" onClick={() => setOpen(false)}>
+            <NavLink
+              className="button button--primary nav-sign-in"
+              to="/login"
+              onClick={() => setOpen(false)}
+            >
               {t('actions.signIn')} <ArrowRight aria-hidden="true" />
             </NavLink>
           )}

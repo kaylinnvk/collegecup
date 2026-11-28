@@ -202,7 +202,9 @@ test('guardian lightning reveals a silhouette and pauses when the hero is offscr
   await expect(background).not.toHaveClass(/is-striking/);
 });
 
-test('shared cursor illumination remains projected onto both guardian silhouettes', async ({ page }) => {
+test('shared cursor illumination remains projected onto both guardian silhouettes', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await page.mouse.move(1020, 360);
@@ -244,7 +246,10 @@ test('shared cursor illumination remains projected onto both guardian silhouette
         x: lightBounds.left + (projected.x / 1000) * lightBounds.width,
         y: lightBounds.top + (projected.y / 1000) * lightBounds.height,
       };
-      return { x: Math.abs(lightPoint.x - guardianPoint.x), y: Math.abs(lightPoint.y - guardianPoint.y) };
+      return {
+        x: Math.abs(lightPoint.x - guardianPoint.x),
+        y: Math.abs(lightPoint.y - guardianPoint.y),
+      };
     };
 
     return { dragon: compare('dragon', 0), phoenix: compare('phoenix', 1) };
@@ -268,7 +273,9 @@ test('reduced motion preserves campaign content', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'MOMENTS THAT STAY.' })).toBeVisible();
 });
 
-test('domain-card graphics stay clipped behind readable content in both locales', async ({ page }) => {
+test('domain-card graphics stay clipped behind readable content in both locales', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/dev/design-system');
 
@@ -290,7 +297,17 @@ test('domain-card graphics stay clipped behind readable content in both locales'
     const action = announcementCard?.querySelector<HTMLElement>('.announcement-card__action');
     const firstRow = document.querySelector<HTMLElement>('.standings-list li:first-child');
     const rowPoints = firstRow?.querySelector<HTMLElement>('.standings-list__points');
-    if (!card || !logo || !background || !points || !announcementCard || !heading || !action || !firstRow || !rowPoints) {
+    if (
+      !card ||
+      !logo ||
+      !background ||
+      !points ||
+      !announcementCard ||
+      !heading ||
+      !action ||
+      !firstRow ||
+      !rowPoints
+    ) {
       throw new Error('Domain showcase is missing a required visual element');
     }
     const announcementRect = announcementCard.getBoundingClientRect();
@@ -345,7 +362,11 @@ test('responsive dashboard composes shared cards without viewport clipping', asy
   await expect(preview.locator('.standings-table__header')).toBeVisible();
 
   const layout = await preview.evaluate((element) => {
-    const items = Array.from(element.querySelectorAll<HTMLElement>('.impact-card, .match-card, .announcement-card, .standings-table'));
+    const items = Array.from(
+      element.querySelectorAll<HTMLElement>(
+        '.impact-card, .match-card, .announcement-card, .standings-table',
+      ),
+    );
     const rect = element.getBoundingClientRect();
     return {
       itemsWithinPreview: items.every((item) => {
@@ -405,7 +426,9 @@ test('spotlight card shares its cursor light across surface and border', async (
   await expect(card).not.toHaveClass(/is-spotlight-active/);
   await page.waitForTimeout(340);
   await expect(card).toHaveCSS('--spotlight-fade-duration', '300ms');
-  const fadedOpacity = await card.evaluate((element) => getComputedStyle(element, '::before').opacity);
+  const fadedOpacity = await card.evaluate(
+    (element) => getComputedStyle(element, '::before').opacity,
+  );
   expect(fadedOpacity).toBe('0');
 });
 
@@ -425,7 +448,8 @@ test('generic showcase cards give titles priority over compact informational lab
       const title = element.querySelector<HTMLElement>('.showcase-card__title');
       const description = element.querySelector<HTMLElement>('.showcase-card__description');
       const label = element.querySelector<HTMLElement>('.status-badge--info');
-      if (!title || !description || !label) throw new Error('Showcase card hierarchy is incomplete');
+      if (!title || !description || !label)
+        throw new Error('Showcase card hierarchy is incomplete');
       const visualCard = element.closest<HTMLElement>('.spotlight-card') ?? element.parentElement;
       if (!visualCard) throw new Error('Showcase card wrapper is missing');
       const cardRect = visualCard.getBoundingClientRect();
@@ -463,6 +487,12 @@ test('generic showcase cards give titles priority over compact informational lab
   expect(details.every((card) => card.labelBorder === 'none')).toBe(true);
   expect(details.every((card) => card.labelShadow === 'none')).toBe(true);
   expect(details.every((card) => card.labelSurface === 'rgb(219, 234, 254)')).toBe(true);
-  expect(Math.max(...details.map((card) => card.cardHeight)) - Math.min(...details.map((card) => card.cardHeight))).toBeLessThanOrEqual(1);
-  expect(Math.max(...details.map((card) => card.titleLeft)) - Math.min(...details.map((card) => card.titleLeft))).toBeLessThanOrEqual(2);
+  expect(
+    Math.max(...details.map((card) => card.cardHeight)) -
+      Math.min(...details.map((card) => card.cardHeight)),
+  ).toBeLessThanOrEqual(1);
+  expect(
+    Math.max(...details.map((card) => card.titleLeft)) -
+      Math.min(...details.map((card) => card.titleLeft)),
+  ).toBeLessThanOrEqual(2);
 });

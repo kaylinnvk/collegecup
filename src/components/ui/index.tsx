@@ -56,7 +56,9 @@ Input.displayName = 'Input';
 export const Textarea = forwardRef<
   HTMLTextAreaElement,
   TextareaHTMLAttributes<HTMLTextAreaElement>
->(({ className, ...props }, ref) => <textarea ref={ref} className={cn('field field--textarea', className)} {...props} />);
+>(({ className, ...props }, ref) => (
+  <textarea ref={ref} className={cn('field field--textarea', className)} {...props} />
+));
 Textarea.displayName = 'Textarea';
 export function SearchField({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return (
@@ -91,12 +93,26 @@ export function Tabs({
     </div>
   );
 }
-export function Pagination({ page, pages, onPageChange }: { page: number; pages: number; onPageChange: (page: number) => void }) {
+export function Pagination({
+  page,
+  pages,
+  onPageChange,
+}: {
+  page: number;
+  pages: number;
+  onPageChange: (page: number) => void;
+}) {
   return (
     <nav className="pagination" aria-label="Pagination">
-      <Button variant="secondary" onClick={() => onPageChange(page - 1)} disabled={page <= 1}>Previous</Button>
-      <span aria-current="page">Page {page} of {pages}</span>
-      <Button variant="secondary" onClick={() => onPageChange(page + 1)} disabled={page >= pages}>Next</Button>
+      <Button variant="secondary" onClick={() => onPageChange(page - 1)} disabled={page <= 1}>
+        Previous
+      </Button>
+      <span aria-current="page">
+        Page {page} of {pages}
+      </span>
+      <Button variant="secondary" onClick={() => onPageChange(page + 1)} disabled={page >= pages}>
+        Next
+      </Button>
     </nav>
   );
 }
@@ -116,23 +132,92 @@ export function StatusBadge({
     </span>
   );
 }
-export function Toast({ tone = 'success', children, onDismiss }: { tone?: 'success' | 'error' | 'info'; children: ReactNode; onDismiss?: () => void }) {
+export function Toast({
+  tone = 'success',
+  children,
+  onDismiss,
+}: {
+  tone?: 'success' | 'error' | 'info';
+  children: ReactNode;
+  onDismiss?: () => void;
+}) {
   return (
     <div className={cn('toast', `toast--${tone}`)} role={tone === 'error' ? 'alert' : 'status'}>
       <span className="toast__message">{children}</span>
-      {onDismiss && <Button className="toast__dismiss" variant="icon" onClick={onDismiss} aria-label="Dismiss notification"><X /></Button>}
+      {onDismiss && (
+        <Button
+          className="toast__dismiss"
+          variant="icon"
+          onClick={onDismiss}
+          aria-label="Dismiss notification"
+        >
+          <X />
+        </Button>
+      )}
     </div>
   );
 }
 export function Tooltip({ label, children }: { label: string; children: ReactNode }) {
-  return <span className="tooltip" data-tooltip={label}>{children}</span>;
+  return (
+    <span className="tooltip" data-tooltip={label}>
+      {children}
+    </span>
+  );
 }
-export function DataTable({ headers, rows, variant = 'neutral', numericColumns = [], highlightFirst = false, interactive = false }: { headers: string[]; rows: ReactNode[][]; variant?: 'neutral' | 'sport'; numericColumns?: number[]; highlightFirst?: boolean; interactive?: boolean }) {
+export function DataTable({
+  headers,
+  rows,
+  variant = 'neutral',
+  numericColumns = [],
+  highlightFirst = false,
+  interactive = false,
+}: {
+  headers: string[];
+  rows: ReactNode[][];
+  variant?: 'neutral' | 'sport';
+  numericColumns?: number[];
+  highlightFirst?: boolean;
+  interactive?: boolean;
+}) {
   return (
     <div className="data-table-wrap" tabIndex={0}>
-      <table className={cn('data-table', `data-table--${variant}`, interactive && 'data-table--interactive')}>
-        <thead><tr>{headers.map((header, index) => <th className={numericColumns.includes(index) ? 'data-table__number' : undefined} key={header} scope="col">{header}</th>)}</tr></thead>
-        <tbody>{rows.map((row, rowIndex) => <tr className={highlightFirst && rowIndex === 0 ? 'data-table__row--leader' : undefined} key={rowIndex}>{row.map((cell, cellIndex) => <td className={numericColumns.includes(cellIndex) ? 'data-table__number' : undefined} key={cellIndex}>{cell}</td>)}</tr>)}</tbody>
+      <table
+        className={cn(
+          'data-table',
+          `data-table--${variant}`,
+          interactive && 'data-table--interactive',
+        )}
+      >
+        <thead>
+          <tr>
+            {headers.map((header, index) => (
+              <th
+                className={numericColumns.includes(index) ? 'data-table__number' : undefined}
+                key={header}
+                scope="col"
+              >
+                {header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, rowIndex) => (
+            <tr
+              className={highlightFirst && rowIndex === 0 ? 'data-table__row--leader' : undefined}
+              key={rowIndex}
+            >
+              {row.map((cell, cellIndex) => (
+                <td
+                  className={numericColumns.includes(cellIndex) ? 'data-table__number' : undefined}
+                  key={cellIndex}
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
       </table>
     </div>
   );
@@ -202,11 +287,23 @@ export function Dialog({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
       >
-        <button ref={closeRef} className="dialog__close" type="button" onClick={onClose} aria-label="Close">
+        <button
+          ref={closeRef}
+          className="dialog__close"
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+        >
           <X aria-hidden="true" />
         </button>
-        <h2 className="dialog__title" id={titleId}>{title}</h2>
-        {description && <p className="dialog__description" id={descriptionId}>{description}</p>}
+        <h2 className="dialog__title" id={titleId}>
+          {title}
+        </h2>
+        {description && (
+          <p className="dialog__description" id={descriptionId}>
+            {description}
+          </p>
+        )}
         {children && <div className="dialog__content">{children}</div>}
         {footer && <footer className="dialog__footer">{footer}</footer>}
       </section>

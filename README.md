@@ -11,4 +11,4 @@ copy .env.example .env.local
 npm run dev
 ```
 
-Mock mode works without credentials. See `docs/DEVELOPMENT.md`, `docs/ARCHITECTURE.md`, and `AGENTS.md`. Run `npm run check` for the full local verification pipeline. Supabase mode is intentionally unfinished and fails explicitly.
+Mock mode works without credentials. See `CONTRIBUTING.md` for the three-developer workflow, `FEATURE_OWNERSHIP.md` for surface boundaries, `docs/DEVELOPMENT.md` for local development, `docs/DATABASE.md` for the deferred authentication/database plan, and `AGENTS.md` for repository rules. Run `npm run check` for the full local verification pipeline. Supabase mode is intentionally unfinished and fails explicitly.

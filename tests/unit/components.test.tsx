@@ -81,13 +81,9 @@ describe('shared UI', () => {
         <Toast onDismiss={onDismiss}>Fixture updated</Toast>
       </>,
     );
-    expect(screen.getByText('Live').parentElement).toHaveClass(
-      'status-badge--live',
-    );
+    expect(screen.getByText('Live').parentElement).toHaveClass('status-badge--live');
     expect(container.querySelector('.status-badge--live i')).toBeInTheDocument();
-    expect(screen.getByText('已发布').parentElement).toHaveClass(
-      'status-badge--success',
-    );
+    expect(screen.getByText('已发布').parentElement).toHaveClass('status-badge--success');
     await userEvent.click(screen.getByRole('button', { name: 'Dismiss notification' }));
     expect(onDismiss).toHaveBeenCalledOnce();
   });
@@ -95,7 +91,10 @@ describe('shared UI', () => {
     const { container } = render(
       <MatchCard title="Track finals" status="live" home="Shaw" away="Diligentia" />,
     );
-    expect(screen.getByText('live').parentElement).toHaveClass('status-badge', 'status-badge--live');
+    expect(screen.getByText('live').parentElement).toHaveClass(
+      'status-badge',
+      'status-badge--live',
+    );
     expect(container.querySelector('.match-card .status-badge--live i')).toBeInTheDocument();
   });
   it('changes tabs', async () => {

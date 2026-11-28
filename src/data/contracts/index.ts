@@ -1,8 +1,14 @@
 import type {
+  Announcement,
+  Competition,
   Event,
+  Match,
+  MatchResult,
   PointTransaction,
   Ranking,
   Registration,
+  Sport,
+  Standing,
   StudentStats,
   User,
   UserRole,
@@ -16,6 +22,15 @@ export interface ChampionshipRepository {
   getRankings(): Promise<Ranking[]>;
   getCollege(slug: string): Promise<Ranking | null>;
   listTransactions(userId: string): Promise<PointTransaction[]>;
+  listStandings(seasonId: string, competitionId?: string): Promise<Standing[]>;
+}
+/** Read-only sports content required by public, student, and management surfaces. */
+export interface SportsRepository {
+  listSports(): Promise<Sport[]>;
+  listCompetitions(): Promise<Competition[]>;
+  listMatches(competitionId?: string): Promise<Match[]>;
+  getMatchResult(matchId: string): Promise<MatchResult | null>;
+  listAnnouncements(collegeSlug?: string): Promise<Announcement[]>;
 }
 export interface EventsRepository {
   listEvents(): Promise<Event[]>;

@@ -36,7 +36,11 @@ export function CompetitionCard({
           </span>
         </div>
         <span className="competition-card__media" aria-hidden={imageAlt ? undefined : true}>
-          <img src={imageSrc} alt={imageAlt} onError={(event) => (event.currentTarget.src = fallbackImage)} />
+          <img
+            src={imageSrc}
+            alt={imageAlt}
+            onError={(event) => (event.currentTarget.src = fallbackImage)}
+          />
         </span>
         <span className="competition-card__arrow" aria-hidden="true">
           <ArrowRight />

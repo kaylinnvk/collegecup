@@ -313,13 +313,12 @@ export function DesignSystemPage() {
                 <Skeleton className="skeleton-line skeleton-line--body" />
                 <Skeleton className="skeleton-line skeleton-line--short" />
               </div>
-              <div className="ds-feedback-loading__spinner"><Spinner label="Loading fixture summary" /></div>
+              <div className="ds-feedback-loading__spinner">
+                <Spinner label="Loading fixture summary" />
+              </div>
             </div>
           </div>
-          <EmptyState
-            title="No fixtures yet"
-            description="Upcoming matches will appear here."
-          />
+          <EmptyState title="No fixtures yet" description="Upcoming matches will appear here." />
           <ErrorState
             title="Could not load standings"
             description="Retry or check the connection."
@@ -421,8 +420,20 @@ export function DesignSystemPage() {
             headers={['Rank', 'College', 'Points']}
             rows={demoRankings.map((ranking) => [
               ranking.rank ?? '—',
-              <span className="data-table__college"><img className="data-table__college-logo" src={`/images/colleges/${ranking.college.slug === 'duan-family' ? 'duan' : ranking.college.slug}.png`} alt="" /><span><strong>{ranking.college.nameEn}</strong><small>{ranking.college.nameZh}</small></span></span>,
-              <>{ranking.championshipScore} <small>PTS</small></>,
+              <span className="data-table__college">
+                <img
+                  className="data-table__college-logo"
+                  src={`/images/colleges/${ranking.college.slug === 'duan-family' ? 'duan' : ranking.college.slug}.png`}
+                  alt=""
+                />
+                <span>
+                  <strong>{ranking.college.nameEn}</strong>
+                  <small>{ranking.college.nameZh}</small>
+                </span>
+              </span>,
+              <>
+                {ranking.championshipScore} <small>PTS</small>
+              </>,
             ])}
             variant="sport"
             numericColumns={[2]}
@@ -484,7 +495,11 @@ export function DesignSystemPage() {
         description="These isolated previews use the same card, match, table, navigation, and action primitives at their actual container widths—not a scaled desktop mockup."
       >
         <div className="ds-responsive-layout">
-          <div className="ds-responsive-layout__controls" role="group" aria-label="Responsive preview width">
+          <div
+            className="ds-responsive-layout__controls"
+            role="group"
+            aria-label="Responsive preview width"
+          >
             {(Object.keys(responsivePreviewWidths) as ResponsivePreview[]).map((preview) => (
               <Button
                 key={preview}
@@ -498,14 +513,19 @@ export function DesignSystemPage() {
             ))}
           </div>
           <p className="ds-responsive-layout__note">
-            Container: {responsivePreviewWidths[responsivePreview]} · shared 24px / 20px / 16px gutters · 24px / 20px / 16px grid gaps
+            Container: {responsivePreviewWidths[responsivePreview]} · shared 24px / 20px / 16px
+            gutters · 24px / 20px / 16px grid gaps
           </p>
           <div className="ds-responsive-preview__viewport">
             <section
               className="ds-responsive-preview"
               data-preview={responsivePreview}
               aria-label={`${responsivePreview} responsive layout preview`}
-              style={{ '--responsive-preview-width': responsivePreviewWidths[responsivePreview] } as CSSProperties}
+              style={
+                {
+                  '--responsive-preview-width': responsivePreviewWidths[responsivePreview],
+                } as CSSProperties
+              }
             >
               <header className="ds-responsive-preview__header">
                 <div>
@@ -548,13 +568,18 @@ export function DesignSystemPage() {
                     action="View details"
                   />
                 </aside>
-                <section className="ds-responsive-preview__table" aria-labelledby="responsive-table-title">
+                <section
+                  className="ds-responsive-preview__table"
+                  aria-labelledby="responsive-table-title"
+                >
                   <div className="ds-responsive-preview__table-heading">
                     <div>
                       <span className="sports-kicker">RESPONSIVE TABLE</span>
                       <h4 id="responsive-table-title">College standings</h4>
                     </div>
-                    <span>Horizontal scroll remains available when columns must stay comparable.</span>
+                    <span>
+                      Horizontal scroll remains available when columns must stay comparable.
+                    </span>
                   </div>
                   <StandingsTable rankings={demoRankings} />
                 </section>
@@ -566,13 +591,31 @@ export function DesignSystemPage() {
           <div>
             <span className="sports-kicker">SCHEDULE COMPONENT</span>
             <h3 id="schedule-timeline-title">Event timeline</h3>
-            <p>Use the shared schedule component for completed, active, and upcoming sessions; it remains readable with longer bilingual copy.</p>
+            <p>
+              Use the shared schedule component for completed, active, and upcoming sessions; it
+              remains readable with longer bilingual copy.
+            </p>
           </div>
           <EventTimeline
             items={[
-              { time: '09:00', title: 'Check-in complete', detail: 'Teams have confirmed attendance at the Campus Court entrance.', state: 'completed' },
-              { time: '10:00', title: 'Basketball semifinal', detail: 'Shaw College vs Muse College · Live score updates are manually published.', state: 'active' },
-              { time: '12:00', title: 'Awards and closing', detail: '颁奖与闭幕安排将于赛事结果确认后公布。', state: 'upcoming' },
+              {
+                time: '09:00',
+                title: 'Check-in complete',
+                detail: 'Teams have confirmed attendance at the Campus Court entrance.',
+                state: 'completed',
+              },
+              {
+                time: '10:00',
+                title: 'Basketball semifinal',
+                detail: 'Shaw College vs Muse College · Live score updates are manually published.',
+                state: 'active',
+              },
+              {
+                time: '12:00',
+                title: 'Awards and closing',
+                detail: '颁奖与闭幕安排将于赛事结果确认后公布。',
+                state: 'upcoming',
+              },
             ]}
           />
         </section>
@@ -583,7 +626,9 @@ export function DesignSystemPage() {
         description="The updated results will be visible to all students."
         footer={
           <>
-            <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="secondary" onClick={() => setOpen(false)}>
+              Cancel
+            </Button>
             <Button onClick={() => setOpen(false)}>Publish</Button>
           </>
         }

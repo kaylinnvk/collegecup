@@ -21,6 +21,8 @@ export const categories = [
 export type Category = (typeof categories)[number];
 export type UserRole = 'student' | 'organizer' | 'administrator';
 export type EventStatus = 'draft' | 'pending' | 'approved' | 'rejected' | 'completed' | 'cancelled';
+export type PublicationStatus = 'draft' | 'published' | 'archived';
+export type MatchStatus = 'scheduled' | 'live' | 'completed' | 'postponed' | 'cancelled';
 
 export interface College {
   id: string;
@@ -35,6 +37,72 @@ export interface Season {
   startsAt: string;
   endsAt: string;
   isActive: boolean;
+  isDemo: boolean;
+}
+/** A demo-safe sport reference. Official sport lists require authorized data. */
+export interface Sport {
+  id: string;
+  slug: string;
+  nameEn: string;
+  nameZh: string;
+  isDemo: boolean;
+}
+/** A competition edition within a season, not an individual fixture. */
+export interface Competition {
+  id: string;
+  seasonId: string;
+  sportIds: string[];
+  titleEn: string;
+  titleZh: string;
+  status: PublicationStatus;
+  startsAt: string | null;
+  endsAt: string | null;
+  isDemo: boolean;
+}
+export interface Match {
+  id: string;
+  competitionId: string;
+  sportId: string;
+  homeCollegeSlug: CollegeSlug | null;
+  awayCollegeSlug: CollegeSlug | null;
+  status: MatchStatus;
+  scheduledAt: string | null;
+  venueEn: string | null;
+  venueZh: string | null;
+  updatedAt: string;
+  isDemo: boolean;
+}
+/** Scores are separate from championship point awards. */
+export interface MatchResult {
+  id: string;
+  matchId: string;
+  homeScore: number | null;
+  awayScore: number | null;
+  status: PublicationStatus;
+  publishedAt: string | null;
+  updatedAt: string;
+  isDemo: boolean;
+}
+/** A standings snapshot derived from published championship point awards. */
+export interface Standing {
+  seasonId: string;
+  competitionId: string | null;
+  collegeSlug: CollegeSlug;
+  rank: number | null;
+  points: number | null;
+  updatedAt: string;
+  isDemo: boolean;
+}
+export interface Announcement {
+  id: string;
+  collegeSlug: CollegeSlug | null;
+  audience: 'college' | 'university';
+  titleEn: string;
+  titleZh: string;
+  bodyEn: string;
+  bodyZh: string;
+  status: PublicationStatus;
+  publishedAt: string | null;
   isDemo: boolean;
 }
 export interface User {

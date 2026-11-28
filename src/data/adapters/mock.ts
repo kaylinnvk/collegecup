@@ -3,11 +3,23 @@ import type {
   ChampionshipRepository,
   EventsRepository,
   PointsRepository,
+  SportsRepository,
   StudentRepository,
   AwardPointsInput,
 } from '@/data/contracts';
 import { DEFAULT_PERSONAL_POINTS } from '@/data/contracts';
-import { demoEvents, demoRankings, demoTransactions, demoUsers } from '@/data/mocks/fixtures';
+import {
+  demoAnnouncements,
+  demoCompetitions,
+  demoEvents,
+  demoMatchResults,
+  demoMatches,
+  demoRankings,
+  demoSports,
+  demoStandings,
+  demoTransactions,
+  demoUsers,
+} from '@/data/mocks/fixtures';
 import type { Registration, UserRole } from '@/types/domain';
 
 const pause = async () => Promise.resolve();
@@ -36,6 +48,43 @@ export const mockChampionship: ChampionshipRepository = {
   async listTransactions(userId) {
     await pause();
     return demoTransactions.filter((item) => item.userId === userId);
+  },
+  async listStandings(seasonId, competitionId) {
+    await pause();
+    return demoStandings.filter(
+      (standing) =>
+        standing.seasonId === seasonId &&
+        (competitionId === undefined || standing.competitionId === competitionId),
+    );
+  },
+};
+export const mockSports: SportsRepository = {
+  async listSports() {
+    await pause();
+    return demoSports;
+  },
+  async listCompetitions() {
+    await pause();
+    return demoCompetitions;
+  },
+  async listMatches(competitionId) {
+    await pause();
+    return demoMatches.filter(
+      (match) => competitionId === undefined || match.competitionId === competitionId,
+    );
+  },
+  async getMatchResult(matchId) {
+    await pause();
+    return demoMatchResults.find((result) => result.matchId === matchId) ?? null;
+  },
+  async listAnnouncements(collegeSlug) {
+    await pause();
+    return demoAnnouncements.filter(
+      (announcement) =>
+        collegeSlug === undefined ||
+        announcement.collegeSlug === null ||
+        announcement.collegeSlug === collegeSlug,
+    );
   },
 };
 export const mockEvents: EventsRepository = {
