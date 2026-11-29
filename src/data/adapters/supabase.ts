@@ -10,6 +10,7 @@ import {
   type VersionedProfile,
 } from '@/data/contracts';
 import { collegeSlugs, type UserProfile } from '@/types/domain';
+import type { SportsRpcFunctions } from './supabaseSports';
 
 let client: ReturnType<typeof createClient<Database>> | undefined;
 
@@ -55,9 +56,17 @@ type Database = {
     Tables: {
       profiles: ReadTable<ProfileRow>;
       colleges: ReadTable<z.infer<typeof collegeRows>[number]>;
+      seasons: ReadTable<{
+        id: string;
+        name: string;
+        starts_at: string;
+        ends_at: string;
+        is_active: boolean;
+        is_demo: boolean;
+      }>;
     };
     Views: Record<string, never>;
-    Functions: {
+    Functions: SportsRpcFunctions & {
       update_profile: ProfileRpc<{ p_display_name: string }>;
       request_affiliation: ProfileRpc<{ p_college_id: string }>;
       verify_college_affiliation: ProfileRpc<{
@@ -104,7 +113,7 @@ function mapProfile(input: unknown): UserProfile {
     version: row.version,
   };
 }
-function dataError(error: { code?: string }, status: number): RepositoryError {
+export function dataError(error: { code?: string }, status: number): RepositoryError {
   switch (error.code) {
     case 'PT401':
     case 'PGRST301':
@@ -116,6 +125,9 @@ function dataError(error: { code?: string }, status: number): RepositoryError {
     case 'PT422':
     case '22P02':
     case '22023':
+    case '22007':
+    case '22008':
+    case '22003':
       return new RepositoryError('VALIDATION_ERROR');
     case 'PT404':
       return new RepositoryError('NOT_FOUND');

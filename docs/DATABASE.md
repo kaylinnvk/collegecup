@@ -64,8 +64,23 @@ The function is private to the database operator and refuses bootstrap after an 
 
 In an approved hosted environment, an authorized operator independently verifies the project, confirmed user UUID and approval ticket, then invokes the same private operation from controlled SQL tooling and verifies the session. Hosted provisioning is outside local setup. Approve signup eligibility and enforce it at Auth account creation before enabling public signup in a hosted deployment. Use an invite-only setup if no public eligibility mechanism has been approved.
 
+## Phase 2 competition and fixture foundation
+
+The [additive migration](../supabase/migrations/202611290002_competitions_and_fixtures.sql) creates `sports`, `competition_series`, `competitions`, `competition_sports`, and `matches`. It reuses the college and season directories and the private administrator audit trail. A series can have multiple editions in a season with distinct edition keys. Each edition has unique sport/division pairs. A composite foreign key keeps each fixture in a slot from its own edition, and a check requires distinct college participants. Optional edition dates bound fixture schedules.
+
+Every table has RLS. Anonymous users and students can read the public catalog, published editions and their slots, and published fixtures in published editions. An active sport is publicly discoverable and a referenced inactive sport remains readable for published history. A series is visible to the public once it has a published edition. Administrators can explicitly request broader reads. `read_sports_data` applies the public filters even when called with an administrator session in public scope. Browser roles have no direct table writes.
+
+Admin commands run in versioned transactions with the current database role, a retry UUID, and an audit record. The provenance of a new sport, series or edition comes from its trusted season, and a fixture inherits its edition's provenance. Related reference rows must agree. Admin input cannot set a demo flag.
+
+An edition moves from draft to published to archived. A draft requires at least one valid slot before publication. A draft fixture is separately published after the edition is published. Scheduled fixtures may become live, completed, postponed or cancelled. Live fixtures may become completed, postponed or cancelled. A postponed fixture can be scheduled with a new date or cancelled. Completed and cancelled statuses are terminal. Cancellation, archiving and changes to a public schedule require a reason. Archiving hides the edition and its fixtures from public reads.
+
+On an existing local stack, run `supabase migration list --local` and `supabase migration up --local`. Then execute the two Phase 2 catalog `INSERT` statements from [seed.sql](../supabase/seed.sql) locally, one statement at a time in Studio or with `supabase db query --file <single-statement.sql>`. The statements are idempotent and preserve existing colleges, seasons and administrators. A fresh `supabase start` loads the seed as part of initialization.
+
 ## Verification
 
 - `supabase test db --local` runs the database foundation checks, including seed, FK, RLS and grant assertions.
 - With the disposable stack started and a first local administrator provisioned, set `COLLEGE_CUP_LOCAL_PUBLIC_KEY`, `COLLEGE_CUP_LOCAL_ADMIN_EMAIL`, and `COLLEGE_CUP_LOCAL_ADMIN_PASSWORD` in the test process environment. Run `node --test tests/supabase/auth-local.mjs`. It uses fixed loopback destinations and exercises email confirmation, duplicate sign-up, login, session restoration, profile provisioning, direct API authorization, idempotency, affiliation and demotion. It creates disposable test accounts and keeps audit history. Run it against a disposable stack.
 - Neither suite needs a service-role key. Keep passwords, session tokens and Mailpit confirmation links out of logs.
+
+- The same `supabase test db --local` command discovers the Phase 2 pgTAP file. It checks constraints, RLS, grants, provenance, retry behavior, rollback and lifecycle transitions.
+- With the same local test environment variables and demo catalog applied, run `node --test tests/supabase/competitions-local.mjs` for the Phase 2 Auth/Data API test. It creates fixture data and archives the test edition, retaining audit history. Use a disposable local stack.

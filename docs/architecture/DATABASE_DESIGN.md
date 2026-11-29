@@ -1,10 +1,10 @@
 # College Cup database design
 
-**Status:** Proposal for A/B/C review, based on `main` at `c4fef75` on 2026-11-29. See the [API contract](../API_CONTRACTS.md), [security design](AUTH_SECURITY_DESIGN.md), and [open decisions](OPEN_DECISIONS.md).
+**Status:** The implemented Phase 0–2 foundation is described in [Database setup](../DATABASE.md). The relation and transaction details below retain later-phase proposals for A/B/C review. See the [API contract](../API_CONTRACTS.md), [security design](AUTH_SECURITY_DESIGN.md), and [open decisions](OPEN_DECISIONS.md).
 
 ## Goals and verified baseline
 
-Use Supabase PostgreSQL as the authority for an eight-college, season-scoped sports MVP. Preserve the existing migrations and legacy campus records. Make score publication, award publication and corrections independently auditable. Keep the SPA and async repository boundary. The [baseline migration](../../supabase/migrations/202611240001_initial_schema.sql) defined 11 public application tables, RLS and the personal `award_points` RPC. The [Phase 0–1 migration](../../supabase/migrations/202611290001_auth_profiles.sql) adds Auth profile provisioning and establishes the MVP legacy permissions. The [seed](../../supabase/seed.sql) supplies eight simulated colleges and an active demo season. Sports types and fixtures exist in [TypeScript](../../src/types/domain.ts) and [mocks](../../src/data/mocks/fixtures.ts). They have no corresponding sports SQL persistence.
+Use Supabase PostgreSQL as the authority for an eight-college, season-scoped sports MVP. Preserve the existing migrations and legacy campus records. Make score publication, award publication and corrections independently auditable. Keep the SPA and async repository boundary. The [baseline migration](../../supabase/migrations/202611240001_initial_schema.sql) defined 11 public application tables, RLS and the personal `award_points` RPC. The [Phase 0–1 migration](../../supabase/migrations/202611290001_auth_profiles.sql) adds Auth profile provisioning and establishes the MVP legacy permissions. The [seed](../../supabase/seed.sql) supplies eight simulated colleges and an active demo season. Sports types and fixtures exist in [TypeScript](../../src/types/domain.ts) and [mocks](../../src/data/mocks/fixtures.ts). The Phase 2 migration adds SQL persistence for catalog data, competition editions and fixtures.
 
 | Existing table               | Purpose today                                                 | Sports MVP disposition                                                                                                                                                                           |
 | ---------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -19,6 +19,12 @@ Use Supabase PostgreSQL as the authority for an eight-college, season-scoped spo
 | `point_transactions`         | Per-user points, administrator actor and correction reference | Retain separately. Exclude from championship totals. The Phase 0–1 migration disables browser execution of the legacy personal award RPC.                                                        |
 | `badges`                     | Badge definitions                                             | Retain separately. Outside core sports workflows.                                                                                                                                                |
 | `user_badges`                | Profile-to-badge assignments                                  | Retain separately. Outside core sports workflows.                                                                                                                                                |
+
+## Implemented Phase 2 differences
+
+The [Phase 2 migration](../../supabase/migrations/202611290002_competitions_and_fixtures.sql) implements the five catalog, edition, slot and fixture tables. Sports have descriptions, activation, display ordering, modification timestamps and write versions. Series titles are versioned. Edition time bounds and bilingual fixture venues are optional. Versions protect edition and fixture changes. Fixture visibility is separate from its operational status. An edition can be published with a valid slot, and its fixtures are published individually. Archived editions and their fixtures are hidden from public reads.
+
+Catalog creation obtains provenance from a trusted season. Edition creation validates the season, series and sport provenance, and fixture writes validate both colleges against the edition. Privileged commands use the Phase 1 administrator audit log. The Phase 2 schema leaves scoring profiles, result revisions, standings completeness, awards and registration for subsequent phases.
 
 ## Proposed relations
 

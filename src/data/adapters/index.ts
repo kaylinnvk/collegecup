@@ -19,6 +19,8 @@ import {
   switchDemoRole,
 } from './mock';
 import { supabaseAccountAdmin, supabaseAuth, supabaseProfile } from './supabase';
+import { mockCompetitionCommands, mockCompetitionReads } from './mockCompetitions';
+import { supabaseCompetitionCommands, supabaseCompetitionReads } from './supabaseSports';
 
 export const isMockMode = env.VITE_DATA_MODE === 'mock';
 export const demoRoleSwitcher = isMockMode ? switchDemoRole : null;
@@ -54,20 +56,20 @@ export const repositories = isMockMode
   ? {
       auth: mockAuth,
       profile: mockProfile,
-      admin: mockAccountAdmin,
+      admin: { ...mockAccountAdmin, ...mockCompetitionCommands },
       championship: mockChampionship,
       events: mockEvents,
       points: mockPoints,
-      sports: mockSports,
+      sports: { ...mockSports, ...mockCompetitionReads },
       student: mockStudent,
     }
   : {
       auth: supabaseAuth,
       profile: supabaseProfile,
-      admin: supabaseAccountAdmin,
+      admin: { ...supabaseAccountAdmin, ...supabaseCompetitionCommands },
       championship: unavailableChampionship,
       events: unavailableEvents,
       points: unavailablePoints,
-      sports: unavailableSports,
+      sports: { ...unavailableSports, ...supabaseCompetitionReads },
       student: unavailableStudent,
     };
