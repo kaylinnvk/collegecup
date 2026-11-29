@@ -2,8 +2,9 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { PageContainer, SectionHeading } from '@/components/layout/PageContainer';
 import { AnimatedNumber } from '@/components/motion';
-import { Card, Spinner } from '@/components/ui';
+import { Card, ErrorState, Spinner } from '@/components/ui';
 import { repositories } from '@/data/adapters';
+import { useAccount } from '@/app/useAccount';
 export function StudentPlaceholder({ routeKey }: { routeKey: string }) {
   const { t } = useTranslation(['student', 'common']);
   return (
@@ -18,12 +19,14 @@ export function StudentPlaceholder({ routeKey }: { routeKey: string }) {
 }
 export function ImpactPage() {
   const { t } = useTranslation('student');
+  const { profile } = useAccount();
+  const userId = profile.data?.id;
   const query = useQuery({
-    queryKey: ['student-stats'],
+    queryKey: ['student-stats', userId],
+    enabled: Boolean(userId),
     queryFn: async () => {
-      const user = await repositories.auth.getCurrentUser();
-      if (!user) throw new Error('Not signed in');
-      return repositories.student.getStats(user.id);
+      if (!userId) throw new Error('Not signed in');
+      return repositories.student.getStats(userId);
     },
   });
   if (query.isLoading)
@@ -32,7 +35,13 @@ export function ImpactPage() {
         <Spinner />
       </PageContainer>
     );
-  const stats = query.data!;
+  const stats = query.data;
+  if (!stats)
+    return (
+      <PageContainer>
+        <ErrorState title={t('account.errors.INTERNAL_ERROR')} description="" />
+      </PageContainer>
+    );
   return (
     <PageContainer>
       <SectionHeading title={t('routes.impact')} />

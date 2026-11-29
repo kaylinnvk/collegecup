@@ -1,5 +1,6 @@
 import type {
   Announcement,
+  College,
   Competition,
   Event,
   Match,
@@ -10,13 +11,95 @@ import type {
   Sport,
   Standing,
   StudentStats,
-  User,
+  UserProfile,
   UserRole,
 } from '@/types/domain';
 
 export interface AuthRepository {
-  getCurrentUser(): Promise<User | null>;
-  switchDemoRole(role: UserRole): Promise<User>;
+  signUp(this: void, input: Credentials): Promise<SignUpOutcome>;
+  signIn(this: void, input: Credentials): Promise<SessionInfo>;
+  signOut(this: void): Promise<void>;
+  getCurrentUser(this: void): Promise<UserProfile | null>;
+  getSession(this: void): Promise<SessionInfo | null>;
+  subscribe(this: void, listener: (session: SessionInfo | null) => void): () => void;
+}
+export interface Credentials {
+  email: string;
+  password: string;
+}
+export interface SessionInfo {
+  userId: string;
+  expiresAt: string | null;
+}
+export type SignUpOutcome =
+  { state: 'confirmation_required' } | { state: 'signed_in'; session: SessionInfo };
+
+export interface VersionedProfile {
+  id: string;
+  expectedVersion: number;
+  requestId: string;
+}
+export interface VerifyAffiliation extends VersionedProfile {
+  collegeId: string;
+  decision: 'approve' | 'reject';
+  reason: string;
+}
+export interface AffiliationCursor {
+  requestedAt: string;
+  profileId: string;
+}
+export interface UserFilter {
+  cursor?: string;
+  role?: UserRole;
+  pendingAffiliation?: boolean;
+}
+export interface ProfileRepository {
+  getProfile(this: void): Promise<UserProfile>;
+  updateProfile(
+    this: void,
+    input: VersionedProfile & { displayName: string },
+  ): Promise<UserProfile>;
+  requestAffiliation(
+    this: void,
+    input: VersionedProfile & { collegeId: string },
+  ): Promise<UserProfile>;
+  listColleges(this: void): Promise<College[]>;
+}
+export interface AccountAdminRepository {
+  listUsers(
+    this: void,
+    filter?: UserFilter,
+  ): Promise<{
+    items: UserProfile[];
+    nextCursor: string | null;
+  }>;
+  listPendingAffiliations(
+    this: void,
+    cursor?: AffiliationCursor,
+  ): Promise<{
+    items: UserProfile[];
+    nextCursor: AffiliationCursor | null;
+  }>;
+  verifyAffiliation(this: void, input: VerifyAffiliation): Promise<UserProfile>;
+  updateUserRole(
+    this: void,
+    input: VersionedProfile & { role: UserRole; reason: string },
+  ): Promise<UserProfile>;
+}
+export type RepositoryErrorCode =
+  | 'UNAUTHENTICATED'
+  | 'FORBIDDEN'
+  | 'VALIDATION_ERROR'
+  | 'NOT_FOUND'
+  | 'CONFLICT'
+  | 'NETWORK_ERROR'
+  | 'INTERNAL_ERROR';
+
+export class RepositoryError extends Error {
+  constructor(public readonly code: RepositoryErrorCode) {
+    super(code);
+    this.name = 'RepositoryError';
+  }
 }
 export interface ChampionshipRepository {
   getRankings(): Promise<Ranking[]>;

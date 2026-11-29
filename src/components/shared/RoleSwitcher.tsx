@@ -1,25 +1,22 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { repositories } from '@/data/adapters';
+import { demoRoleSwitcher } from '@/data/adapters';
+import { useAccount } from '@/app/useAccount';
 import { DEMO_ROLES } from '@/constants/product';
 import { Select } from '@/components/ui';
 import type { UserRole } from '@/types/domain';
 export function RoleSwitcher() {
   const { t } = useTranslation('common');
-  const queryClient = useQueryClient();
-  const user = useQuery({
-    queryKey: ['current-user'],
-    queryFn: () => repositories.auth.getCurrentUser(),
-  });
+  const { profile } = useAccount();
   const mutation = useMutation({
-    mutationFn: (role: UserRole) => repositories.auth.switchDemoRole(role),
-    onSuccess: (next) => queryClient.setQueryData(['current-user'], next),
+    mutationFn: async (role: UserRole) => demoRoleSwitcher?.(role),
   });
+  if (!demoRoleSwitcher) return null;
   return (
     <label className="role-switcher">
       <span>{t('demo.role')}</span>
       <Select
-        value={user.data?.role ?? 'student'}
+        value={profile.data?.role ?? 'student'}
         onValueChange={(role) => mutation.mutate(role as UserRole)}
         options={DEMO_ROLES.map((role) => ({ value: role, label: t(`roles.${role}`) }))}
       />

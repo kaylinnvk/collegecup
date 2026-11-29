@@ -7,6 +7,8 @@ coverage/
 .env.*
 !.env.example
 .college-cup-member
+supabase/.temp/
+supabase/.branches/
 docs/ai-logs/TEAM_COLLABORATION_REPORT.md
 *.local
 .DS_Store

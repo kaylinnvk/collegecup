@@ -5,7 +5,14 @@ const root = path.resolve('docs/ai-logs');
 const folders = ['person-a', 'person-b', 'person-c', 'shared'];
 const required = ['Member and tools', 'Main objectives', 'Work by feature or phase'];
 const errors = [];
+const availableFolders = new Set(await readdir(root));
 for (const folder of folders) {
+  if (!availableFolders.has(folder)) {
+    console.warn(
+      `Warning: docs/ai-logs/${folder} is absent. No logs to validate in this directory.`,
+    );
+    continue;
+  }
   for (const name of await readdir(path.join(root, folder))) {
     if (!name.endsWith('.md')) continue;
     if (!/^\d{4}-\d{2}-\d{2}\.md$/.test(name)) errors.push(`${folder}/${name}: invalid filename`);

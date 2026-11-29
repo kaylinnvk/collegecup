@@ -10,7 +10,6 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 const actions = [
-  { key: 'fixtures', to: '/admin/events', icon: CalendarCog },
   { key: 'standings', to: '/admin/standings', icon: Trophy },
   { key: 'moments', to: '/admin/moments', icon: Camera },
   { key: 'access', to: '/admin/users', icon: ShieldCheck },
@@ -31,6 +30,14 @@ export function AdminOverviewPage() {
         <span className="demo-chip">{t('common:demo.data')}</span>
       </header>
       <section className="admin-overview__actions" aria-label={t('student:admin.quickActions')}>
+        <Link to="/admin/competitions">
+          <CalendarCog aria-hidden="true" />
+          <span>
+            <strong>{t('student:phase2.management')}</strong>
+            <small>{t('student:phase2.manageFixtures')}</small>
+          </span>
+          <ChevronRight aria-hidden="true" />
+        </Link>
         {actions.map(({ key, to, icon: Icon }) => (
           <Link key={key} to={to}>
             <Icon aria-hidden="true" />
