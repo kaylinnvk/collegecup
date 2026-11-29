@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
+import { repositories } from '@/data/adapters';
 import { EventsPage } from '@/features/events';
 import { HomePage, LandingPage } from '@/features/student';
 import '@/i18n';
@@ -16,6 +17,11 @@ function renderRoute(element: React.ReactNode) {
   );
 }
 describe('application integration', () => {
+  it('pins Vitest to mock data independently of the local Vite environment', async () => {
+    expect(import.meta.env.VITE_DATA_MODE).toBe('mock');
+    await expect(repositories.events.listEvents()).resolves.toHaveLength(18);
+  });
+
   it('renders the championship landing action', () => {
     renderRoute(<LandingPage />);
     expect(screen.getByRole('heading', { level: 1, name: 'COLLEGE CUP' })).toBeInTheDocument();

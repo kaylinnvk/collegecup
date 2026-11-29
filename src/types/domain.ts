@@ -113,6 +113,17 @@ export interface User {
   collegeSlug: CollegeSlug;
   isDemo: boolean;
 }
+export interface UserProfile {
+  id: string;
+  displayName: string;
+  role: UserRole;
+  collegeId: string | null;
+  affiliationVerifiedAt: string | null;
+  requestedCollegeId: string | null;
+  affiliationRequestedAt: string | null;
+  updatedAt: string;
+  version: number;
+}
 export interface Event {
   id: string;
   titleEn: string;
