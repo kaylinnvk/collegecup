@@ -31,17 +31,18 @@ describe('application integration', () => {
     expect(screen.getByRole('link', { name: /sign in/i })).toBeInTheDocument();
     expect(screen.getAllByText(/replace with authorized event photo/i).length).toBeGreaterThan(0);
   });
-  it('keeps the student dashboard sections in product order', () => {
+  it('keeps the student overview sections in editorial order', () => {
     renderRoute(<HomePage />);
     const headings = screen
       .getAllByRole('heading', { level: 2 })
+      .filter((heading) => heading.id.startsWith('dashboard-'))
       .map((heading) => heading.textContent);
-    expect(headings.slice(0, 5)).toEqual([
+    expect(headings).toEqual([
+      'LIVE ARENA',
       'THE TABLE',
-      'HAPPENING NOW',
-      'NEXT UP',
+      'Upcoming matches',
+      'Updates',
       'FROM THE SIDELINES',
-      'SHAW UPDATES',
     ]);
   });
   it('loads mock event navigation', async () => {

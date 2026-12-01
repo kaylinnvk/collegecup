@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { Category, College, CollegeSlug, Ranking } from '@/types/domain';
+import { collegeCrestSrc } from '@/data/dashboardAssets';
 import { COLLEGE_PRESENTATION } from '@/constants/product';
 import { StatusBadge } from '@/components/ui';
 import { cn } from '@/lib/cn';
@@ -26,20 +27,10 @@ const icons = {
   sustainability: Leaf,
   culture: Users,
 };
-const collegeEmblemImages: Record<CollegeSlug, string> = {
-  shaw: 'shaw.png',
-  diligentia: 'diligentia.png',
-  muse: 'muse.png',
-  harmonia: 'harmonia.png',
-  ling: 'ling.png',
-  minerva: 'minerva.png',
-  'duan-family': 'duan.png',
-  eighth: 'eighth.png',
-};
 const whiteCollegeEmblems = new Set<CollegeSlug>(['ling', 'minerva']);
 
-function collegeEmblemSrc(college: College) {
-  return `/images/colleges/${collegeEmblemImages[college.slug]}`;
+function collegeEmblemSrc(college: Pick<College, 'slug'>) {
+  return collegeCrestSrc(college.slug);
 }
 
 function CollegeLogo({ college, className }: { college: College; className?: string }) {
@@ -77,18 +68,29 @@ export function CategoryIcon({ category, className }: { category: Category; clas
 export function CollegeEmblem({
   college,
   size = 'md',
+  appearance = 'framed',
+  decorative = false,
 }: {
-  college: College;
+  college: Pick<College, 'slug' | 'nameEn'>;
   size?: 'sm' | 'md' | 'lg';
+  appearance?: 'framed' | 'plain';
+  decorative?: boolean;
 }) {
   const hasWhiteEmblem = whiteCollegeEmblems.has(college.slug);
 
   return (
-    <span className={cn('emblem', `emblem--${size}`, hasWhiteEmblem && 'emblem--blue')}>
+    <span
+      className={cn(
+        'emblem',
+        `emblem--${size}`,
+        appearance === 'plain' ? 'emblem--plain' : hasWhiteEmblem && 'emblem--blue',
+      )}
+      data-college={college.slug}
+    >
       <img
         className="emblem__image"
         src={collegeEmblemSrc(college)}
-        alt={`${college.nameEn} college badge`}
+        alt={decorative ? '' : `${college.nameEn} college badge`}
       />
     </span>
   );

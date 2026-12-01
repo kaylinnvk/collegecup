@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" fill="none">
+  <g opacity="0.4">
+    <path d="M388 85c-20 8-42 29-60 57-19 30-26 62-23 84 22-9 46-30 65-58 18-28 25-58 18-83Z" fill="currentColor" opacity="0.22"/>
+    <path d="M330 88c-16 19-26 42-30 62 15-8 32-25 46-45 13-19 23-39 27-56-15 9-30 23-43 39Z" fill="currentColor" opacity="0.14"/>
+    <path d="M404 119c-24 14-44 40-57 70 18-8 39-24 58-43 18-19 31-40 38-58-13 6-26 16-39 31Z" fill="currentColor" opacity="0.12"/>
+  </g>
+</svg>
