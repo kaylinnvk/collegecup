@@ -181,6 +181,14 @@ const publishedScore = useQuery({
 
 Keep the page cursor in `pageParam` and omit it from the cache key. Successful final publication and correction invalidate `publicResultKeys.all`. Fixture and edition mutations already invalidate the parent `['sports-content']` family, which also refreshes result queries after visibility changes such as archiving an edition.
 
+## Implemented Phase 4.2 award management
+
+Administrator-only database RPCs now cover calculation, draft, submit, review, publication, full reversal and atomic replacement. The [implemented Phase 4.2 contract](architecture/PHASE4_API_CONTRACTS.md#implemented-phase-42-award-rpcs) lists the exact JSON payloads, responses, pagination and errors. The chapter titled Standings and awards below remains the repository proposal. Championship adapters and standings still belong to later phases.
+
+## Implemented Phase 4.3 award evidence reconciliation
+
+Administrator-only SQL RPCs list evidence review cases, create and approve academic successors, and confirm, reverse, or replace an active award group. [Implemented Phase 4.3 contract](architecture/PHASE4_API_CONTRACTS.md#implemented-phase-43-reconciliation-rpcs). No championship repository or standings integration is included in this phase.
+
 ## Application models and DTOs
 
 `UUID` and `Instant` below document validated strings. Parse ISO 8601 input with explicit offset, normalize returned timestamps to UTC, and display campus dates in `Asia/Shanghai`. Optional filters are omitted unless supplied. Nullable fields use JSON null. Sort lists deterministically with ID as a tiebreaker. For proposed operations using `PageInput`, the cursor is opaque and tied to an unchanged filter/sort, and the proposed limit defaults to 25 rows with a maximum of 100. Phase 1 user listing has its own fixed pagination. Missing visible detail is null. A null array response is invalid. DTOs here are interface examples for discussion.
