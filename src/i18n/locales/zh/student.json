@@ -128,6 +128,7 @@
     }
   },
   "landing": {
+    "skipIntro": "跳过开场",
     "eyebrow": "香港中文大学（深圳） 2026/2027",
     "title": "COLLEGE CUP",
     "tagline": "主宰这一刻。",

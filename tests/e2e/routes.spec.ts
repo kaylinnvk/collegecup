@@ -136,6 +136,7 @@ test('electric title uses controlled charged motion and bounded decorative arcs'
   page,
 }) => {
   await page.goto('/');
+  await page.waitForTimeout(2300);
   const title = page.getByRole('heading', { name: 'COLLEGE CUP' });
   await title.hover();
   const arcBounds = await page.locator('.electric-title__arcs').evaluate((arcs) => {
@@ -178,6 +179,7 @@ test('guardian lightning reveals a silhouette and pauses when the hero is offscr
   page,
 }) => {
   await page.goto('/');
+  await page.waitForTimeout(2300);
   const background = page.locator('.hero-background');
   await expect(background).toHaveClass(/is-running/);
   await expect(background).toHaveClass(/is-striking/, { timeout: 8000 });
@@ -207,6 +209,8 @@ test('shared cursor illumination remains projected onto both guardian silhouette
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
+  await page.waitForTimeout(2300);
+  await expect(page.locator('.hero-background')).toHaveClass(/is-running/);
   await page.mouse.move(1020, 360);
   await page.waitForTimeout(250);
 
