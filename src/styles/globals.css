@@ -7701,6 +7701,7 @@ html[lang^='zh'] .showcase-card__description {
   display: none;
 }
 .student-dashboard__nav {
+  position: relative;
   z-index: 10;
   overflow: visible;
   margin: 12px 0 12px 12px;
@@ -7713,6 +7714,10 @@ html[lang^='zh'] .showcase-card__description {
   color: #f8fafc;
   box-shadow: 0 10px 26px rgb(12 31 62 / 0.14);
   backdrop-filter: blur(18px);
+}
+.student-dashboard__nav > :not(.brand-backdrop) {
+  position: relative;
+  z-index: 1;
 }
 .student-dashboard__nav::after {
   opacity: 0.055;
@@ -8411,6 +8416,10 @@ html[lang^='zh'] .dashboard-topbar h1 {
 .student-dashboard--dark .dashboard-topbar {
   border-bottom-color: var(--dashboard-border);
 }
+.student-dashboard--dark .dashboard-topbar .button--icon {
+  background: var(--dashboard-surface);
+  color: var(--dashboard-text);
+}
 @media (max-width: 1180px) {
   .dashboard-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -8992,9 +9001,94 @@ html[lang^='zh'] .button--header-action {
 
 /* College identity: crest, bilingual name, action, then aligned statistics. */
 .dashboard-college-card {
+  position: relative;
+  isolation: isolate;
   grid-template-columns: minmax(140px, 18%) minmax(0, 1fr) max-content minmax(205px, 26%);
   gap: clamp(12px, 1.8vw, 28px);
   align-items: center;
+}
+.dashboard-college-card__content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Static campaign treatments for dashboard surfaces. */
+.brand-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+.brand-backdrop__glow {
+  position: absolute;
+  inset: -30%;
+  display: block;
+  background: radial-gradient(circle at 72% 42%, rgb(245 158 11 / 0.3), transparent 31%);
+}
+.brand-backdrop__guardian {
+  position: absolute;
+  display: block;
+  width: min(52%, 520px);
+  height: 130%;
+  right: -4%;
+  bottom: -17%;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0.18;
+  filter: sepia(1) saturate(0.8) brightness(1.55);
+  transform: rotate(-5deg);
+}
+.brand-backdrop__watermark {
+  position: absolute;
+  top: 50%;
+  right: 15%;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: clamp(5rem, 12vw, 11rem);
+  font-weight: 900;
+  letter-spacing: -0.1em;
+  line-height: 0.8;
+  opacity: 0.065;
+  transform: translateY(-48%) rotate(-7deg);
+  white-space: nowrap;
+}
+.brand-backdrop--low .brand-backdrop__glow,
+.brand-backdrop--low .brand-backdrop__guardian {
+  opacity: 0.08;
+}
+.brand-backdrop--medium .brand-backdrop__glow {
+  opacity: 0.72;
+}
+.brand-backdrop--high .brand-backdrop__glow {
+  opacity: 1;
+}
+.brand-backdrop--watermark .brand-backdrop__guardian {
+  width: 178%;
+  height: 65%;
+  right: -60%;
+  bottom: -3%;
+  filter: brightness(0) invert(1);
+  transform: rotate(-15deg);
+}
+.brand-backdrop--watermark .brand-backdrop__glow,
+.brand-backdrop--surface .brand-backdrop__glow {
+  display: none;
+}
+.brand-backdrop--watermark .brand-backdrop__guardian {
+  opacity: 0.065;
+}
+@media (max-width: 600px) {
+  .brand-backdrop--banner .brand-backdrop__guardian {
+    width: 72%;
+    right: -22%;
+    opacity: 0.13;
+  }
+  .brand-backdrop--banner .brand-backdrop__watermark {
+    right: -2%;
+    font-size: 7rem;
+  }
 }
 .dashboard-college-card__content {
   align-content: center;

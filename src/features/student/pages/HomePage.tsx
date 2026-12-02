@@ -39,6 +39,7 @@ import { isMockMode, repositories } from '@/data/adapters';
 import type { Announcement, Ranking } from '@/types/domain';
 import type { CatalogSport, CompetitionEdition, Fixture } from '@/data/contracts/sports';
 import { collegeBuildingSrc, collegeCrestSrc, sportMediaFor } from '@/data/dashboardAssets';
+import { BrandBackdrop } from '../components/BrandBackdrop';
 
 export function LegacyHomePage() {
   return null;
@@ -592,6 +593,7 @@ function DashboardOverview({
         className="student-dashboard__nav"
         aria-label={t('common:nav.primary')}
       >
+        <BrandBackdrop variant="watermark" guardian="phoenix" intensity="low" />
         <div className="student-dashboard__brand-row">
           <Link
             className="student-dashboard__brand"
@@ -686,6 +688,12 @@ function DashboardOverview({
             <article className="dashboard-card dashboard-college-card">
               {own ? (
                 <>
+                  <BrandBackdrop
+                    variant="banner"
+                    guardian="dragon"
+                    intensity="medium"
+                    watermark="书院杯"
+                  />
                   <img
                     className="dashboard-college-card__building"
                     src={collegeBuildingSrc(own.college.slug)}
