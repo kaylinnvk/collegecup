@@ -62,9 +62,6 @@ export function LandingPage() {
               alt=""
               onError={awakening.finish}
             />
-            <button className="guardian-awakening__skip" type="button" onClick={awakening.finish}>
-              {t('student:landing.skipIntro')}
-            </button>
           </>
         )}
         <div className="campaign-hero__content">

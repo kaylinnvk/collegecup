@@ -5815,6 +5815,27 @@ html[lang^='zh'] .navbar--design-system .nav-links > a {
   background: var(--dashboard-surface);
   color: var(--color-navy);
 }
+.championship-broadcast { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; overflow: hidden; background: #080b12; color: #f8fafc; animation: championship-broadcast-out 900ms 2900ms cubic-bezier(.22,1,.36,1) forwards; }
+.championship-broadcast__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .52; animation: championship-broadcast-photo 1200ms 500ms var(--ease-out) both; }
+.championship-broadcast__panels { position: absolute; inset: 0; background: linear-gradient(118deg, #0f172a 0 27%, rgb(37 99 235 / .76) 27% 33%, transparent 33% 66%, rgb(245 158 11 / .72) 66% 72%, #0f172a 72%); clip-path: polygon(0 0,100% 0,100% 18%,72% 100%,0 100%); animation: championship-broadcast-panels 900ms var(--ease-out) both; }
+.championship-broadcast__identity { position: relative; z-index: 1; display: grid; justify-items: center; gap: 8px; text-align: center; animation: championship-broadcast-identity 700ms 1200ms var(--ease-out) both; }
+.championship-broadcast__identity .emblem { height: 128px; border: 0; background: transparent; }
+.championship-broadcast__identity strong { font: italic 900 clamp(2.8rem,8vw,7rem)/.9 var(--font-display); text-transform: uppercase; }
+.championship-broadcast__identity > span { font: 800 clamp(1.2rem,3vw,2.4rem)/1.1 var(--font-heading); }
+.championship-broadcast__identity > div { display:flex; gap: 36px; margin-top: 16px; }
+.championship-broadcast__identity b { font: 700 clamp(3rem,7vw,6rem)/.8 var(--font-score); }
+.championship-broadcast__identity b:first-child { color: var(--color-amber); }
+@keyframes championship-broadcast-panels { from { transform:translateX(-105%); } to { transform:none; } }
+@keyframes championship-broadcast-photo { from { opacity:0; transform:scale(1.08); } to { opacity:.52; transform:none; } }
+@keyframes championship-broadcast-identity { from { opacity:0; transform:translateY(36px) scale(.94); } to { opacity:1; transform:none; } }
+@keyframes championship-broadcast-out { 0% { clip-path:polygon(0 0,100% 0,100% 100%,0 100%); } 38% { opacity:1; } 100% { opacity:1; clip-path:polygon(100% 0,100% 0,100% 100%,84% 100%); visibility:hidden; } }
+.student-dashboard--broadcasting .student-dashboard__nav,.student-dashboard--broadcasting .dashboard-topbar { opacity:0; transform:translateX(-18px); animation:championship-dashboard-settle 360ms 3220ms var(--ease-out) forwards; }
+.student-dashboard--broadcasting .dashboard-college-card { opacity:.35; transform:translateY(14px); animation:championship-dashboard-banner 500ms 3060ms var(--ease-out) forwards; }
+.student-dashboard--broadcasting .dashboard-live,.student-dashboard--broadcasting .dashboard-standings,.student-dashboard--broadcasting .dashboard-fixtures,.student-dashboard--broadcasting .dashboard-announcements,.student-dashboard--broadcasting .dashboard-highlights { opacity:0; transform:translateY(12px); animation:championship-dashboard-settle 360ms var(--dashboard-broadcast-delay, 3360ms) var(--ease-out) forwards; }
+.student-dashboard--broadcasting .dashboard-standings { --dashboard-broadcast-delay:3420ms; }.student-dashboard--broadcasting .dashboard-fixtures { --dashboard-broadcast-delay:3480ms; }.student-dashboard--broadcasting .dashboard-announcements { --dashboard-broadcast-delay:3540ms; }.student-dashboard--broadcasting .dashboard-highlights { --dashboard-broadcast-delay:3600ms; }
+@keyframes championship-dashboard-banner { to { opacity:1; transform:none; } }
+@keyframes championship-dashboard-settle { to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { .championship-broadcast { display:none; } }
 .student-dashboard--dark {
   --dashboard-surface: #080b12;
   --dashboard-sidebar: #0d1422;
@@ -6717,26 +6738,6 @@ html[lang^='zh'] .campaign-hero .sports-kicker {
 .guardian-awakening__vfx--compression { width: min(34vw, 430px); animation: guardian-awakening-vfx-compression 2200ms 3000ms ease-in-out both; }
 .guardian-awakening__vfx--shockwave { width: min(74vw, 920px); animation: guardian-awakening-vfx-shockwave 760ms 5000ms ease-out both; }
 .guardian-awakening__vfx--embers { width: min(82vw, 1100px); animation: guardian-awakening-vfx-embers 1700ms 5700ms ease-out both; }
-.guardian-awakening__skip {
-  position: absolute;
-  z-index: 60;
-  right: clamp(18px, 3vw, 46px);
-  bottom: max(20px, env(safe-area-inset-bottom));
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: rgb(8 11 18 / 0.42);
-  color: var(--color-slate-white);
-  font: 700 0.75rem/1 var(--font-body);
-  letter-spacing: 0.04em;
-}
-.guardian-awakening__skip:hover,
-.guardian-awakening__skip:focus-visible {
-  background: rgb(15 23 42 / 0.82);
-  outline: 2px solid var(--color-pale-gold);
-  outline-offset: 3px;
-}
 @keyframes guardian-awakening-horizon {
   to {
     opacity: 1;

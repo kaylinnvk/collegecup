@@ -40,6 +40,7 @@ import type { Announcement, Ranking } from '@/types/domain';
 import type { CatalogSport, CompetitionEdition, Fixture } from '@/data/contracts/sports';
 import { collegeBuildingSrc, collegeCrestSrc, sportMediaFor } from '@/data/dashboardAssets';
 import { BrandBackdrop } from '../components/BrandBackdrop';
+import { useSignatureEntrance } from '../components/useSignatureEntrance';
 
 export function LegacyHomePage() {
   return null;
@@ -472,6 +473,7 @@ function DashboardOverview({
   t: ReturnType<typeof useTranslation>['t'];
 }) {
   const own = dashboard.data?.rankings.find((ranking) => ranking.college.id === collegeId);
+  const broadcast = useSignatureEntrance(3800, 'college-cup:championship-broadcast:played');
   const featuredMatch =
     dashboard.data?.matches.find((match) => match.status === 'live') ??
     dashboard.data?.matches.find((match) => match.status === 'scheduled');
@@ -586,8 +588,19 @@ function DashboardOverview({
   return (
     <div
       ref={dashboardRef}
-      className={`student-dashboard student-dashboard--${theme}${collapsed ? ' student-dashboard--collapsed' : ''}`}
+      className={`student-dashboard student-dashboard--${theme}${collapsed ? ' student-dashboard--collapsed' : ''}${broadcast.isPlaying ? ' student-dashboard--broadcasting' : ''}`}
     >
+      {broadcast.isPlaying && own && (
+        <div className="championship-broadcast" aria-hidden="true">
+          <img className="championship-broadcast__photo" src={collegeBuildingSrc(own.college.slug)} alt="" onError={broadcast.finish} />
+          <span className="championship-broadcast__panels" />
+          <div className="championship-broadcast__identity">
+            <CollegeEmblem college={own.college} size="lg" />
+            <strong>{own.college.nameEn}</strong><span>{own.college.nameZh}</span>
+            <div><b>{own.rank === null ? '—' : own.rank}</b><b>{own.championshipScore ?? '—'}</b></div>
+          </div>
+        </div>
+      )}
       <aside
         id="student-dashboard-sidebar"
         className="student-dashboard__nav"
