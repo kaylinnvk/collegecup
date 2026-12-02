@@ -1,6 +1,6 @@
 # College Cup frontend and backend contracts
 
-**Status:** Phase 1 account operations and the Phase 2 competition slice are implemented. Later-phase models and operations remain proposals for A/B/C review. See [Database design](architecture/DATABASE_DESIGN.md), [Auth and security](architecture/AUTH_SECURITY_DESIGN.md), and [Open decisions](architecture/OPEN_DECISIONS.md).
+**Status:** Phase 1 accounts, Phase 2 competitions, Phase 3.3 administrator results and Phase 3.4 public result reads are implemented. Public result presentation and award workflows remain separate work. See [Database design](architecture/DATABASE_DESIGN.md), [Auth and security](architecture/AUTH_SECURITY_DESIGN.md), and [Open decisions](architecture/OPEN_DECISIONS.md).
 
 ## Implemented Phase 1 account slice
 
@@ -64,6 +64,122 @@ Edition creation and updates carry the desired `sportSlots` collection, includin
 Edits use `expectedVersion`. Commands use a UUID `requestId` for retries and accept the same key for an identical request. Provenance comes from persisted season and edition data. The server rejects an input containing `isDemo` and validates related series, sport and college provenance. Both adapters report validation, authorization and conflict failures through `RepositoryError`. Supabase failures propagate through the repository.
 
 Use public query keys under `['sports-content', ...]` and admin query keys under `['admin', actorId, 'sports-management', ...]`, with relevant scope, filters, IDs and cursors. A successful mutation invalidates both families. A forbidden mutation clears the actor's admin sports cache and refreshes the current profile.
+
+## Implemented Phase 3.1 result RPCs
+
+This section describes the database endpoints after Phase 3.1.1. Phase 3.2 wraps these endpoints in the result repository below. Match summary projections and result pages remain future integration.
+
+| RPC                                                                                  | Scope and behavior                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `read_match_result(p_match_id, p_scope = 'public')`                                  | Public returns the current final projection or null. Admin scope adds the result version, latest revision, eligible visible result and update time.                                         |
+| `list_match_result_revisions(p_match_id, p_before_revision_no = null, p_limit = 25)` | Administrator-only. Returns newest first, an exclusive revision cursor and a limit of 1–100. Returns a JSON array.                                                                          |
+| `list_match_score_profiles(p_sport_id, p_division_key)`                              | Administrator-only. Returns exact sport/division versions, newest first, with SQL field names plus `is_demo`, `activation_state_version`, and nullable `suspended_at`.                      |
+| `save_match_score(p_request_id, p_input)`                                            | Administrator-only. Accepts the `SaveMatchScore` fields below; appends a draft or eligible provisional revision.                                                                            |
+| `publish_match_result(p_request_id, p_input)`                                        | Administrator-only. Accepts the `PublishMatchResult` fields below; copies the newly validated latest score to a final revision.                                                             |
+| `correct_match_result(p_request_id, p_input)`                                        | Administrator-only. Accepts the `CorrectMatchResult` fields below and requires a reason. Returns the new result head.                                                                       |
+| `set_match_score_profile_active(p_request_id, p_input)`                              | Administrator-only. Activates an approved, unsuspended release or deactivates the current release. Returns a `ScoreProfileChange`.                                                          |
+| `suspend_match_score_profile(p_request_id, p_input)`                                 | Administrator-only. Requires a nonblank reason up to 300 characters. Suspends the exact release, deactivating it if active. Returns a `ScoreProfileChange` with `suspendedAt` and `reason`. |
+
+```ts
+interface ScoreProfileActivationInput {
+  profileId: UUID;
+  expectedActivationStateVersion: number;
+  isActive: boolean;
+}
+interface ScoreProfileSuspensionInput {
+  profileId: UUID;
+  expectedActivationStateVersion: number;
+  reason: string;
+}
+interface ScoreProfileChange {
+  profileId: UUID;
+  profileVersion: number;
+  previousActiveVersion: number | null;
+  isActive: boolean;
+  activationStateVersion: number;
+}
+interface ScoreProfileSuspension extends ScoreProfileChange {
+  suspendedAt: Instant;
+  reason: string;
+}
+```
+
+Use the list response's `activation_state_version` for `expectedActivationStateVersion`. The counter starts at zero for an unchanged sport/division, including existing scopes with an already active release. It advances on every activation, deactivation and suspension, even when the active release returns to an earlier version or there is no active release. New requests using the old `expectedActiveVersion` field are rejected. Receipts created before the migration still replay their original response. Refresh the profile list after an upgrade or a stale-state `PT409`.
+
+Each write receives its UUID request ID as `p_request_id`, separate from `p_input`. The input result version is zero at creation and equals the latest revision number afterward. The fixture version is independent and does not change on a score write. The client cannot supply a profile or demo flag. A repeated actor/action/request ID with the same payload returns the original receipt. Changed payloads and stale versions return `PT409`. Invalid or ineligible scores and unsupported profiles return `PT422`, and unknown write targets return `PT404`. Admin scopes require the current database role and return `PT403` to a signed-in caller without it. An unauthenticated request for admin scope receives `PT401`. Write execution is restricted to authenticated roles at the grant boundary.
+
+The public result has `matchId`, `revisionNo`, `kind: 'published'`, `homeScore`, `awayScore`, `recordedAt` and `isDemo`. The admin latest revision and history also include `previousRevisionNo`, `profileId`, `profileVersion`, `recordedBy`, `reason` and nullable `publishedAt`. Use `recordedAt` for the server recording time of any score snapshot. A provisional `visible` result is available only in admin scope while the fixture meets its live and publication conditions. Corrections return the head without award data.
+
+New score saves, final publication and corrections return `PT409` if the slot's pinned release is suspended. Read behavior and prior receipt replays remain available to their original authorized scopes. A different active release only applies to new pins.
+
+## Implemented Phase 3.2 result repository
+
+`repositories.results` uses the authenticated Supabase client when Supabase mode is active. It uses an in-memory adapter in mock mode. The [result DTO module](../src/types/matchResults.ts) defines and validates the implemented public and administrator shapes. Both use `kind`, `revisionNo` and `recordedAt`. The Phase 2 static demo scores keep their separate legacy contract for existing consumers.
+
+| Repository method                                         | RPC and scope                                                                                 |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `getPublishedResult(matchId)`                             | `read_match_result` with `p_scope: 'public'`, even with an administrator session              |
+| `getAdminResult(matchId)`                                 | `read_match_result` with `p_scope: 'admin'`                                                   |
+| `listResultHistory({ matchId, beforeRevisionNo, limit })` | `list_match_result_revisions`, with an optional exclusive cursor and optional limit           |
+| `listScoreProfiles({ sportId, divisionKey })`             | `list_match_score_profiles`, maps SQL names to camel case                                     |
+| `saveMatchScore(input)`                                   | `save_match_score`, for a draft or eligible provisional score                                 |
+| `publishMatchResult(input)`                               | `publish_match_result`, with the selected latest revision                                     |
+| `correctMatchResult(input)`                               | `correct_match_result`, with a reason                                                         |
+| `setScoreProfileActive(input)`                            | `set_match_score_profile_active`, with the release ID and activation state version            |
+| `suspendScoreProfile(input)`                              | `suspend_match_score_profile`, with the exact release ID, activation state version and reason |
+
+Unknown or invisible public detail returns null. The individual operation accepts only a single match ID. Administrator detail can include the latest draft and an eligible visible provisional snapshot. History is a newest-first array. `ResultMutationReceipt` is the exact administrator result snapshot returned by a result write. It includes the pinned profile ID and version on its latest revision. Save, publish and correction inputs cannot select a profile. The server resolves the slot pin. The adapter passes `requestId` as `p_request_id` without regenerating it and sends the remaining fields in `p_input`.
+
+`MatchResultRepositoryError` extends `RepositoryError` with an optional `reason` and `databaseCode`. Select `student:results.errors.<reason>` when a reason is available, or use the shared account error messages for the base code. Both English and Chinese resources define result-specific messages. Client validation can identify malformed scores and missing correction reasons. The mock also identifies the exact lifecycle, stale-version, request-reuse and suspension failures. PostgreSQL uses the same `PT409` for several of those cases and the same `PT422` for multiple validation failures. The Supabase adapter retains the code and reports a combined reason without guessing. Invalid response shapes are internal errors.
+
+The mock shares the fixture state and freezes scored fixture identity in the same way as the SQL. Its seeded rule values are simulations for the demo open slot. Results start empty, and the adapter preserves pins, version checks, history and request receipts only in memory. Supabase mode persists those operations through the database.
+
+## Implemented Phase 3.3 administrator results
+
+`/admin/results` and `/admin/results/:matchId` require the administrator route guard and current database administrator role. Links are also available from the admin overview and fixture management.
+
+The dashboard calls `repositories.results.listAdminDashboard(filters)`. Its SQL operation is `read_admin_match_result_dashboard(p_filters jsonb)`. Supported filters are `seasonId`, `competitionId`, `sportId`, `collegeId`, `matchId`, `status`, `search`, `cursor`, and `limit`. Search is case-insensitive against English and Chinese college names, fixture key, or match UUID. Result statuses are `none`, `draft`, `provisional`, and `published`. `cursor` is an integer offset. The default page size is 25 and the limit is 100. Results order by scheduled time and match ID, with unscheduled fixtures last.
+
+The response is `{ items, counts, nextCursor }`. Items include the fixture, bilingual competition and sport labels, division, latest revision status, final score (or null), and the applicable release ID, pin and eligibility flags. The summary can identify a shared slot pin even before an individual match has a result. It omits revision actors, correction reasons and audit receipts. Counts cover the full filtered set. Eligible means a published live fixture with provisional approval, or a published completed fixture with final approval, under a published edition. Awaiting counts eligible fixtures with no result or a draft. Review counts fixtures with existing results and a suspended pin. Counts for provisional and published results use the latest revision kind.
+
+The detail view uses `getAdminResult`, `listResultHistory`, and `listScoreProfiles` for the selected match. Score inputs follow the applicable profile's bounds and tie policy. Eligible live fixtures can save provisional scores and eligible completed fixtures can save drafts for publication. Final publication and corrections require confirmation. The view reuses a request ID for an identical retry during the same visit, preserves optimistic versions, and refreshes on conflicts. Score profile actions can activate, deactivate or suspend a release already defined by the operator. Authorization failures hide private UI and refresh the role.
+
+## Implemented Phase 3.4 public results
+
+Use `repositories.results.getPublishedResult(matchId)` on `/matches/:id`. The match route may continue using `sports.getMatch({ id })` for public fixture details. A result of null means no public final is available. Keep the existing schedule read for fixtures that have not finished.
+
+Use `repositories.results.listPublishedResults({ competitionId })` for the result list on `/competitions/:id`. The same method can filter by `seasonId`, `sportId` and `collegeId`, or combine those filters. A college can be either participant. The optional fixture `status` accepts the existing match enum. Only `completed` can match a public final. The method calls `list_published_match_results(p_filters jsonb)` once for the whole page.
+
+`PublicResultPage` contains `items: PublicResultItem[]` and a nullable `nextCursor`. Each item contains `competition: { id, title }`, `sport: { id, name }`, `division: { key, name }`, `homeCollege` and `awayCollege` with public IDs, slugs and names, `scheduledAt`, nullable `venue`, and `result: PublicMatchResult`. Names, titles, and venues use the bilingual object. Division names are nullable. `result.matchId` is the fixture ID and stable display key. `result.recordedAt` timestamps the current final revision, including corrections. Use `result.isDemo` to label simulations.
+
+The default page size is 25 and the allowed range is 1–100. Sorting is newest scheduled fixture first, then descending match UUID. Send the returned `nextCursor` unchanged as `cursor` with the same filters. PostgreSQL compares `scheduledAt` and `matchId` together, so fixtures with the same time stay on distinct pages. A null cursor means there is no further page. The response is a current view, so concurrent publication and archival may change the rows available on later requests.
+
+The database requires a published final revision, a completed and published fixture, and a published edition. Guest, student and administrator sessions all get the same public projection. Internal profiles, actors, reasons, receipts and history stay out of the response. Empty pages are successful reads. Invalid filters or cursors reject with `VALIDATION_ERROR`; transport and response errors reject through `RepositoryError`. Supabase errors propagate to the caller.
+
+### Developer A integration handoff
+
+On the competition detail route, render a page of results with one list call and link rows to `/matches/:id` using `result.matchId`. On the individual match route, pair the existing fixture query with the single-result read keyed by the route ID. The public routes and presentation are unchanged by this backend work.
+
+```ts
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { repositories } from '@/data/adapters';
+import { publicResultKeys, type PublicResultCursor } from '@/data/contracts/publicMatchResults';
+
+const filters = { competitionId, limit: 25 };
+const publishedResults = useInfiniteQuery({
+  queryKey: publicResultKeys.list(filters),
+  initialPageParam: undefined as PublicResultCursor | undefined,
+  queryFn: ({ pageParam }) =>
+    repositories.results.listPublishedResults({ ...filters, cursor: pageParam }),
+  getNextPageParam: (page) => page.nextCursor ?? undefined,
+});
+const publishedScore = useQuery({
+  queryKey: publicResultKeys.detail(matchId),
+  queryFn: () => repositories.results.getPublishedResult(matchId),
+});
+```
+
+Keep the page cursor in `pageParam` and omit it from the cache key. Successful final publication and correction invalidate `publicResultKeys.all`. Fixture and edition mutations already invalidate the parent `['sports-content']` family, which also refreshes result queries after visibility changes such as archiving an edition.
 
 ## Application models and DTOs
 
@@ -538,18 +654,18 @@ An omitted sports scope means public scope even with an administrator session. A
 
 Follow [AGENTS.md](../AGENTS.md) and [FEATURE_OWNERSHIP.md](../FEATURE_OWNERSHIP.md). C owns the landing page, student home, auth and profile. A owns championship and scoring. B owns event and admin workflows, with changes to the existing admin overview coordinated between B and C. [PRODUCT.md](../PRODUCT.md) supplies domain review boundaries for awards and notices, fixtures and results, and users and moments. The table maps consumers to implemented and proposed calls. Any change to ownership requires explicit team approval.
 
-| Review surface                      | Route and current state                                                                                                                 | Repository calls                                                                                                                                                                                                                           |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| public landing and highlights       | `/` uses static college, competition and gallery content                                                                                | `getActiveSeason`, `listColleges`, `listCompetitions`. Keep curated approved content during the MVP if uploads are deferred.                                                                                                               |
-| competition and result browsing     | `/events` and `/events/:id` retain legacy events. `/competitions`, `/competitions/:id` and `/matches/:id` expose published sports data. | Phase 2 uses `listCompetitions`, `getCompetition`, `listMatches` and `getMatch`. Result browsing remains proposed.                                                                                                                         |
-| rankings and colleges               | `/rankings`, `/colleges`, `/colleges/:slug` use mock legacy rankings                                                                    | `getActiveSeason`, `listColleges`, `listStandings`, `getCompetitionStandings`; optional college filter for fixtures.                                                                                                                       |
-| student dashboard and college views | `/home` uses static demo rank, live score, events and notices. `/colleges/:slug` currently has a legacy profile.                        | `getProfile`, `getActiveSeason`, `listStandings`, `listMatches` for live/scheduled/completed, `getMatchResult` for detail, `listAnnouncements` in viewer scope, `listColleges` for references. Match lists already include visible scores. |
-| Auth/onboarding                     | `/login`, `/register`, `/onboarding`, and `/profile` implement the Phase 1 account flows.                                               | Auth and session operations, `getCurrentUser`, `getProfile`, `updateProfile`, `requestAffiliation`, `listColleges`.                                                                                                                        |
-| admin overview                      | `/admin` renders static overview                                                                                                        | `getAdminOverview`; route to relevant scoped pages.                                                                                                                                                                                        |
-| competition and fixture management  | `/admin/catalog`, `/admin/competitions`, `/admin/matches` implement Phase 2 management. `/admin/events` keeps the legacy placeholder.   | Uses admin-scope Phase 2 sports reads and commands, with `profile.listColleges` as the college directory.                                                                                                                                  |
-| results                             | Proposed inside admin match detail                                                                                                      | Admin-scope `getMatchResult`, `saveMatchScore`, `publishMatchResult`, `correctMatchResult`.                                                                                                                                                |
-| awards and notices                  | `/admin/standings` placeholder, `/admin/colleges` absent                                                                                | Admin award reads/writes and public standings preview. Admin notice reads/writes and college reference list.                                                                                                                               |
-| users and audit                     | `/admin/users` implements affiliation review. The general user directory UI and `/admin/audit-log` remain future work.                  | The page uses `listPendingAffiliations` and `verifyAffiliation`. `listUsers` and `updateUserRole` are repository operations without UI. `getAuditLog` is proposed.                                                                         |
+| Review surface                      | Route and current state                                                                                                                 | Repository calls                                                                                                                                                                                                                      |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| public landing and highlights       | `/` uses static college, competition and gallery content                                                                                | `getActiveSeason`, `listColleges`, `listCompetitions`. Keep curated approved content during the MVP if uploads are deferred.                                                                                                          |
+| competition and result browsing     | `/events` and `/events/:id` retain legacy events. `/competitions`, `/competitions/:id` and `/matches/:id` expose published sports data. | Phase 2 uses `listCompetitions`, `getCompetition`, `listMatches` and `getMatch`. Result browsing remains proposed.                                                                                                                    |
+| rankings and colleges               | `/rankings`, `/colleges`, `/colleges/:slug` use mock legacy rankings                                                                    | `getActiveSeason`, `listColleges`, `listStandings`, `getCompetitionStandings`; optional college filter for fixtures.                                                                                                                  |
+| student dashboard and college views | `/home` uses static demo rank, live score, events and notices. `/colleges/:slug` currently has a legacy profile.                        | `getProfile`, `getActiveSeason`, `listStandings`, `listMatches` for live/scheduled/completed, `getMatchResult` for detail, `listAnnouncements` in viewer scope, `listColleges` for references. Phase 2 match lists are schedule-only. |
+| Auth/onboarding                     | `/login`, `/register`, `/onboarding`, and `/profile` implement the Phase 1 account flows.                                               | Auth and session operations, `getCurrentUser`, `getProfile`, `updateProfile`, `requestAffiliation`, `listColleges`.                                                                                                                   |
+| admin overview                      | `/admin` renders static overview                                                                                                        | `getAdminOverview`; route to relevant scoped pages.                                                                                                                                                                                   |
+| competition and fixture management  | `/admin/catalog`, `/admin/competitions`, `/admin/matches` implement Phase 2 management. `/admin/events` keeps the legacy placeholder.   | Uses admin-scope Phase 2 sports reads and commands, with `profile.listColleges` as the college directory.                                                                                                                             |
+| results                             | `/admin/results` and `/admin/results/:matchId` implement Phase 3.3 administrator workflows.                                             | `listAdminDashboard`, `getAdminResult`, `listResultHistory`, `saveMatchScore`, `publishMatchResult`, `correctMatchResult`, `listScoreProfiles`, `setScoreProfileActive`, `suspendScoreProfile`.                                       |
+| awards and notices                  | `/admin/standings` placeholder, `/admin/colleges` absent                                                                                | Admin award reads/writes and public standings preview. Admin notice reads/writes and college reference list.                                                                                                                          |
+| users and audit                     | `/admin/users` implements affiliation review. The general user directory UI and `/admin/audit-log` remain future work.                  | The page uses `listPendingAffiliations` and `verifyAffiliation`. `listUsers` and `updateUserRole` are repository operations without UI. `getAuditLog` is proposed.                                                                    |
 
 Route guards improve navigation and loading experience. They do not grant data access. Every page should distinguish loading, successful empty, failed and successful nonempty states. Use the shared UI primitives. A failed request must not render fabricated demo data or unknown points as zero.
 

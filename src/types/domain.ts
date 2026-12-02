@@ -72,8 +72,8 @@ export interface Match {
   updatedAt: string;
   isDemo: boolean;
 }
-/** Scores are separate from championship point awards. */
-export interface MatchResult {
+/** Legacy demo shape. New result callers use the DTOs in matchResults.ts. */
+export interface LegacyMatchResult {
   id: string;
   matchId: string;
   homeScore: number | null;

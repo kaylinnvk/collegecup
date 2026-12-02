@@ -76,6 +76,39 @@ An edition moves from draft to published to archived. A draft requires at least 
 
 On an existing local stack, run `supabase migration list --local` and `supabase migration up --local`. Then execute the two Phase 2 catalog `INSERT` statements from [seed.sql](../supabase/seed.sql) locally, one statement at a time in Studio or with `supabase db query --file <single-statement.sql>`. The statements are idempotent and preserve existing colleges, seasons and administrators. A fresh `supabase start` loads the seed as part of initialization.
 
+## Phase 3.1 match results
+
+Run `supabase migration up --local` on the existing loopback stack. [The additive result migration](../supabase/migrations/202611290003_match_results.sql) introduces versioned score profiles, immutable slot pins, match result heads and immutable revisions. The earlier migration files and their existing records require no backfill. Never reset a stack to apply this migration.
+
+A trusted database operator installs each reviewed profile version for an exact sport/division. An administrator can activate approved versions via `set_match_score_profile_active`. Score submissions pin that version to the slot on the first accepted write. Changes to rule definitions require a new version. Phase 3.1 ships with no score profiles. Official play needs approved rules and examples before installing and activating its profiles.
+
+For the **disposable local Data API test only**, apply the Phase 2 demo catalog and choose a new division key starting with `phase32-api-` for each run. Replace `phase32-api-example` below with that key before running the statement as the local database operator in Studio. Set `COLLEGE_CUP_LOCAL_RESULTS_TEST_DIVISION` to the same key in the test process. The release starts inactive. Its simulated bounds and tie rule exist only to exercise validation.
+
+```sql
+insert into public.match_score_profiles (
+  sport_id, division_key, version, score_format, units, min_score, max_score,
+  allow_ties, allow_provisional, allow_final, approval_ref
+)
+select id, 'phase32-api-example', 1, 'integer_pair', 'Synthetic counters', 0, 9,
+  false, true, true, 'Synthetic local Phase 3.2 API test'
+from public.sports
+where slug = 'demo-basketball' and is_demo;
+```
+
+The result API suite activates and then suspends the one-use release, confirms a disposable student account in Mailpit, and uses the existing test administrator to verify current-role enforcement. The suite archives its test edition and leaves the temporary account with the student role. It preserves the result revisions and audit history.
+
+Phase 3.1.1 removes effective direct access for `anon`, `authenticated` and `service_role` on the four result tables. Use authorized RPCs for ordinary operations. A trusted database operator installs reviewed profile definitions. The activation RPC uses the profile list's monotonic state version. An administrator can suspend a release with a reason through `suspend_match_score_profile`. Suspension blocks writes using an existing pin while preserving historical and eligible public reads. The [hardening migration](../supabase/migrations/202611290004_match_results_hardening.sql) also checks existing heads and validates stored reason and approval text during installation.
+
+## Phase 3.3 administrator result dashboard
+
+On the existing local stack, use `supabase migration up --local` to add the [dashboard RPC](../supabase/migrations/202611290005_admin_match_result_dashboard.sql). It reads fixtures, latest revisions and applicable release state in one paginated operation. The function checks the current administrator role before reading and requires no change to existing tables, RLS, or their grants. It records no database state. [Request and response contract](API_CONTRACTS.md#implemented-phase-33-administrator-results)
+
+## Phase 3.4 public result reads
+
+Apply the [public result list migration](../supabase/migrations/202611290006_public_match_result_lists.sql) with `supabase migration up --local`. It adds a private final-only source view, the paginated public RPC and a partial covering index for published result heads. It reuses the fixture schedule, competition, slot and college references and adds no table grants or changes to existing fixture, result or profile records. [Repository and visibility contract](API_CONTRACTS.md#implemented-phase-34-public-results)
+
+A local benchmark with 2,560 synthetic fixtures and 1,280 publicly eligible finals measured 0.40–0.97 ms for the PostgreSQL candidate selection across six filter and cursor cases. The unfiltered and cursor queries used the public schedule and final-head indexes. The competition query used the competition fixture index. A full 25-item page was about 19 KB of uncompressed JSON. The benchmark ran in a transaction and rolled back all fixture data. These figures describe the local dataset and query plans.
+
 ## Verification
 
 - `supabase test db --local` runs the database foundation checks, including seed, FK, RLS and grant assertions.
@@ -84,3 +117,10 @@ On an existing local stack, run `supabase migration list --local` and `supabase 
 
 - The same `supabase test db --local` command discovers the Phase 2 pgTAP file. It checks constraints, RLS, grants, provenance, retry behavior, rollback and lifecycle transitions.
 - With the same local test environment variables and demo catalog applied, run `node --test tests/supabase/competitions-local.mjs` for the Phase 2 Auth/Data API test. It creates fixture data and archives the test edition, retaining audit history. Use a disposable local stack.
+
+- `supabase test db --local` includes `match_results.test.sql`. The tests use disposable rows in a rollback transaction and cover role checks, grants, required profiles, score ranges and formats, published visibility, immutable sequential history, idempotency, rollback and concurrency conflicts.
+- With the local environment variables above and the new synthetic profile installed, run `node --test tests/supabase/match-results-local.mjs`. This checks actual PostgREST grants, student and guest visibility, provisional and final publication, corrections, receipt retries, profile suspension, and denial of admin operations on a demoted session.
+- The hardening pgTAP file covers effective grants under `service_role`, whitespace checks, revision pointers, rollback after intermediate writes, the activation version and suspension.
+- For separate-session checks on the loopback stack, install the test-only client with `npm install --prefix node_modules/.phase31-tools --no-package-lock --no-audit --no-fund --ignore-scripts pg@8`. Set `COLLEGE_CUP_LOCAL_DB_TEST_PASSWORD` to the local operator database password in the test process, then run `node --test tests/supabase/match-results-concurrency.mjs`. The PostgreSQL port defaults to `54322`. Set `COLLEGE_CUP_LOCAL_DB_TEST_PORT` when using an alternate loopback port. The suite requires the demo catalog, observes real blocking sessions, and archives its synthetic editions, deactivates their profiles and demotes its disposable administrators afterward.
+- The dashboard pgTAP file checks role restrictions, filtering, pagination across a full count, pin resolution, and final-score projection. The result Data API suite also exercises the dashboard for anonymous, student, and administrator sessions.
+- `public_match_results.test.sql` covers anonymous and student parity, final visibility, private fields, filters and tied-time pagination. The same local result API suite also verifies the public endpoint across anonymous, student and administrator sessions.

@@ -5,7 +5,7 @@ import {
   type Competition,
   type Event,
   type Match,
-  type MatchResult,
+  type LegacyMatchResult,
   type PointTransaction,
   type Ranking,
   type Registration,
@@ -80,7 +80,7 @@ export const demoMatches: Match[] = [
     isDemo: true,
   },
 ];
-export const demoMatchResults: MatchResult[] = [
+export const demoMatchResults: LegacyMatchResult[] = [
   {
     id: 'demo-match-result-1',
     matchId: 'demo-match-1',

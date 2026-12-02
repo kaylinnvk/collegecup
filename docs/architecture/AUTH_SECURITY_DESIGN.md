@@ -1,6 +1,6 @@
 # College Cup Auth and security design
 
-**Status:** The Phase 0–1 Auth and legacy permissions are implemented. Future sports permissions and visibility are proposals. See the [database design](DATABASE_DESIGN.md), [frontend contract](../API_CONTRACTS.md), and [settled MVP decisions](OPEN_DECISIONS.md#settled-phase-01-decisions).
+**Status:** Phase 0–1 Auth, Phase 2 competitions and the Phase 3.1 result boundary are implemented. Later sports permissions and visibility remain proposals. See the [database design](DATABASE_DESIGN.md), [frontend contract](../API_CONTRACTS.md), and [settled MVP decisions](OPEN_DECISIONS.md#settled-phase-01-decisions).
 
 ## Identity and session lifecycle
 
@@ -17,6 +17,22 @@ The Phase 0–1 router uses the account pages and `RoleGuard`. Supabase mode use
 | Affiliation               | A signed-in user starts unaffiliated and can submit a college request. Until approved, the user sees general published content and university notices. A pending change preserves an existing verified college. An administrator approves or rejects after checking an approved source. Rejection clears pending fields without changing effective affiliation. Store the decision reason without storing underlying identity documents in audit.                                                                   |
 
 The MVP policy uses `profiles.role` as the source of truth. Authorization does not read user-editable Auth metadata. A session held by a demoted administrator may remain valid for ordinary reads and must fail privileged operations. Supabase Auth identity data and secrets stay outside application DTOs. [Supabase user provisioning](https://supabase.com/docs/guides/auth/managing-user-data) · [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) · [Auth state change API](https://supabase.com/docs/reference/javascript/auth-onauthstatechange)
+
+## Implemented Phase 3.1 result permissions
+
+RLS is enabled on all four result tables. Anonymous, authenticated and service roles have no effective direct table or column access. The hardening migration checks inherited privileges and aborts if any remain. This includes authenticated administrators using the browser. The public `read_match_result` projection returns only the current final score of a completed, published fixture under a published edition. It omits the actor, reason, profile metadata and audit receipt. Drafts, provisional scores and historical revisions are unavailable in public scope even when the caller is an administrator.
+
+Administrator scope, revision history and profile lists require the current `profiles.role`. Result writes and profile activation reuse the role advisory lock, per-actor/action/request idempotency receipts and optimistic checks. Result transactions lock the edition followed by the fixture and head. Current-role authorization happens before a retry can retrieve the receipt. Internal functions have a fixed empty search path and no browser execute grant. Administrators can activate approved releases through an audited RPC. Creating or approving the immutable rule definitions is a trusted operator operation.
+
+An administrator may permanently suspend a release with an audited reason. Activation and suspension take an exclusive lock on the sport. Result writes take a shared lock on the sport before checking the selected or pinned release, so suspension and score acceptance have a defined order. Existing history and eligible public finals remain readable. Activating another release has no effect on existing pins.
+
+The Phase 3.2 adapter uses the same signed-in Supabase client as the account and fixture repositories. Public calls request the public scope explicitly and reject payloads with private fields or a provisional kind. Private result reads and writes keep the database's current-role enforcement. Result errors preserve the original database code without returning raw diagnostics or audit data to public consumers. [Repository contract](../API_CONTRACTS.md#implemented-phase-32-result-repository)
+
+Phase 3.3 adds a separate administrator dashboard read. The function checks the current database role and uses an empty search path. Execute access is limited to authenticated requests and the admin role check denies students and organizers. Existing table grants and RLS remain in effect. Results queries are partitioned by actor, and forbidden reads or commands suppress private content and refresh authorization. [Dashboard contract](../API_CONTRACTS.md#implemented-phase-33-administrator-results)
+
+The Phase 3.4 public list accepts only public filters. It uses an empty search path and projects the current published final of a completed, published fixture in a published edition. Sessions with administrator privileges use that same projection when calling the public endpoint. The source view has no browser grants, and revision history, profile rules, correction reasons, actors and audit data remain behind their existing access boundaries. [Public result contract](../API_CONTRACTS.md#implemented-phase-34-public-results)
+
+Result publication has no dependency on personal points or college awards. The SQL grants and public projection are exercised by [Phase 3.1 pgTAP tests](../../supabase/tests/match_results.test.sql). See the [RPC inputs and outputs](../API_CONTRACTS.md#implemented-phase-31-result-rpcs).
 
 ## Permissions
 
