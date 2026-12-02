@@ -271,7 +271,7 @@ function GlobalCursorLight({
   );
 }
 
-export function HeroBackground() {
+export function HeroBackground({ enabled = true }: { enabled?: boolean }) {
   const backgroundRef = useRef<HTMLDivElement>(null);
   const dragonSurfaceGradientRef = useRef<SVGRadialGradientElement>(null);
   const dragonBoltGlowRef = useRef<SVGPathElement>(null);
@@ -288,7 +288,7 @@ export function HeroBackground() {
   useEffect(() => {
     const background = backgroundRef.current;
     const hero = background?.parentElement;
-    if (!background || !hero) return;
+    if (!background || !hero || !enabled) return;
 
     const reducedMotion =
       typeof window.matchMedia === 'function'
@@ -701,7 +701,7 @@ export function HeroBackground() {
       reducedMotion.removeEventListener('change', syncMotion);
       stopMotion();
     };
-  }, []);
+  }, [enabled]);
 
   return (
     <div ref={backgroundRef} className="hero-background" aria-hidden="true">

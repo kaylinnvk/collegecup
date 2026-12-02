@@ -128,6 +128,7 @@
     }
   },
   "landing": {
+    "skipIntro": "Skip intro",
     "eyebrow": "CUHK-Shenzhen 2026/2027",
     "title": "COLLEGE CUP",
     "tagline": "OWN THE MOMENT.",
@@ -200,46 +201,94 @@
     }
   },
   "home": {
-    "eyebrow": "Student championship dashboard",
+    "eyebrow": "College Cup",
     "title": "THE ARENA, AT A GLANCE.",
-    "description": "A calm, personalized view of standings, fixtures, moments, and college updates.",
+    "description": "Standings, matches, highlights, and college updates in one place.",
     "standings": {
       "eyebrow": "Current college standings",
       "title": "THE TABLE",
       "all": "Full standings",
       "yourCollege": "Your college",
-      "updated": "Demo · updated 10 minutes ago"
+      "updated": "Current standings"
     },
     "live": {
       "eyebrow": "Live matches",
       "title": "HAPPENING NOW",
-      "demoLive": "DEMO LIVE",
-      "competition": "Campus Basketball · Demo fixture",
+      "demoLive": "Match preview",
+      "competition": "Basketball",
       "division": "Open division",
       "provisional": "Provisional score",
-      "venue": "Demo Sports Hall",
+      "venue": "Venue to be confirmed",
       "updated": "Updated just now"
     },
     "upcoming": {
       "eyebrow": "Upcoming events",
       "title": "NEXT UP",
       "all": "Full schedule",
-      "demoFixture": "Simulated fixture"
+      "demoFixture": "Upcoming match"
     },
     "moments": {
       "eyebrow": "Championship moments",
       "title": "FROM THE SIDELINES",
-      "placeholder": "Layout placeholders · replace with authorized photos",
+      "placeholder": "Campus sports photography",
       "items": {
         "rally": {
           "title": "The rally",
-          "caption": "Gallery layout placeholder for a published match moment."
+          "caption": "Campus sports photography."
         },
         "finish": {
           "title": "Across the line",
-          "caption": "Gallery layout placeholder for a verified event recap."
+          "caption": "Campus sports photography."
         }
       }
+    },
+    "dashboard": {
+      "illustrativePhoto": "Illustrative photo",
+      "mediaUnavailable": "Photo unavailable",
+      "overviewTitle": "Overview",
+      "arenaTitle": "LIVE ARENA",
+      "expandSidebar": "Expand sidebar",
+      "collapseSidebar": "Collapse sidebar",
+      "darkMode": "Switch to dark mode",
+      "lightMode": "Switch to light mode",
+      "photoSports": {
+        "badminton": "Badminton",
+        "running": "Campus run",
+        "basketball": "Basketball"
+      },
+      "currentRank": "College rank",
+      "championshipPoints": "Championship points",
+      "pointsUnit": "points",
+      "collegesCount": "colleges",
+      "upcomingMatches": "Upcoming matches",
+      "collegeUpdates": "{{college}} Updates",
+      "updates": "Updates",
+      "viewAll": "View all",
+      "noAffiliation": "Your college affiliation is not verified yet.",
+      "noLiveTitle": "No live matches right now",
+      "streamUnavailable": "No live video is available for this match.",
+      "streamNotStarted": "Livestream unavailable",
+      "watchLivestream": "WATCH",
+      "scoreUnavailable": "Score unavailable",
+      "live": "LIVE",
+      "matchDetails": "Match details",
+      "noFixturesTitle": "No upcoming matches",
+      "noAnnouncementsTitle": "No updates yet",
+      "university": "University-wide",
+      "fixture": "Match",
+      "venueTbd": "Venue TBD",
+      "sportTbd": "Sport to be confirmed",
+      "teamTbd": "Team to be confirmed",
+      "timeTbd": "Time to be confirmed",
+      "loadError": "We could not load the latest sports dashboard data."
+    },
+    "dashboardNav": {
+      "overview": "Overview",
+      "fixtures": "Live & Matches",
+      "standings": "Standings",
+      "college": "My College",
+      "highlights": "Highlights",
+      "announcements": "Announcements"
     },
     "announcements": {
       "eyebrow": "From your college",

@@ -13,6 +13,7 @@ import {
 } from '@/components/motion/interactions';
 import {
   AnnouncementCard,
+  CollegeEmblem,
   CollegeIdentityCard,
   EventTimeline,
   ImpactCard,
@@ -23,6 +24,7 @@ import {
 import {
   Badge,
   Button,
+  ButtonLink,
   Checkbox,
   Combobox,
   DataTable,
@@ -212,6 +214,9 @@ export function DesignSystemPage() {
               <Button variant="ghost">Ghost</Button>
               <Button variant="destructive">Destructive</Button>
               <Button variant="accent">Accent</Button>
+              <ButtonLink variant="header-action" to="/events">
+                Full schedule
+              </ButtonLink>
               <Button variant="icon" aria-label="More actions">
                 <MoreHorizontal />
               </Button>
@@ -300,12 +305,14 @@ export function DesignSystemPage() {
               <StatusBadge tone="warning">Draft</StatusBadge>
               <StatusBadge tone="error">Issue</StatusBadge>
               <StatusBadge tone="live">Live</StatusBadge>
+              <StatusBadge tone="broadcast">Live broadcast</StatusBadge>
             </div>
             <div className="row wrap ds-feedback-loading__badges" lang="zh">
               <StatusBadge tone="success">已发布</StatusBadge>
               <StatusBadge tone="warning">草稿</StatusBadge>
               <StatusBadge tone="error">异常</StatusBadge>
               <StatusBadge tone="live">直播中</StatusBadge>
+              <StatusBadge tone="broadcast">赛事直播</StatusBadge>
             </div>
             <div className="ds-feedback-loading__body" aria-label="Loading fixture summary">
               <div>
@@ -391,6 +398,10 @@ export function DesignSystemPage() {
         description="Demonstration data only. Shared presentation components take contracts as props; feature teams provide repositories and loading states."
       >
         <div className="ds-domain-grid">
+          <div className="row wrap">
+            <CollegeEmblem college={COLLEGES[0]!} appearance="plain" />
+            <CollegeEmblem college={COLLEGES[1]!} appearance="plain" />
+          </div>
           <CollegeIdentityCard college={COLLEGES[0]!} rank={1} points={180} />
           <MatchCard
             title="Basketball"

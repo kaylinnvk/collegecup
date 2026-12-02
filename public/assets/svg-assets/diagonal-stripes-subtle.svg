@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" fill="none">
+  <g opacity="0.85">
+    <polygon points="480,0 800,0 600,400 280,400" fill="currentColor" opacity="0.08"/>
+    <polygon points="580,0 760,0 560,400 380,400" fill="currentColor" opacity="0.12"/>
+    <polygon points="660,0 760,0 560,400 460,400" fill="currentColor" opacity="0.16"/>
+  </g>
+</svg>
