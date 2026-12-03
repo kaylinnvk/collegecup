@@ -306,6 +306,9 @@ export function FixtureManagementPage() {
                     <SportsStatus value={row.visibility} />
                   </div>,
                   <div className="flex flex-wrap gap-2" key="actions">
+                    <Link className="text-link" to={'/admin/results/' + row.id}>
+                      {t('manageResult')}
+                    </Link>
                     {available && row.visibility !== 'archived' && (
                       <>
                         <Button variant="secondary" onClick={() => setEditor(row)}>

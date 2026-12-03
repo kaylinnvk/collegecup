@@ -17,6 +17,8 @@ import {
   PublicCompetitionPage,
   PublicCompetitionsPage,
   PublicMatchPage,
+  ResultDashboardPage,
+  ResultDetailPage,
   StudentPlaceholder,
 } from '@/features/student';
 import { isMockMode } from '@/data/adapters';
@@ -65,6 +67,8 @@ export const router = createBrowserRouter([
           { path: '/admin/competitions', element: <CompetitionManagementPage /> },
           { path: '/admin/catalog', element: <CatalogManagementPage /> },
           { path: '/admin/matches', element: <FixtureManagementPage /> },
+          { path: '/admin/results', element: <ResultDashboardPage /> },
+          { path: '/admin/results/:matchId', element: <ResultDetailPage /> },
           { path: '/admin', element: <AdminOverviewPage /> },
           { path: '/admin/standings', element: <StudentPlaceholder routeKey="adminStandings" /> },
           { path: '/admin/moments', element: <StudentPlaceholder routeKey="adminMoments" /> },

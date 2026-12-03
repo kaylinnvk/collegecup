@@ -11,6 +11,7 @@ import {
 } from '@/data/contracts';
 import { collegeSlugs, type UserProfile } from '@/types/domain';
 import type { SportsRpcFunctions } from './supabaseSports';
+import type { MatchResultRpcFunctions } from './supabaseMatchResults';
 
 let client: ReturnType<typeof createClient<Database>> | undefined;
 
@@ -49,7 +50,7 @@ type ProfileRow = z.infer<typeof profileRow>;
 type ReadTable<Row> = { Row: Row; Insert: never; Update: never; Relationships: [] };
 type VersionArgs = ReturnType<typeof versionArgs>;
 type ProfileRpc<Fields> = { Args: VersionArgs & Fields; Returns: ProfileRow };
-// The adapter needs only the Phase 1 schema slice. Compare it against the
+// The adapters declare only their database schema slices. Compare them against the
 // generated local database types after applying the migrations.
 type Database = {
   public: {
@@ -66,29 +67,30 @@ type Database = {
       }>;
     };
     Views: Record<string, never>;
-    Functions: SportsRpcFunctions & {
-      update_profile: ProfileRpc<{ p_display_name: string }>;
-      request_affiliation: ProfileRpc<{ p_college_id: string }>;
-      verify_college_affiliation: ProfileRpc<{
-        p_college_id: string;
-        p_decision: 'approve' | 'reject';
-        p_reason: string;
-      }>;
-      update_user_role: ProfileRpc<{ p_role: UserProfile['role']; p_reason: string }>;
-      list_pending_affiliations: {
-        Args: { p_limit: number; p_after_at?: string; p_after_id?: string };
-        Returns: ProfileRow[];
-      };
-      list_users: {
-        Args: {
-          p_limit: number;
-          p_after_id?: string;
-          p_role?: UserProfile['role'];
-          p_pending_affiliation?: boolean;
+    Functions: SportsRpcFunctions &
+      MatchResultRpcFunctions & {
+        update_profile: ProfileRpc<{ p_display_name: string }>;
+        request_affiliation: ProfileRpc<{ p_college_id: string }>;
+        verify_college_affiliation: ProfileRpc<{
+          p_college_id: string;
+          p_decision: 'approve' | 'reject';
+          p_reason: string;
+        }>;
+        update_user_role: ProfileRpc<{ p_role: UserProfile['role']; p_reason: string }>;
+        list_pending_affiliations: {
+          Args: { p_limit: number; p_after_at?: string; p_after_id?: string };
+          Returns: ProfileRow[];
         };
-        Returns: ProfileRow[];
+        list_users: {
+          Args: {
+            p_limit: number;
+            p_after_id?: string;
+            p_role?: UserProfile['role'];
+            p_pending_affiliation?: boolean;
+          };
+          Returns: ProfileRow[];
+        };
       };
-    };
   };
 };
 function sessionInfo(session: Session): SessionInfo {

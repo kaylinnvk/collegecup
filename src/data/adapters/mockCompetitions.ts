@@ -40,6 +40,7 @@ const sports = new Map<string, CatalogAdmin<CatalogSport>>();
 const series = new Map<string, CatalogAdmin<CompetitionSeries>>();
 const editions = new Map<string, CatalogAdmin<CompetitionEdition>>();
 const fixtures = new Map<string, CatalogAdmin<Fixture>>();
+const scoredFixtures = new Set<string>();
 const receipts = new Map<string, { input: string; result: unknown }>();
 for (const [slug, en, zh, displayOrder] of [
   ['demo-basketball', 'Basketball', '篮球', 10],
@@ -145,6 +146,21 @@ function chronological(a: string | null, b: string | null, aId: string, bId: str
 }
 function fixturePublic(row: Fixture) {
   return row.visibility === 'published' && editions.get(row.competitionId)?.status === 'published';
+}
+
+export function getMockResultFixture(id: string) {
+  const fixture = fixtures.get(id);
+  const edition = fixture && editions.get(fixture.competitionId);
+  const slot = edition?.sportSlots.find((entry) => entry.id === fixture?.competitionSportId);
+  return fixture && edition && slot ? { fixture, edition, slot } : null;
+}
+
+export function listMockResultFixtures() {
+  return [...fixtures.keys()].flatMap((id) => getMockResultFixture(id) ?? []);
+}
+
+export function markMockMatchScored(id: string) {
+  scoredFixtures.add(id);
 }
 
 export const mockCompetitionReads: CompetitionReads = {
@@ -504,7 +520,7 @@ export const mockCompetitionCommands: CompetitionCommands = {
           ['postponed', 'cancelled'].includes(row.status) ||
           fields.scheduledAt,
       );
-      if (row.status === 'completed' || row.status === 'cancelled') {
+      if (scoredFixtures.has(row.id) || row.status === 'completed' || row.status === 'cancelled') {
         requireCondition(
           fields.homeCollege.id === row.homeCollege.id &&
             fields.awayCollege.id === row.awayCollege.id &&

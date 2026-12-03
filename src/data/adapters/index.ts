@@ -21,6 +21,8 @@ import {
 import { supabaseAccountAdmin, supabaseAuth, supabaseProfile } from './supabase';
 import { mockCompetitionCommands, mockCompetitionReads } from './mockCompetitions';
 import { supabaseCompetitionCommands, supabaseCompetitionReads } from './supabaseSports';
+import { mockMatchResults } from './mockMatchResults';
+import { supabaseMatchResults } from './supabaseMatchResults';
 
 export const isMockMode = env.VITE_DATA_MODE === 'mock';
 export const demoRoleSwitcher = isMockMode ? switchDemoRole : null;
@@ -61,6 +63,7 @@ export const repositories = isMockMode
       events: mockEvents,
       points: mockPoints,
       sports: { ...mockSports, ...mockCompetitionReads },
+      results: mockMatchResults,
       student: mockStudent,
     }
   : {
@@ -71,5 +74,6 @@ export const repositories = isMockMode
       events: unavailableEvents,
       points: unavailablePoints,
       sports: { ...unavailableSports, ...supabaseCompetitionReads },
+      results: supabaseMatchResults,
       student: unavailableStudent,
     };
