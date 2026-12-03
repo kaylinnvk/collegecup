@@ -1,6 +1,16 @@
 # Phase 4.0 database design
 
-**Status:** Phases 4.1–4.3 implemented. The Phase 4.0 target sections remain proposals for standings and certification.
+**Status:** Phase 4.1–4.4 SQL is implemented. Phase 4.5 repositories and frontend integration and official scoring and eligibility approvals are pending. The Phase 4.0 target sections retain the earlier proposals for comparison. Use the implemented contracts for integration.
+
+## Implemented Phase 4.4 certification
+
+The [certification migration](../../supabase/migrations/202611290011_championship_certification.sql) keeps the award ledger authoritative. Draft plan targets declare exact required and optional slots. Separate administrator approval and activation freeze targets, roster, membership and official operator assignments. Dispositions and eligibility decisions are append-only. Slot disposition applies to an opportunity across plan versions. Scoped eligibility decisions carry across successive rosters where the college remains enrolled. A database trigger prevents award publication into a closed slot until an audited reopen.
+
+[Migration `202611290012`](../../supabase/migrations/202611290012_certification_readiness_hardening.sql) captures the approved slot ID, sport ID, and division key in the private immutable `certification_plan_sports` relation. Edition-wide sports scopes have an explicit null attribution. Legacy sports plans with unknown original attribution require a successor. Activation checks the expected active ID and requires a strictly higher version. The historical plan and certifications retain the original basis.
+
+Live standings read committed signed postings. Readiness intersects the existing reconciliation helper with the active occupancy of each required position. Outstanding optional-only groups retain their posted totals and remain in the private evidence basis for included postings. Unclassified postings are included in totals and block publication. The immutable release stores exact posting and batch IDs, eligibility, required positions, approved attribution and evidence, and links to its predecessor. Publication writes the audit receipt and current pointer in the same transaction. Official history list and detail require current administrator privileges.
+
+Certification explicitly requires `READ COMMITTED`. It locks current administrator authorization, the request, the season plan, sports editions and their relevant sport slots, and private award scopes in stable order. A scope-catalog `SHARE` lock prevents new unclassified scopes appearing during certification. It then locks relevant rules, policies, eligibility, fixtures and result heads. The reread validates approved attribution, reconciliation and the token before writing. Operator provisioning should acquire the certification season lock before related edition or scope catalog changes. Plans, sources and snapshots remain private, with RLS and explicit API-role grant checks. [Exact SQL/API contract](PHASE4_API_CONTRACTS.md#implemented-phase-44-standings-and-certification-rpcs)
 
 ## Implemented Phase 4.3 reconciliation
 

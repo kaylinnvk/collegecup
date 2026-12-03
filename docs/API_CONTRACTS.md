@@ -1,6 +1,6 @@
 # College Cup frontend and backend contracts
 
-**Status:** Phase 1 accounts, Phase 2 competitions, Phase 3.3 administrator results and Phase 3.4 public result reads are implemented. Public result presentation and award workflows remain separate work. See [Database design](architecture/DATABASE_DESIGN.md), [Auth and security](architecture/AUTH_SECURITY_DESIGN.md), and [Open decisions](architecture/OPEN_DECISIONS.md).
+**Status:** Phase 1 accounts, Phase 2 competitions, Phase 3.3 administrator results, Phase 3.4 public result reads, and Phase 4.1–4.4 award and standings SQL are implemented. Phase 4.5 repositories and frontend integration are pending. Official scoring and eligibility approvals are pending. See [Database design](architecture/DATABASE_DESIGN.md), [Auth and security](architecture/AUTH_SECURITY_DESIGN.md), and [Open decisions](architecture/OPEN_DECISIONS.md).
 
 ## Implemented Phase 1 account slice
 
@@ -183,11 +183,15 @@ Keep the page cursor in `pageParam` and omit it from the cache key. Successful f
 
 ## Implemented Phase 4.2 award management
 
-Administrator-only database RPCs now cover calculation, draft, submit, review, publication, full reversal and atomic replacement. The [implemented Phase 4.2 contract](architecture/PHASE4_API_CONTRACTS.md#implemented-phase-42-award-rpcs) lists the exact JSON payloads, responses, pagination and errors. The chapter titled Standings and awards below remains the repository proposal. Championship adapters and standings still belong to later phases.
+Administrator-only database RPCs cover calculation, draft, submit, review, publication, full reversal and atomic replacement. The chapter titled Standings and awards below describes the Phase 4.5 repository proposal. For exact SQL payloads, responses, pagination and errors, see the [implemented Phase 4.2 contract](architecture/PHASE4_API_CONTRACTS.md#implemented-phase-42-award-rpcs).
 
 ## Implemented Phase 4.3 award evidence reconciliation
 
 Administrator-only SQL RPCs list evidence review cases, create and approve academic successors, and confirm, reverse, or replace an active award group. [Implemented Phase 4.3 contract](architecture/PHASE4_API_CONTRACTS.md#implemented-phase-43-reconciliation-rpcs). No championship repository or standings integration is included in this phase.
+
+## Implemented Phase 4.4 standings and certification
+
+The database returns live posted totals, administrator readiness, and immutable certified standings for validated season, domain, sport and competition scopes. Certification requires a fresh review token and a `READ COMMITTED` transaction. An approved plan retains its sport attribution and a changed attribution requires a new plan version. Signed-in users can read synthetic history. Official historical list and detail require current administrator privileges. See the [Phase 4.4 selectors, DTOs and RPCs](architecture/PHASE4_API_CONTRACTS.md#implemented-phase-44-standings-and-certification-rpcs).
 
 ## Application models and DTOs
 
