@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" fill="none" stroke="currentColor" stroke-width="8">
+  <rect x="20" y="20" width="760" height="360" rx="8"/>
+  <rect x="90" y="20" width="620" height="360"/>
+  <path d="M400 20V380"/>
+  <path d="M400 150H710"/>
+  <path d="M400 250H710"/>
+  <path d="M90 150H400"/>
+  <path d="M90 250H400"/>
+  <path d="M220 20V380"/>
+  <path d="M580 20V380"/>
+  <path d="M392 20V380" stroke-dasharray="10 8"/>
+  <path d="M408 20V380" stroke-dasharray="10 8"/>
+</svg>

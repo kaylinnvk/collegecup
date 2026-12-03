@@ -30,6 +30,7 @@ export function AppShell() {
   const location = useLocation();
   const isCampaign = location.pathname === '/';
   const isDesignSystem = location.pathname === '/dev/design-system';
+  const isStudentDashboard = location.pathname === '/home';
 
   useEffect(() => {
     if (!isCampaign) return;
@@ -108,79 +109,81 @@ export function AppShell() {
 
   return (
     <div className="app-shell">
-      <header
-        className={`navbar${isCampaign ? ' navbar--campaign' : ''}${isDesignSystem ? ' navbar--design-system' : ''}${!isCampaign || isCompact ? ' navbar--compact' : ''}${open ? ' navbar--menu-open' : ''}`}
-      >
-        <NavLink to="/" className="brand" aria-label="College Cup home">
-          <img className="brand__icon" src="/images/logo/icon.png" alt="" />
-          <strong>
-            College Cup<small>书院杯</small>
-          </strong>
-        </NavLink>
-        <nav
-          ref={linksRef}
-          id="primary-navigation"
-          className={open ? 'nav-links nav-links--open' : 'nav-links'}
-          aria-label={t('nav.primary')}
+      {!isStudentDashboard && (
+        <header
+          className={`navbar${isCampaign ? ' navbar--campaign' : ''}${isDesignSystem ? ' navbar--design-system' : ''}${!isCampaign || isCompact ? ' navbar--compact' : ''}${open ? ' navbar--menu-open' : ''}`}
         >
-          {isCampaign && (
-            <span className="campaign-nav-indicator" aria-hidden="true" style={indicatorStyle} />
-          )}
-          <Button
-            className="nav-close"
-            variant="ghost"
-            onClick={() => setOpen(false)}
-            aria-label={t('actions.close')}
+          <NavLink to="/" className="brand" aria-label="College Cup home">
+            <img className="brand__icon" src="/images/logo/icon.png" alt="" />
+            <strong>
+              College Cup<small>书院杯</small>
+            </strong>
+          </NavLink>
+          <nav
+            ref={linksRef}
+            id="primary-navigation"
+            className={open ? 'nav-links nav-links--open' : 'nav-links'}
+            aria-label={t('nav.primary')}
           >
-            <X />
-          </Button>
-          {isCampaign
-            ? campaignNav.map(([href, key]) => (
-                <a
-                  key={href}
-                  ref={(element) => {
-                    if (element) campaignLinkRefs.current.set(href, element);
-                    else campaignLinkRefs.current.delete(href);
-                  }}
-                  className={activeSection === href ? 'active' : undefined}
-                  href={href}
-                  onClick={() => setOpen(false)}
-                >
-                  {t(key)}
-                </a>
-              ))
-            : appNav.map(([to, key]) => (
-                <NavLink key={to} to={to} onClick={() => setOpen(false)}>
-                  {t(key)}
-                </NavLink>
-              ))}
-        </nav>
-        <div className="nav-utilities">
-          <LanguageSwitcher />
-          {isCampaign && (
-            <NavLink
-              className="button button--primary nav-sign-in"
-              to="/login"
+            {isCampaign && (
+              <span className="campaign-nav-indicator" aria-hidden="true" style={indicatorStyle} />
+            )}
+            <Button
+              className="nav-close"
+              variant="ghost"
               onClick={() => setOpen(false)}
+              aria-label={t('actions.close')}
             >
-              {t('actions.signIn')} <ArrowRight aria-hidden="true" />
-            </NavLink>
-          )}
-        </div>
-        <Button
-          ref={menuButtonRef}
-          className="nav-menu"
-          variant="icon"
-          onClick={() => setOpen(true)}
-          aria-label={t('actions.menu')}
-          aria-expanded={open}
-          aria-controls="primary-navigation"
-        >
-          <Menu />
-        </Button>
-      </header>
+              <X />
+            </Button>
+            {isCampaign
+              ? campaignNav.map(([href, key]) => (
+                  <a
+                    key={href}
+                    ref={(element) => {
+                      if (element) campaignLinkRefs.current.set(href, element);
+                      else campaignLinkRefs.current.delete(href);
+                    }}
+                    className={activeSection === href ? 'active' : undefined}
+                    href={href}
+                    onClick={() => setOpen(false)}
+                  >
+                    {t(key)}
+                  </a>
+                ))
+              : appNav.map(([to, key]) => (
+                  <NavLink key={to} to={to} onClick={() => setOpen(false)}>
+                    {t(key)}
+                  </NavLink>
+                ))}
+          </nav>
+          <div className="nav-utilities">
+            <LanguageSwitcher />
+            {isCampaign && (
+              <NavLink
+                className="button button--primary nav-sign-in"
+                to="/login"
+                onClick={() => setOpen(false)}
+              >
+                {t('actions.signIn')} <ArrowRight aria-hidden="true" />
+              </NavLink>
+            )}
+          </div>
+          <Button
+            ref={menuButtonRef}
+            className="nav-menu"
+            variant="icon"
+            onClick={() => setOpen(true)}
+            aria-label={t('actions.menu')}
+            aria-expanded={open}
+            aria-controls="primary-navigation"
+          >
+            <Menu />
+          </Button>
+        </header>
+      )}
       <Outlet />
-      <Footer />
+      {!isStudentDashboard && <Footer />}
     </div>
   );
 }

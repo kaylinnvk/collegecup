@@ -41,6 +41,7 @@ export const router = createBrowserRouter([
         ),
         children: [
           { path: '/home', element: isMockMode ? <HomePage /> : <AccountHomePage /> },
+          { path: '/announcements', element: isMockMode ? <HomePage /> : <AccountHomePage /> },
           { path: '/onboarding', element: <ProfilePage onboarding /> },
           { path: '/profile', element: <ProfilePage /> },
           { path: '/my-impact', element: <ImpactPage /> },

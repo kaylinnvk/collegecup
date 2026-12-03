@@ -9,6 +9,8 @@ import {
   type ReactNode,
   type TextareaHTMLAttributes,
 } from 'react';
+import { createPortal } from 'react-dom';
+import { Link, type LinkProps } from 'react-router-dom';
 import { CalendarDays, LoaderCircle, Search, TriangleAlert, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 export { Checkbox } from './checkbox';
@@ -21,7 +23,8 @@ export { SegmentedControl } from './segmented-control';
 export { Select, type SelectOption, type SelectProps } from './select';
 export { Switch } from './switch';
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive' | 'accent' | 'icon';
+type ButtonVariant =
+  'primary' | 'secondary' | 'ghost' | 'destructive' | 'accent' | 'icon' | 'header-action';
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   loading?: boolean;
@@ -40,6 +43,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ),
 );
 Button.displayName = 'Button';
+export function ButtonLink({
+  className,
+  variant = 'primary',
+  ...props
+}: LinkProps & { variant?: ButtonVariant }) {
+  return <Link className={cn('button', `button--${variant}`, className)} {...props} />;
+}
 export const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => <div ref={ref} className={cn('card', className)} {...props} />,
 );
@@ -121,13 +131,13 @@ export function StatusBadge({
   children,
   className,
 }: {
-  tone?: 'neutral' | 'info' | 'success' | 'warning' | 'error' | 'live';
+  tone?: 'neutral' | 'info' | 'success' | 'warning' | 'error' | 'live' | 'broadcast';
   children: ReactNode;
   className?: string;
 }) {
   return (
     <span className={cn('status-badge', `status-badge--${tone}`, className)}>
-      {tone === 'live' && <i aria-hidden="true" />}
+      {(tone === 'live' || tone === 'broadcast') && <i aria-hidden="true" />}
       <span className="status-badge__label">{children}</span>
     </span>
   );
@@ -229,6 +239,8 @@ export function Dialog({
   children,
   footer,
   onClose,
+  className,
+  closeLabel = 'Close',
 }: {
   open: boolean;
   title: ReactNode;
@@ -236,11 +248,21 @@ export function Dialog({
   children?: ReactNode;
   footer?: ReactNode;
   onClose: () => void;
+  className?: string;
+  closeLabel?: string;
 }) {
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const descriptionId = useId();
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
@@ -272,7 +294,7 @@ export function Dialog({
     };
   }, [onClose, open]);
   if (!open) return null;
-  return (
+  return createPortal(
     <div
       className="overlay"
       role="presentation"
@@ -280,7 +302,7 @@ export function Dialog({
     >
       <section
         ref={panelRef}
-        className="dialog"
+        className={cn('dialog', className)}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -292,7 +314,7 @@ export function Dialog({
           className="dialog__close"
           type="button"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={closeLabel}
         >
           <X aria-hidden="true" />
         </button>
@@ -307,7 +329,8 @@ export function Dialog({
         {children && <div className="dialog__content">{children}</div>}
         {footer && <footer className="dialog__footer">{footer}</footer>}
       </section>
-    </div>
+    </div>,
+    document.body,
   );
 }
 export function Drawer(props: Parameters<typeof Dialog>[0]) {
@@ -336,9 +359,11 @@ export function EmptyState({
 }) {
   return (
     <Card className="state state--empty">
-      <div className="state__icon" aria-hidden="true">
-        {icon}
-      </div>
+      {icon !== null && (
+        <div className="state__icon" aria-hidden="true">
+          {icon}
+        </div>
+      )}
       {title && <h2>{title}</h2>}
       {description && <p>{description}</p>}
       {action && <div className="state__action">{action}</div>}

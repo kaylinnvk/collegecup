@@ -23,6 +23,35 @@ Use strict TypeScript, accessible semantics, translated UI strings, async reposi
 
 Never edit an applied migration. Add a new versioned migration and coordinate shared schema/contract/dependency changes. Person A owns final achievement normalization; no other feature duplicates scoring.
 
+## Production-quality user-facing content
+
+All user-facing interfaces must use natural, polished, production-quality language, even when backed by mock data.
+
+- Never expose internal development terminology in normal user-facing interfaces. Do not add labels such as "Demo", "Simulated Data", "Mock Data", "Placeholder", "Sample Content", "Test Data", or "Development Mode" to production-facing components.
+- Do not include implementation notes, developer instructions, or explanations about unfinished features in normal UI copy.
+- Avoid unnecessary introductory labels, redundant descriptions, and filler text. Use realistic, concise, contextually appropriate wording.
+- When information is unavailable, omit optional fields or use meaningful empty states. Preserve necessary loading, error, unavailable, and accessibility messages.
+- Keep mock-data indicators within dedicated development-only tools or environments. Do not misrepresent simulated results, scores, announcements, or livestreams as verified real-world information.
+- Apply these requirements consistently across English and Chinese localization.
+
+Mock data, test fixtures, development routes, internal documentation, and AI collaboration logs may retain development-related terminology. Before completing any UI task, check the affected user-facing components and localization strings for violations of this policy.
+
+## User-Facing Content Policy
+
+Every visible UI text element must serve a clear functional or informational purpose. Before adding text, ask whether users need the information, whether it helps them understand or complete an action, and whether the surrounding interface already communicates it. If it is unnecessary, omit it. Do not fill available space with text.
+
+Avoid development terminology; preview or demo indicators in normal production interfaces; unnecessary eyebrows, subtitles, photograph descriptions, explanations of obvious component contents, promotional filler, redundant status labels or badges, repeated information, and decorative icons without a function. When asked to remove unnecessary text, delete it without replacing it with synonyms, descriptions, or badges.
+
+Use concise, natural, production-quality copy. Preserve meaningful data, accessibility labels, actionable instructions, required disclosures, and necessary loading, empty, and error states. Apply the policy consistently to English and Chinese.
+
+### Pre-completion UI review
+
+Before finishing any UI task, review every newly added or modified visible text element and remove redundant copy, unnecessary icons, decorative badges, and implementation-related descriptions. Do not add elements merely to make a card appear more populated.
+
+## Intentional icon usage
+
+Use icons when they communicate a meaningful action or information, not by default. Do not automatically place icons beside headings, labels, statistics, buttons, or every list row; do not add decorative icon boxes, repeat clear text with an icon, or use chevrons merely to signal that a row is clickable. Favor typography, spacing, alignment, photography, and college crests. Keep functional icons where they help, including navigation, playback, theme switching, dropdowns, and dialog close controls. Reuse the existing icon library when an icon is warranted. Before completing a UI task, review affected components for unnecessary icons in both English and Chinese layouts.
+
 ## Design system compliance
 
 Before implementing a page, feature, or UI component:

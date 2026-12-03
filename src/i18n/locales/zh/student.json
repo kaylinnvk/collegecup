@@ -129,6 +129,7 @@
     }
   },
   "landing": {
+    "skipIntro": "跳过开场",
     "eyebrow": "香港中文大学（深圳） 2026/2027",
     "title": "COLLEGE CUP",
     "tagline": "主宰这一刻。",
@@ -201,7 +202,7 @@
     }
   },
   "home": {
-    "eyebrow": "学生锦标赛主页",
+    "eyebrow": "书院杯",
     "title": "赛场，一目了然。",
     "description": "清晰、个性化地查看排名、赛程、高光与书院动态。",
     "standings": {
@@ -209,32 +210,80 @@
       "title": "积分榜",
       "all": "完整排名",
       "yourCollege": "你的书院",
-      "updated": "模拟数据 · 10 分钟前更新"
+      "updated": "当前排名"
     },
     "live": {
       "eyebrow": "正在进行",
       "title": "此刻赛场",
-      "demoLive": "模拟直播",
-      "competition": "校园篮球 · 模拟赛程",
+      "demoLive": "比赛预览",
+      "competition": "篮球",
       "division": "公开组",
       "provisional": "临时比分",
-      "venue": "模拟体育馆",
+      "venue": "场地待确认",
       "updated": "刚刚更新"
     },
     "upcoming": {
       "eyebrow": "即将开始",
       "title": "下一场",
       "all": "完整赛程",
-      "demoFixture": "模拟赛程"
+      "demoFixture": "即将开始的比赛"
     },
     "moments": {
       "eyebrow": "锦标赛时刻",
       "title": "场边瞬间",
-      "placeholder": "版式占位 · 请替换为授权照片",
+      "placeholder": "校园体育影像",
       "items": {
-        "rally": { "title": "多拍回合", "caption": "用于已发布比赛瞬间的图库版式占位。" },
-        "finish": { "title": "跨越终点", "caption": "用于经核实活动回顾的图库版式占位。" }
+        "rally": { "title": "多拍回合", "caption": "校园体育影像。" },
+        "finish": { "title": "跨越终点", "caption": "校园体育影像。" }
       }
+    },
+    "dashboard": {
+      "illustrativePhoto": "示意照片",
+      "mediaUnavailable": "暂无照片",
+      "overviewTitle": "概览",
+      "arenaTitle": "实时赛场",
+      "expandSidebar": "展开侧边栏",
+      "collapseSidebar": "收起侧边栏",
+      "darkMode": "切换深色模式",
+      "lightMode": "切换浅色模式",
+      "photoSports": {
+        "badminton": "羽毛球",
+        "running": "校园跑",
+        "basketball": "篮球"
+      },
+      "currentRank": "书院排名",
+      "championshipPoints": "书院杯积分",
+      "pointsUnit": "积分",
+      "collegesCount": "所书院",
+      "upcomingMatches": "即将开始的比赛",
+      "collegeUpdates": "{{college}}动态",
+      "updates": "动态",
+      "viewAll": "查看全部",
+      "noAffiliation": "你的书院归属尚未认证。",
+      "noLiveTitle": "当前没有正在进行的比赛",
+      "streamUnavailable": "这场比赛暂无直播画面。",
+      "streamNotStarted": "暂无直播",
+      "watchLivestream": "观看",
+      "scoreUnavailable": "暂无比分",
+      "live": "直播中",
+      "matchDetails": "比赛详情",
+      "noFixturesTitle": "暂无即将开始的比赛",
+      "noAnnouncementsTitle": "暂无动态",
+      "university": "全校",
+      "fixture": "比赛",
+      "venueTbd": "场地待定",
+      "sportTbd": "运动项目待确认",
+      "teamTbd": "队伍待确认",
+      "timeTbd": "时间待确认",
+      "loadError": "暂时无法加载最新的体育主页数据。"
+    },
+    "dashboardNav": {
+      "overview": "概览",
+      "fixtures": "直播与比赛",
+      "standings": "排名",
+      "college": "我的书院",
+      "highlights": "精彩瞬间",
+      "announcements": "通知"
     },
     "announcements": {
       "eyebrow": "来自你的书院",

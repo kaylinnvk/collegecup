@@ -13,11 +13,13 @@ import { MotionReveal } from '@/components/motion';
 import { CompetitionCard } from '../components/CompetitionCard';
 import { ElectricTitle } from '../components/ElectricTitle';
 import { HeroBackground } from '../components/HeroBackground';
+import { useSignatureEntrance } from '../components/useSignatureEntrance';
 
 const competitions = [{ key: 'festival' }, { key: 'freshman' }, { key: 'basketball' }];
 
 export function LandingPage() {
   const { t } = useTranslation(['student', 'common']);
+  const awakening = useSignatureEntrance(8000);
   const highlights: PhotoItem[] = [
     {
       id: 'track',
@@ -41,8 +43,43 @@ export function LandingPage() {
 
   return (
     <main className="landing">
-      <section className="campaign-hero" aria-labelledby="campaign-title">
-        <HeroBackground />
+      <section
+        className={`campaign-hero${awakening.isPlaying ? ' campaign-hero--awakening' : ''}`}
+        aria-labelledby="campaign-title"
+      >
+        <HeroBackground enabled={!awakening.isPlaying} />
+        {awakening.isPlaying && (
+          <>
+            <span className="guardian-awakening__energy" aria-hidden="true">
+              <img
+                className="guardian-awakening__vfx guardian-awakening__vfx--streams"
+                src="/images/hero/effects/Golden Energy Ribbons Converging-1.gif"
+                alt=""
+              />
+              <img
+                className="guardian-awakening__vfx guardian-awakening__vfx--compression"
+                src="/images/hero/effects/Golden Energy Vortex Animation-2.gif"
+                alt=""
+              />
+              <img
+                className="guardian-awakening__vfx guardian-awakening__vfx--shockwave"
+                src="/images/hero/effects/Golden Energy Burst Animation-3.gif"
+                alt=""
+              />
+              <img
+                className="guardian-awakening__vfx guardian-awakening__vfx--embers"
+                src="/images/hero/effects/Animated Golden Ember Sparks-4.gif"
+                alt=""
+              />
+            </span>
+            <img
+              className="guardian-awakening__emblem"
+              src="/images/logo/icon.png"
+              alt=""
+              onError={awakening.finish}
+            />
+          </>
+        )}
         <div className="campaign-hero__content">
           <div className="campaign-hero__copy">
             <p className="sports-kicker">{t('student:landing.eyebrow')}</p>
