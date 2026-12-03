@@ -34,7 +34,11 @@ export function BrandBackdrop({
     <span className={classes} aria-hidden="true">
       <span className="brand-backdrop__glow" />
       {watermark && <span className="brand-backdrop__watermark">{watermark}</span>}
-      <img className="brand-backdrop__guardian" src={`/images/logo/${guardian}-contour.svg`} alt="" />
+      <img
+        className="brand-backdrop__guardian"
+        src={`/images/logo/${guardian}-contour.svg`}
+        alt=""
+      />
     </span>
   );
 }
