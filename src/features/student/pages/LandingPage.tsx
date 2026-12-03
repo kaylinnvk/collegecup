@@ -51,10 +51,26 @@ export function LandingPage() {
         {awakening.isPlaying && (
           <>
             <span className="guardian-awakening__energy" aria-hidden="true">
-              <img className="guardian-awakening__vfx guardian-awakening__vfx--streams" src="/images/hero/effects/Golden Energy Ribbons Converging-1.gif" alt="" />
-              <img className="guardian-awakening__vfx guardian-awakening__vfx--compression" src="/images/hero/effects/Golden Energy Vortex Animation-2.gif" alt="" />
-              <img className="guardian-awakening__vfx guardian-awakening__vfx--shockwave" src="/images/hero/effects/Golden Energy Burst Animation-3.gif" alt="" />
-              <img className="guardian-awakening__vfx guardian-awakening__vfx--embers" src="/images/hero/effects/Animated Golden Ember Sparks-4.gif" alt="" />
+              <img
+                className="guardian-awakening__vfx guardian-awakening__vfx--streams"
+                src="/images/hero/effects/Golden Energy Ribbons Converging-1.gif"
+                alt=""
+              />
+              <img
+                className="guardian-awakening__vfx guardian-awakening__vfx--compression"
+                src="/images/hero/effects/Golden Energy Vortex Animation-2.gif"
+                alt=""
+              />
+              <img
+                className="guardian-awakening__vfx guardian-awakening__vfx--shockwave"
+                src="/images/hero/effects/Golden Energy Burst Animation-3.gif"
+                alt=""
+              />
+              <img
+                className="guardian-awakening__vfx guardian-awakening__vfx--embers"
+                src="/images/hero/effects/Animated Golden Ember Sparks-4.gif"
+                alt=""
+              />
             </span>
             <img
               className="guardian-awakening__emblem"
