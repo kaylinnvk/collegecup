@@ -1,0 +1,250 @@
+{
+  "badminton-rally": {
+    "width": 3996,
+    "height": 2662,
+    "variants": [
+      {
+        "width": 480,
+        "bytes": 19788
+      },
+      {
+        "width": 960,
+        "bytes": 47830
+      },
+      {
+        "width": 1600,
+        "bytes": 90058
+      }
+    ]
+  },
+  "basketball-contest": {
+    "width": 4504,
+    "height": 3003,
+    "variants": [
+      {
+        "width": 480,
+        "bytes": 20894
+      },
+      {
+        "width": 960,
+        "bytes": 61858
+      },
+      {
+        "width": 1600,
+        "bytes": 137606
+      }
+    ]
+  },
+  "basketball-jump": {
+    "width": 5187,
+    "height": 3458,
+    "variants": [
+      {
+        "width": 480,
+        "bytes": 24846
+      },
+      {
+        "width": 960,
+        "bytes": 61514
+      },
+      {
+        "width": 1600,
+        "bytes": 119258
+      }
+    ]
+  },
+  "basketball-court": {
+    "width": 1919,
+    "height": 1280,
+    "variants": [
+      {
+        "width": 480,
+        "bytes": 15344
+      },
+      {
+        "width": 960,
+        "bytes": 40268
+      },
+      {
+        "width": 1600,
+        "bytes": 77418
+      }
+    ]
+  },
+  "billiards-shot": {
+    "width": 5860,
+    "height": 3907,
+    "variants": [
+      {
+        "width": 480,
+        "bytes": 9658
+      },
+      {
+        "width": 960,
+        "bytes": 23786
+      },
+      {
+        "width": 1600,
+        "bytes": 69038
+      }
+    ]
+  },
+  "color-run-crowd": {
+    "width": 5754,
+    "height": 3836,
+    "variants": [
+      {
+        "width": 480,
+        "bytes": 34048
+      },
+      {
+        "width": 960,
+        "bytes": 103598
+      },
+      {
+        "width": 1600,
+        "bytes": 228648
+      }
+    ]
+  },
+  "color-run-pool": {
+    "width": 5760,
+    "height": 3840,
+    "variants": [
+      {
+        "width": 480,
+        "bytes": 33032
+      },
+      {
+        "width": 960,
+        "bytes": 89294
+      },
+      {
+        "width": 1600,
+        "bytes": 174828
+      }
+    ]
+  },
+  "illumi-run": {
+    "width": 678,
+    "height": 452,
+    "variants": [
+      {
+        "width": 480,
+        "bytes": 25684
+      },
+      {
+        "width": 678,
+        "bytes": 42814
+      }
+    ]
+  },
+  "table-tennis-focus": {
+    "width": 6000,
+    "height": 4000,
+    "variants": [
+      {
+        "width": 480,
+        "bytes": 10062
+      },
+      {
+        "width": 960,
+        "bytes": 29684
+      },
+      {
+        "width": 1600,
+        "bytes": 102512
+      }
+    ]
+  },
+  "soccer-duel": {
+    "width": 2560,
+    "height": 1703,
+    "variants": [
+      {
+        "width": 480,
+        "bytes": 26008
+      },
+      {
+        "width": 960,
+        "bytes": 80628
+      },
+      {
+        "width": 1600,
+        "bytes": 166686
+      }
+    ]
+  },
+  "soccer-pitch": {
+    "width": 1359,
+    "height": 910,
+    "variants": [
+      {
+        "width": 480,
+        "bytes": 26104
+      },
+      {
+        "width": 960,
+        "bytes": 114440
+      },
+      {
+        "width": 1359,
+        "bytes": 260410
+      }
+    ]
+  },
+  "soccer-team": {
+    "width": 1280,
+    "height": 720,
+    "variants": [
+      {
+        "width": 480,
+        "bytes": 28460
+      },
+      {
+        "width": 960,
+        "bytes": 87144
+      },
+      {
+        "width": 1280,
+        "bytes": 140346
+      }
+    ]
+  },
+  "swimming-stroke": {
+    "width": 2400,
+    "height": 1600,
+    "variants": [
+      {
+        "width": 480,
+        "bytes": 17660
+      },
+      {
+        "width": 960,
+        "bytes": 48024
+      },
+      {
+        "width": 1600,
+        "bytes": 95486
+      }
+    ]
+  },
+  "tennis-handshake": {
+    "width": 2560,
+    "height": 1707,
+    "variants": [
+      {
+        "width": 480,
+        "bytes": 24408
+      },
+      {
+        "width": 960,
+        "bytes": 62112
+      },
+      {
+        "width": 1600,
+        "bytes": 119486
+      }
+    ]
+  }
+}

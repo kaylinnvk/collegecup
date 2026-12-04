@@ -1,7 +1,8 @@
-import { createBrowserRouter, Outlet } from 'react-router-dom';
+import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { CollegePage, CollegesPage, RankingsPage } from '@/features/championship';
-import { EventDetailPage, EventsPage, EventsPlaceholder } from '@/features/events';
+import { EventDetailPage, EventsPlaceholder } from '@/features/events';
+import { CompetitionPage, EventsPage, HighlightsPage, MatchPage } from '@/features/public';
 import {
   AccountAccessPage,
   AccountHomePage,
@@ -14,9 +15,6 @@ import {
   ImpactPage,
   LandingPage,
   ProfilePage,
-  PublicCompetitionPage,
-  PublicCompetitionsPage,
-  PublicMatchPage,
   ResultDashboardPage,
   ResultDetailPage,
   StudentPlaceholder,
@@ -50,9 +48,10 @@ export const router = createBrowserRouter([
       { path: '/events', element: <EventsPage /> },
       { path: '/events/:id', element: <EventDetailPage /> },
       { path: '/events/:id/register', element: <EventsPlaceholder routeKey="register" /> },
-      { path: '/competitions', element: <PublicCompetitionsPage /> },
-      { path: '/competitions/:id', element: <PublicCompetitionPage /> },
-      { path: '/matches/:id', element: <PublicMatchPage /> },
+      { path: '/competitions', element: <Navigate to="/events" replace /> },
+      { path: '/competitions/:id', element: <CompetitionPage /> },
+      { path: '/matches/:id', element: <MatchPage /> },
+      { path: '/highlights', element: <HighlightsPage /> },
       { path: '/organizer', element: <EventsPlaceholder routeKey="organizer" /> },
       { path: '/organizer/events/new', element: <EventsPlaceholder routeKey="new" /> },
       { path: '/organizer/events/:id', element: <EventsPlaceholder routeKey="manage" /> },

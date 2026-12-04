@@ -152,48 +152,11 @@
     "competitions": {
       "eyebrow": "精选赛事",
       "title": "赛季从\n这里开始。",
-      "all": "探索赛程",
-      "demoNote": "示意赛程——日期与详情有待确认。",
-      "items": {
-        "festival": {
-          "type": "综合赛事",
-          "title": "体育节",
-          "body": "跨越四十天的竞赛、协作与书院荣誉。",
-          "date": "春季"
-        },
-        "freshman": {
-          "type": "开季赛事",
-          "title": "新生杯",
-          "body": "新同学通过团队运动走进赛场，共创最初的校园记忆。",
-          "date": "秋季"
-        },
-        "basketball": {
-          "type": "联赛",
-          "title": "校园篮球",
-          "body": "查看赛程、临时直播比分、赛果与锦标赛积分。",
-          "date": "全赛季"
-        }
-      }
+      "all": "探索赛程"
     },
     "highlights": {
       "eyebrow": "体育高光",
-      "title": "值得铭记的时刻。",
-      "body": "轮换呈现学生运动与共同锦标赛能量的精选瞬间。",
-      "track": {
-        "title": "赛道能量",
-        "category": "体育节 · 示例时刻",
-        "caption": "展现校园运动能量的示例编辑高光。"
-      },
-      "court": {
-        "title": "灯光之下",
-        "category": "场边 · 示例时刻",
-        "caption": "聚焦专注、协作与比赛氛围的示例高光。"
-      },
-      "finish": {
-        "title": "共同冲线",
-        "category": "社群 · 示例时刻",
-        "caption": "致敬让锦标赛凝聚起来的人与时刻的示例庆祝。"
-      }
+      "title": "值得铭记的时刻。"
     },
     "closing": {
       "eyebrow": "你的书院正在等待",

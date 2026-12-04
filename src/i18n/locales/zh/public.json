@@ -1,0 +1,93 @@
+{
+  "events": {
+    "competitions": "赛事",
+    "liveNow": "正在进行",
+    "upcomingFixtures": "即将开始的比赛",
+    "highlights": "高光时刻",
+    "timeFilter": "按时间筛选",
+    "sportFilter": "运动项目",
+    "allSports": "全部项目",
+    "phase": {
+      "all": "全部",
+      "ongoing": "进行中",
+      "upcoming": "即将开始",
+      "past": "已结束"
+    },
+    "emptyTitle": "暂无赛事",
+    "emptyDescription": "赛事发布后将显示在这里。",
+    "emptyFilter": "没有符合筛选条件的赛事。",
+    "datesTbc": "日期待定",
+    "loading": "正在加载赛事",
+    "loadFailedTitle": "无法加载此页面",
+    "loadFailedDescription": "请检查网络连接后重试。"
+  },
+  "competition": {
+    "all": "全部赛事",
+    "fixtures": "赛程",
+    "groups": {
+      "live": "进行中",
+      "upcoming": "即将开始",
+      "awaiting": "待公布结果",
+      "completed": "已结束",
+      "other": "延期或取消"
+    },
+    "sportFilter": "按运动项目筛选比赛",
+    "emptyFixtures": "该赛事暂未发布比赛。",
+    "emptySportFixtures": "该项目暂无比赛。",
+    "notFoundTitle": "未找到该赛事",
+    "notFoundDescription": "该赛事可能已下线，或链接有误。"
+  },
+  "match": {
+    "status": {
+      "scheduled": "已安排",
+      "live": "进行中",
+      "completed": "已结束",
+      "postponed": "已延期",
+      "cancelled": "已取消"
+    },
+    "timeTbc": "时间待定",
+    "ariaLabel": "{{home}} 对阵 {{away}}",
+    "notFoundTitle": "未找到该比赛",
+    "notFoundDescription": "该比赛可能已下线，或链接有误。",
+    "demoResult": "演示结果"
+  },
+  "highlights": {
+    "title": "高光时刻",
+    "all": "全部",
+    "filterLabel": "按运动项目筛选照片",
+    "viewAll": "查看全部高光",
+    "open": "查看{{sport}}照片",
+    "previous": "上一张",
+    "next": "下一张",
+    "position": "{{current}} / {{total}}",
+    "credit": "摄影：{{name}}",
+    "empty": "该项目暂无照片。",
+    "close": "关闭照片"
+  },
+  "sports": {
+    "basketball": "篮球",
+    "soccer": "足球",
+    "badminton": "羽毛球",
+    "swimming": "游泳",
+    "tennis": "网球",
+    "billiards": "台球",
+    "tableTennis": "乒乓球",
+    "run": "趣味跑"
+  },
+  "photos": {
+    "badminton-rally": "两名选手在绿色羽毛球场上移动，场边队友在体育节横幅下观战。",
+    "basketball-contest": "一名身穿白色球衣的球员在室内篮球场上突破防守。",
+    "basketball-jump": "室内篮球比赛中，球员们跃起争抢篮球。",
+    "basketball-court": "身穿白色和绿色球衣的球员在灯光昏暗的球馆中比赛。",
+    "billiards-shot": "一名球员俯身在绿色球桌前瞄准击球。",
+    "color-run-crowd": "身穿白色上衣的参与者挤满彩色跑中铺满泡沫的赛道。",
+    "color-run-pool": "彩色跑活动中，沾满彩粉的参与者围着黄色充气泳池玩耍。",
+    "illumi-run": "夜晚，跑者聚集在亮起灯光的 Illumi Run 拱门下。",
+    "table-tennis-focus": "一名身穿粉色上衣的乒乓球选手在球台旁握着球拍。",
+    "soccer-duel": "一名身穿黄色球衣、一名身穿紫色球衣的球员在草地球场上争球。",
+    "soccer-pitch": "身穿蓝色球衣的球员在现代建筑前的球场上追球。",
+    "soccer-team": "一支身穿黑色球衣的足球队在球场上列队合影。",
+    "swimming-stroke": "一名戴橙色泳帽的游泳者在泳道中换气划水。",
+    "tennis-handshake": "户外网球场上，选手们在球网前握手。"
+  }
+}

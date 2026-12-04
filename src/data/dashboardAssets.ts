@@ -2,13 +2,13 @@ import type { CollegeSlug } from '@/types/domain';
 
 /** Local dashboard media; event associations stay empty pending provenance metadata. */
 const collegeCrests: Record<CollegeSlug, string> = {
-  shaw: '/images/colleges/shaw.png',
-  diligentia: '/images/colleges/diligentia.png',
-  muse: '/images/colleges/muse.png',
-  harmonia: '/images/colleges/harmonia.png',
-  ling: '/images/colleges/ling.png',
+  shaw: '/images/colleges/shaw.webp',
+  diligentia: '/images/colleges/diligentia.webp',
+  muse: '/images/colleges/muse.webp',
+  harmonia: '/images/colleges/harmonia.webp',
+  ling: '/images/colleges/ling.webp',
   minerva: '/images/colleges/minerva.png',
-  'duan-family': '/images/colleges/duan.png',
+  'duan-family': '/images/colleges/duan.webp',
   eighth: '/images/colleges/eighth.png',
 };
 const collegeBuildings: Record<CollegeSlug, string> = {

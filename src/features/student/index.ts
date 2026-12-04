@@ -9,8 +9,3 @@ export { CompetitionManagementPage } from './competitions/CompetitionManagement'
 export { FixtureManagementPage } from './competitions/FixtureManagement';
 export { ResultDashboardPage } from './results/ResultDashboardPage';
 export { ResultDetailPage } from './results/ResultDetailPage';
-export {
-  PublicCompetitionsPage,
-  PublicCompetitionPage,
-  PublicMatchPage,
-} from './competitions/PublicCompetitions';

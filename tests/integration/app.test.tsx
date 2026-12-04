@@ -22,15 +22,18 @@ describe('application integration', () => {
     await expect(repositories.events.listEvents()).resolves.toHaveLength(18);
   });
 
-  it('renders the championship landing action', () => {
+  it('renders the championship landing action', async () => {
     renderRoute(<LandingPage />);
     expect(screen.getByRole('heading', { level: 1, name: 'COLLEGE CUP' })).toBeInTheDocument();
     expect(screen.getByText(/cuhk-shenzhen 2026\/2027/i)).toBeInTheDocument();
     expect(screen.getByText('OWN THE MOMENT.')).toBeInTheDocument();
     expect(screen.queryByText(/follow every match, every college/i)).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /sign in/i })).toBeInTheDocument();
-    expect(screen.getAllByText(/replace with authorized event photo/i).length).toBeGreaterThan(0);
-  });
+    expect(
+      await screen.findByRole('link', { name: 'Dashboard' }, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /sign in/i })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /view .* photo/i }).length).toBeGreaterThan(0);
+  }, 15000);
   it('keeps the student overview sections in editorial order', () => {
     renderRoute(<HomePage />);
     const headings = screen

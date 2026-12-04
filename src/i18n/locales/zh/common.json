@@ -8,7 +8,8 @@
     "impact": "我的贡献",
     "about": "关于",
     "competitions": "赛事",
-    "highlights": "高光"
+    "highlights": "高光",
+    "dashboard": "我的主页"
   },
   "actions": {
     "close": "关闭",
@@ -29,7 +30,11 @@
     "replacePhoto": "请替换为获得授权的活动照片",
     "open": "打开 {{title}}"
   },
-  "footer": { "prototype": "独立开发基础 · 仅使用模拟数据", "designSystem": "设计系统" },
+  "footer": {
+    "prototype": "独立开发基础 · 仅使用模拟数据",
+    "designSystem": "设计系统",
+    "links": "页脚导航"
+  },
   "placeholder": {
     "eyebrow": "基础路由",
     "description": "此功能占位页界定了功能团队的所有权和集成边界。",

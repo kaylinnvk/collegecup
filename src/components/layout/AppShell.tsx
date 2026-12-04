@@ -2,16 +2,22 @@ import { ArrowRight, Menu, X } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useQuery } from '@tanstack/react-query';
+import { sessionKey } from '@/app/useAccount';
 import { Button } from '@/components/ui';
+import { isMockMode, repositories } from '@/data/adapters';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
-const appNav = [
+const publicNav = [
   ['/', 'nav.home'],
   ['/events', 'nav.events'],
   ['/rankings', 'nav.rankings'],
   ['/colleges', 'nav.colleges'],
-  ['/my-impact', 'nav.impact'],
+  ['/highlights', 'nav.highlights'],
 ] as const;
+const memberNav = [['/my-impact', 'nav.impact']] as const;
+/** Account pages already are the sign-in entry, so the header link is not repeated there. */
+const accountRoutes = ['/login', '/register'];
 const campaignNav = [
   ['#about', 'nav.about'],
   ['#colleges', 'nav.colleges'],
@@ -28,9 +34,16 @@ export function AppShell() {
   const linksRef = useRef<HTMLElement>(null);
   const campaignLinkRefs = useRef(new Map<string, HTMLAnchorElement>());
   const location = useLocation();
+  const session = useQuery({ queryKey: sessionKey, queryFn: repositories.auth.getSession });
+  const isSignedIn = Boolean(session.data);
   const isCampaign = location.pathname === '/';
   const isDesignSystem = location.pathname === '/dev/design-system';
   const isStudentDashboard = location.pathname === '/home';
+  const showAccountLink = !session.isPending && !accountRoutes.includes(location.pathname);
+  const accountLink = {
+    to: isSignedIn ? '/home' : '/login',
+    label: t(isSignedIn ? 'nav.dashboard' : 'actions.signIn'),
+  };
 
   useEffect(() => {
     if (!isCampaign) return;
@@ -114,7 +127,13 @@ export function AppShell() {
           className={`navbar${isCampaign ? ' navbar--campaign' : ''}${isDesignSystem ? ' navbar--design-system' : ''}${!isCampaign || isCompact ? ' navbar--compact' : ''}${open ? ' navbar--menu-open' : ''}`}
         >
           <NavLink to="/" className="brand" aria-label="College Cup home">
-            <img className="brand__icon" src="/images/logo/icon.png" alt="" />
+            <img
+              className="brand__icon"
+              src="/images/logo/icon-96.webp"
+              width={96}
+              height={96}
+              alt=""
+            />
             <strong>
               College Cup<small>书院杯</small>
             </strong>
@@ -151,7 +170,7 @@ export function AppShell() {
                     {t(key)}
                   </a>
                 ))
-              : appNav.map(([to, key]) => (
+              : [...publicNav, ...(isSignedIn ? memberNav : [])].map(([to, key]) => (
                   <NavLink key={to} to={to} onClick={() => setOpen(false)}>
                     {t(key)}
                   </NavLink>
@@ -159,16 +178,21 @@ export function AppShell() {
           </nav>
           <div className="nav-utilities">
             <LanguageSwitcher />
-            {isCampaign && (
+            {showAccountLink && (
               <NavLink
                 className="button button--primary nav-sign-in"
-                to="/login"
+                to={accountLink.to}
                 onClick={() => setOpen(false)}
               >
-                {t('actions.signIn')} <ArrowRight aria-hidden="true" />
+                {accountLink.label} <ArrowRight aria-hidden="true" />
               </NavLink>
             )}
           </div>
+          {showAccountLink && (
+            <NavLink className="button button--primary nav-sign-in nav-quick" to={accountLink.to}>
+              {accountLink.label}
+            </NavLink>
+          )}
           <Button
             ref={menuButtonRef}
             className="nav-menu"
@@ -192,13 +216,28 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="footer__brand">
-        <img className="footer__icon" src="/images/logo/icon.png" alt="" />
+        <img
+          className="footer__icon"
+          src="/images/logo/icon-96.webp"
+          width={96}
+          height={96}
+          alt=""
+          loading="lazy"
+        />
         <div>
           <strong>College Cup · 书院杯</strong>
-          <p>{t('footer.prototype')}</p>
+          {(import.meta.env.DEV || isMockMode) && <p>{t('footer.prototype')}</p>}
         </div>
       </div>
-      <NavLink to="/dev/design-system">{t('footer.designSystem')}</NavLink>
+      <nav className="footer__links" aria-label={t('footer.links')}>
+        <NavLink to="/events">{t('nav.events')}</NavLink>
+        <NavLink to="/highlights">{t('nav.highlights')}</NavLink>
+        <NavLink to="/rankings">{t('nav.rankings')}</NavLink>
+        <NavLink to="/colleges">{t('nav.colleges')}</NavLink>
+        {import.meta.env.DEV && (
+          <NavLink to="/dev/design-system">{t('footer.designSystem')}</NavLink>
+        )}
+      </nav>
     </footer>
   );
 }

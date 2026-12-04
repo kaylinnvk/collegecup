@@ -1,0 +1,93 @@
+{
+  "events": {
+    "competitions": "Competitions",
+    "liveNow": "Live now",
+    "upcomingFixtures": "Upcoming fixtures",
+    "highlights": "Highlights",
+    "timeFilter": "Filter by time",
+    "sportFilter": "Sport",
+    "allSports": "All sports",
+    "phase": {
+      "all": "All",
+      "ongoing": "Ongoing",
+      "upcoming": "Upcoming",
+      "past": "Past"
+    },
+    "emptyTitle": "No competitions yet",
+    "emptyDescription": "Published competitions will appear here.",
+    "emptyFilter": "No competitions match these filters.",
+    "datesTbc": "Dates to be announced",
+    "loading": "Loading competitions",
+    "loadFailedTitle": "We couldn’t load this page",
+    "loadFailedDescription": "Check your connection and try again."
+  },
+  "competition": {
+    "all": "All competitions",
+    "fixtures": "Fixtures",
+    "groups": {
+      "live": "Live",
+      "upcoming": "Upcoming",
+      "awaiting": "Awaiting results",
+      "completed": "Completed",
+      "other": "Postponed or cancelled"
+    },
+    "sportFilter": "Filter fixtures by sport",
+    "emptyFixtures": "No fixtures have been published for this competition yet.",
+    "emptySportFixtures": "No fixtures for this sport yet.",
+    "notFoundTitle": "Competition not found",
+    "notFoundDescription": "It may have been unpublished, or the link may be incorrect."
+  },
+  "match": {
+    "status": {
+      "scheduled": "Scheduled",
+      "live": "Live",
+      "completed": "Completed",
+      "postponed": "Postponed",
+      "cancelled": "Cancelled"
+    },
+    "timeTbc": "Time to be confirmed",
+    "ariaLabel": "{{home}} versus {{away}}",
+    "notFoundTitle": "Match not found",
+    "notFoundDescription": "It may have been unpublished, or the link may be incorrect.",
+    "demoResult": "Demo result"
+  },
+  "highlights": {
+    "title": "Highlights",
+    "all": "All",
+    "filterLabel": "Filter photos by sport",
+    "viewAll": "View all highlights",
+    "open": "View {{sport}} photo",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "position": "{{current}} of {{total}}",
+    "credit": "Photo: {{name}}",
+    "empty": "No photos for this sport yet.",
+    "close": "Close photo"
+  },
+  "sports": {
+    "basketball": "Basketball",
+    "soccer": "Football",
+    "badminton": "Badminton",
+    "swimming": "Swimming",
+    "tennis": "Tennis",
+    "billiards": "Billiards",
+    "tableTennis": "Table tennis",
+    "run": "Fun runs"
+  },
+  "photos": {
+    "badminton-rally": "Two players move across a green badminton court beneath a Sports Festival banner while teammates watch from the sideline.",
+    "basketball-contest": "A player in white drives past a defender on an indoor basketball court.",
+    "basketball-jump": "Players leap and reach for the ball during an indoor basketball game.",
+    "basketball-court": "Players in white and green contest a basketball game in a dimly lit gym.",
+    "billiards-shot": "A player leans over a green table to line up a billiards shot.",
+    "color-run-crowd": "Participants in white shirts crowd a foam-covered stretch of the Color Run.",
+    "color-run-pool": "Participants in colour-dusted shirts play around a yellow inflatable pool at the Color Run.",
+    "illumi-run": "Runners gather under a glowing Illumi Run arch at night.",
+    "table-tennis-focus": "A table tennis player in a pink shirt holds a paddle beside the table.",
+    "soccer-duel": "Two players, one in yellow and one in purple, contest the ball on a grass pitch.",
+    "soccer-pitch": "Players in blue kit chase the ball on a pitch in front of a modern building.",
+    "soccer-team": "A football team in black kit lines up for a group photo on the pitch.",
+    "swimming-stroke": "A swimmer in an orange cap breathes mid-stroke in a pool lane.",
+    "tennis-handshake": "Players shake hands at the net on an outdoor tennis court."
+  }
+}

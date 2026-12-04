@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test';
 test('navigates between foundation routes and switches language', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('college-cup-demo-session')) {
+      localStorage.setItem('college-cup-demo-session', 'signed-out');
+    }
+  });
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'COLLEGE CUP' })).toBeVisible();
   await page.getByRole('link', { name: 'Sign in', exact: true }).first().click();
@@ -44,6 +49,8 @@ test('Chinese locale preserves Latin brand and score font roles', async ({ page 
 });
 test('all primary feature routes resolve', async ({ page }) => {
   for (const route of [
+    '/events',
+    '/highlights',
     '/rankings',
     '/colleges',
     '/home',
@@ -88,46 +95,45 @@ test('campaign remains readable without horizontal overflow at target widths', a
   }
 });
 
-test('photo-gallery cards reserve space for their headings and copy', async ({ page }) => {
+test('highlight tiles keep their photo and sport label inside the tile', async ({ page }) => {
   for (const viewport of [
     { width: 390, height: 844 },
     { width: 768, height: 1024 },
   ]) {
     await page.setViewportSize(viewport);
     await page.goto('/');
-    const card = page.locator('.photo-card').nth(1);
-    await card.scrollIntoViewIfNeeded();
-    await expect(card.getByRole('heading')).toBeVisible();
+    const tile = page.locator('.highlight-tile').nth(1);
+    await tile.scrollIntoViewIfNeeded();
+    await expect(tile).toBeVisible();
 
-    const bounds = await card.evaluate((element) => {
-      const copy = element.querySelector<HTMLElement>('.photo-card__copy');
-      const heading = element.querySelector<HTMLElement>('h3');
-      const caption = element.querySelector<HTMLElement>('p');
-      if (!copy || !heading || !caption) throw new Error('Photo-card content is incomplete');
-      const copyBounds = copy.getBoundingClientRect();
-      const headingBounds = heading.getBoundingClientRect();
-      const captionBounds = caption.getBoundingClientRect();
+    const bounds = await tile.evaluate((element) => {
+      const image = element.querySelector<HTMLElement>('img');
+      const label = element.querySelector<HTMLElement>('.highlight-tile__label');
+      if (!image || !label) throw new Error('Highlight tile content is incomplete');
+      const box = element.getBoundingClientRect();
+      const imageBox = image.getBoundingClientRect();
+      const labelBox = label.getBoundingClientRect();
       return {
-        copyTop: copyBounds.top,
-        copyBottom: copyBounds.bottom,
-        headingTop: headingBounds.top,
-        headingBottom: headingBounds.bottom,
-        captionTop: captionBounds.top,
-        captionBottom: captionBounds.bottom,
+        top: box.top,
+        bottom: box.bottom,
+        imageTop: imageBox.top,
+        imageBottom: imageBox.bottom,
+        labelTop: labelBox.top,
+        labelBottom: labelBox.bottom,
       };
     });
 
-    expect(bounds.headingTop, `heading top at ${viewport.width}px`).toBeGreaterThanOrEqual(
-      bounds.copyTop,
+    expect(bounds.imageTop, `image top at ${viewport.width}px`).toBeGreaterThanOrEqual(
+      bounds.top - 1,
     );
-    expect(bounds.headingBottom, `heading bottom at ${viewport.width}px`).toBeLessThanOrEqual(
-      bounds.copyBottom,
+    expect(bounds.imageBottom, `image bottom at ${viewport.width}px`).toBeLessThanOrEqual(
+      bounds.bottom + 1,
     );
-    expect(bounds.captionTop, `caption top at ${viewport.width}px`).toBeGreaterThanOrEqual(
-      bounds.copyTop,
+    expect(bounds.labelTop, `label top at ${viewport.width}px`).toBeGreaterThanOrEqual(
+      bounds.top - 1,
     );
-    expect(bounds.captionBottom, `caption bottom at ${viewport.width}px`).toBeLessThanOrEqual(
-      bounds.copyBottom,
+    expect(bounds.labelBottom, `label bottom at ${viewport.width}px`).toBeLessThanOrEqual(
+      bounds.bottom + 1,
     );
   }
 });

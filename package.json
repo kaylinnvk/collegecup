@@ -19,7 +19,8 @@
     "test:e2e": "playwright test",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run ai:validate && npm run build",
     "ai:validate": "node scripts/validate-ai-logs.mjs",
-    "ai:report": "node scripts/report-ai-logs.mjs"
+    "ai:report": "node scripts/report-ai-logs.mjs",
+    "audit:assets": "node scripts/audit-remote-assets.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

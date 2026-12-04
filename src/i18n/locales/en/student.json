@@ -152,48 +152,11 @@
     "competitions": {
       "eyebrow": "Featured competitions",
       "title": "THE SEASON STARTS HERE.",
-      "all": "Explore the schedule",
-      "demoNote": "Illustrative schedule — dates and details are subject to confirmation.",
-      "items": {
-        "festival": {
-          "type": "Multi-sport series",
-          "title": "Sports Festival",
-          "body": "Forty days of competition, teamwork, and college pride across the campus.",
-          "date": "Spring"
-        },
-        "freshman": {
-          "type": "Opening series",
-          "title": "Freshman Cup",
-          "body": "New students meet the arena through team sport and shared first moments.",
-          "date": "Autumn"
-        },
-        "basketball": {
-          "type": "League",
-          "title": "Campus Basketball",
-          "body": "Fixtures, provisional live scores, results, and championship point awards.",
-          "date": "Season-long"
-        }
-      }
+      "all": "Explore the schedule"
     },
     "highlights": {
       "eyebrow": "Sporting highlights",
-      "title": "MOMENTS THAT STAY.",
-      "body": "A rotating selection of student sport and shared championship energy.",
-      "track": {
-        "title": "Track-side energy",
-        "category": "Sports festival · Sample moment",
-        "caption": "A sample editorial highlight from the energy around campus sport."
-      },
-      "court": {
-        "title": "Under the lights",
-        "category": "Court side · Sample moment",
-        "caption": "A sample highlight focused on focus, teamwork, and the atmosphere of play."
-      },
-      "finish": {
-        "title": "Together at the finish",
-        "category": "Community · Sample moment",
-        "caption": "A sample celebration of the people and moments that bring the championship together."
-      }
+      "title": "MOMENTS THAT STAY."
     },
     "closing": {
       "eyebrow": "Your college is waiting",

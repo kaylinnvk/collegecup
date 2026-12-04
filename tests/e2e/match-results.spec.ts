@@ -1,6 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 
 async function signIn(page: Page, role: 'admin' | 'student') {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('college-cup-demo-session')) {
+      localStorage.setItem('college-cup-demo-session', 'signed-out');
+    }
+  });
   await page.goto('/login');
   await page.getByLabel('Email', { exact: true }).fill(`${role}@example.invalid`);
   await page.getByLabel('Password', { exact: true }).fill('collegecup-demo');

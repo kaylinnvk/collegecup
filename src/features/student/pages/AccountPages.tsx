@@ -8,11 +8,7 @@ import { Button, Card, ErrorState, Input, Select, Spinner } from '@/components/u
 import { isMockMode, repositories } from '@/data/adapters';
 import { RepositoryError, type SessionInfo } from '@/data/contracts';
 import type { UserProfile } from '@/types/domain';
-
-function accountDestination(profile: UserProfile) {
-  if (profile.role === 'administrator') return '/admin';
-  return profile.collegeId ? '/home' : '/onboarding';
-}
+import { accountDestination } from './accountDestination';
 
 export function AccountError({ error }: { error: unknown }) {
   const { t } = useTranslation('student');
@@ -59,11 +55,11 @@ export function AccountAccessPage({ register = false }: { register?: boolean }) 
     }
   }
 
-  if (!isMockMode && profile.data && !profile.isError) {
+  if (profile.data && !profile.isError) {
     return <Navigate to={accountDestination(profile.data)} replace />;
   }
 
-  const loading = !isMockMode && (session.isPending || (session.data && profile.isPending));
+  const loading = session.isPending || (session.data && profile.isPending);
   const accountFailure = session.error ?? profile.error;
   return (
     <PageContainer>

@@ -6,13 +6,13 @@ import { COLLEGES } from '@/constants/product';
 import { ImagePlaceholder } from '@/components/motion/interactions';
 describe('shared UI', () => {
   it.each([
-    { slug: 'shaw', image: 'shaw.png', blueBackground: false },
-    { slug: 'diligentia', image: 'diligentia.png', blueBackground: false },
-    { slug: 'muse', image: 'muse.png', blueBackground: false },
-    { slug: 'harmonia', image: 'harmonia.png', blueBackground: false },
-    { slug: 'ling', image: 'ling.png', blueBackground: true },
+    { slug: 'shaw', image: 'shaw.webp', blueBackground: false },
+    { slug: 'diligentia', image: 'diligentia.webp', blueBackground: false },
+    { slug: 'muse', image: 'muse.webp', blueBackground: false },
+    { slug: 'harmonia', image: 'harmonia.webp', blueBackground: false },
+    { slug: 'ling', image: 'ling.webp', blueBackground: true },
     { slug: 'minerva', image: 'minerva.png', blueBackground: true },
-    { slug: 'duan-family', image: 'duan.png', blueBackground: false },
+    { slug: 'duan-family', image: 'duan.webp', blueBackground: false },
     { slug: 'eighth', image: 'eighth.png', blueBackground: false },
   ])('renders the $slug college emblem', ({ slug, image, blueBackground }) => {
     const college = COLLEGES.find((item) => item.slug === slug);

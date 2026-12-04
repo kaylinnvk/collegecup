@@ -139,7 +139,7 @@ it('renders pending and failed dashboard states and retries without per-fixture 
     await screen.findByRole('heading', { name: 'Could not load result information' }),
   ).toBeVisible();
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-  expect(await screen.findByRole('link', { name: /^Shaw –/ })).toBeVisible();
+  expect(await screen.findByRole('link', { name: /^Shaw – Diligentia/ })).toBeVisible();
   expect(dashboard).toHaveBeenCalledTimes(2);
   expect(details).not.toHaveBeenCalled();
   await waitFor(() => expect(screen.getByRole('button', { name: 'College' })).toBeVisible());
@@ -174,12 +174,12 @@ it('hides a cached dashboard when a later read is forbidden', async () => {
   const dashboard = vi.spyOn(repositories.results, 'listAdminDashboard');
   const profile = vi.spyOn(repositories.profile, 'getProfile');
   const client = open('/admin/results');
-  expect(await screen.findByRole('link', { name: /^Shaw –/ })).toBeVisible();
+  expect(await screen.findByRole('link', { name: /^Shaw – Diligentia/ })).toBeVisible();
   const profilesBeforeDenial = profile.mock.calls.length;
   dashboard.mockRejectedValue(new RepositoryError('FORBIDDEN'));
   await act(async () => client.invalidateQueries({ queryKey: ['admin'] }));
   expect(await screen.findByText('You do not have access to this result operation.')).toBeVisible();
-  expect(screen.queryByRole('link', { name: /^Shaw –/ })).not.toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: /^Shaw – Diligentia/ })).not.toBeInTheDocument();
   await waitFor(() => expect(profile.mock.calls.length).toBeGreaterThan(profilesBeforeDenial));
 });
 

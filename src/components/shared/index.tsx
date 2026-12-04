@@ -168,7 +168,33 @@ export type MatchTeam = {
   name: string;
   logoSrc?: string;
   logoAlt?: string;
+  /** When set, white crests render on the same blue emblem tile as the colleges pages. */
+  collegeSlug?: CollegeSlug;
 };
+
+function MatchTeamCrest({ team }: { team: MatchTeam }) {
+  if (team.collegeSlug && whiteCollegeEmblems.has(team.collegeSlug)) {
+    return (
+      <span className="match-card__emblem">
+        <CollegeEmblem
+          college={{ slug: team.collegeSlug, nameEn: team.name }}
+          decorative={!team.logoAlt}
+        />
+      </span>
+    );
+  }
+  return team.logoSrc ? <img src={team.logoSrc} alt={team.logoAlt ?? ''} /> : null;
+}
+
+export type MatchCardStatus = 'live' | 'upcoming' | 'completed' | 'postponed' | 'cancelled';
+
+const matchStatusTone = {
+  live: 'live',
+  completed: 'success',
+  upcoming: 'warning',
+  postponed: 'warning',
+  cancelled: 'error',
+} as const;
 
 function normalizeMatchTeam(team: string | MatchTeam): MatchTeam {
   return typeof team === 'string' ? { name: team } : team;
@@ -186,9 +212,12 @@ export function MatchCard({
   sport,
   sportIcon,
   phase,
+  statusLabel,
 }: {
   title: string;
-  status: 'live' | 'upcoming' | 'completed';
+  status: MatchCardStatus;
+  /** Localised badge text; falls back to the raw status key. */
+  statusLabel?: string;
   home: string | MatchTeam;
   away: string | MatchTeam;
   score?: string;
@@ -206,11 +235,7 @@ export function MatchCard({
     <article className="match-card">
       <span className="domain-card__background domain-card__background--match" aria-hidden="true" />
       <div className="match-card__meta">
-        <StatusBadge
-          tone={status === 'live' ? 'live' : status === 'completed' ? 'success' : 'warning'}
-        >
-          {status}
-        </StatusBadge>
+        <StatusBadge tone={matchStatusTone[status]}>{statusLabel ?? status}</StatusBadge>
         <span>{sport ?? competition ?? title}</span>
         <span className="match-card__sport-icon" aria-hidden="true">
           {sportIcon ?? <SportGlyph sport={sport ?? competition ?? title} />}
@@ -221,12 +246,12 @@ export function MatchCard({
         aria-label={`${homeTeam.name} ${score ?? 'versus'} ${awayTeam.name}`}
       >
         <div className="match-card__team match-card__team--home">
-          {homeTeam.logoSrc && <img src={homeTeam.logoSrc} alt={homeTeam.logoAlt ?? ''} />}
+          <MatchTeamCrest team={homeTeam} />
           <strong>{homeTeam.name}</strong>
         </div>
         <b>{score ?? 'VS'}</b>
         <div className="match-card__team match-card__team--away">
-          {awayTeam.logoSrc && <img src={awayTeam.logoSrc} alt={awayTeam.logoAlt ?? ''} />}
+          <MatchTeamCrest team={awayTeam} />
           <strong>{awayTeam.name}</strong>
         </div>
       </div>
