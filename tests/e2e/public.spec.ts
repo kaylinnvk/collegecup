@@ -18,7 +18,7 @@ test('public pages do not overflow horizontally at target widths', async ({ page
   ]) {
     await page.setViewportSize(viewport);
     for (const route of [
-      '/events',
+      '/competitions',
       '/highlights',
       '/competitions/demo-competition-sports-festival',
     ]) {
@@ -36,7 +36,7 @@ test('guest sees a sign-in entry on public pages and a dashboard link once signe
   page,
 }) => {
   await asGuest(page);
-  await page.goto('/events');
+  await page.goto('/competitions');
   const signIn = page.getByRole('link', { name: 'Sign in', exact: true }).first();
   await expect(signIn).toBeVisible();
   await signIn.click();
@@ -46,7 +46,7 @@ test('guest sees a sign-in entry on public pages and a dashboard link once signe
   await page.getByLabel('Password', { exact: true }).fill('collegecup-demo');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(page).toHaveURL(/\/home$/);
-  await page.goto('/events');
+  await page.goto('/competitions');
   await expect(page.getByRole('link', { name: 'Dashboard', exact: true }).first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Sign in', exact: true })).toHaveCount(0);
 });
@@ -64,9 +64,9 @@ test('guest on a phone browses events, a competition and a match, then a photo',
   await page.getByRole('button', { name: 'Open menu' }).click();
   await page
     .getByRole('navigation', { name: 'Primary navigation' })
-    .getByRole('link', { name: 'Events' })
+    .getByRole('link', { name: 'Competitions' })
     .click();
-  await expect(page).toHaveURL(/\/events$/);
+  await expect(page).toHaveURL(/\/competitions$/);
 
   await page.getByRole('link', { name: 'Demo Sports Festival' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Demo Sports Festival' })).toBeVisible();
@@ -106,7 +106,7 @@ test('photo derivatives stay light enough for the first mobile load', async ({ p
 
 test('events and highlights render in Chinese', async ({ page }) => {
   await asGuest(page);
-  await page.goto('/events');
+  await page.goto('/competitions');
   await page.getByRole('button', { name: '切换到中文' }).click();
   await expect(page.getByRole('heading', { level: 2, name: '赛事' })).toBeVisible();
   await expect(page.getByRole('link', { name: '模拟体育节' })).toBeVisible();

@@ -37,7 +37,7 @@ export function CompetitionPage() {
 
   return (
     <PageContainer className="public-page">
-      <Link className="text-link public-back" to="/events">
+      <Link className="text-link public-back" to="/competitions">
         <ChevronLeft aria-hidden="true" />
         {t('competition.all')}
       </Link>

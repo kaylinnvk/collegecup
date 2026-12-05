@@ -1,5 +1,5 @@
 import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom';
-import { AppShell } from '@/components/layout/AppShell';
+import { PublicLayout } from '@/components/layout/PublicLayout';
 import { CollegePage, CollegesPage, RankingsPage } from '@/features/championship';
 import { EventDetailPage, EventsPlaceholder } from '@/features/events';
 import { CompetitionPage, EventsPage, HighlightsPage, MatchPage } from '@/features/public';
@@ -26,7 +26,7 @@ import { PageContainer, SectionHeading } from '@/components/layout/PageContainer
 
 export const router = createBrowserRouter([
   {
-    element: <AppShell />,
+    element: <PublicLayout />,
     children: [
       { path: '/', element: <LandingPage /> },
       { path: '/login', element: <AccountAccessPage key="login" /> },
@@ -39,7 +39,9 @@ export const router = createBrowserRouter([
         ),
         children: [
           {
-            path: '/home', element: isMockMode ? <HomePage /> : <AccountHomePage />, children: [
+            path: '/home',
+            element: isMockMode ? <HomePage /> : <AccountHomePage />,
+            children: [
               { index: true, element: null },
               { path: 'matches', element: <StudentPlaceholder routeKey="matches" /> },
               { path: 'standings', element: <StudentPlaceholder routeKey="standings" /> },
@@ -50,16 +52,16 @@ export const router = createBrowserRouter([
               { path: 'settings', element: <StudentPlaceholder routeKey="settings" /> },
             ],
           },
-          { path: '/announcements', element: isMockMode ? <HomePage /> : <AccountHomePage /> },
+          { path: '/announcements', element: <Navigate to="/home/announcements" replace /> },
           { path: '/onboarding', element: <ProfilePage onboarding /> },
           { path: '/profile', element: <ProfilePage /> },
           { path: '/my-impact', element: <ImpactPage /> },
         ],
       },
-      { path: '/events', element: <EventsPage /> },
+      { path: '/events', element: <Navigate to="/competitions" replace /> },
       { path: '/events/:id', element: <EventDetailPage /> },
       { path: '/events/:id/register', element: <EventsPlaceholder routeKey="register" /> },
-      { path: '/competitions', element: <Navigate to="/events" replace /> },
+      { path: '/competitions', element: <EventsPage /> },
       { path: '/competitions/:id', element: <CompetitionPage /> },
       { path: '/matches/:id', element: <MatchPage /> },
       { path: '/highlights', element: <HighlightsPage /> },
@@ -85,7 +87,8 @@ export const router = createBrowserRouter([
           { path: '/admin/users', element: <AdminAffiliationsPage /> },
         ],
       },
-      { path: '/rankings', element: <RankingsPage /> },
+      { path: '/rankings', element: <Navigate to="/standings" replace /> },
+      { path: '/standings', element: <RankingsPage /> },
       { path: '/colleges', element: <CollegesPage /> },
       { path: '/colleges/:slug', element: <CollegePage /> },
       { path: '/dev/design-system', element: <DesignSystemPage /> },

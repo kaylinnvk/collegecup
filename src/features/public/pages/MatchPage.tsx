@@ -36,7 +36,7 @@ export function MatchPage() {
     <PageContainer className="public-page">
       <Link
         className="text-link public-back"
-        to={data ? `/competitions/${data.competitionId}` : '/events'}
+        to={data ? `/competitions/${data.competitionId}` : '/competitions'}
       >
         <ChevronLeft aria-hidden="true" />
         {edition ? label(edition.title) : t('competition.all')}

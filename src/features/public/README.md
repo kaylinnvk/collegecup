@@ -4,11 +4,11 @@ Guest-facing discovery: events, competitions, matches and photo highlights.
 
 | Route               | Page              | Data                                                   |
 | ------------------- | ----------------- | ------------------------------------------------------ |
-| `/events`           | `EventsPage`      | `listCompetitions`, `listMatches` (live and scheduled) |
+| `/competitions`     | `EventsPage`      | `listCompetitions`, `listMatches` (live and scheduled) |
 | `/competitions/:id` | `CompetitionPage` | `getCompetition`, `listMatches({ competitionId })`     |
 | `/matches/:id`      | `MatchPage`       | `getMatch`, `getCompetition`                           |
 | `/highlights`       | `HighlightsPage`  | static catalog in `data/highlights.ts`                 |
-| `/competitions`     | redirect          | goes to `/events`                                      |
+| `/events`           | legacy redirect   | goes to `/competitions`                                |
 
 ## Rules
 

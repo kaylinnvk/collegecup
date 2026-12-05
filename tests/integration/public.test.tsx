@@ -82,7 +82,7 @@ describe('competition and match pages', () => {
     );
     expect(screen.getByRole('link', { name: 'All competitions' })).toHaveAttribute(
       'href',
-      '/events',
+      '/competitions',
     );
   });
 
