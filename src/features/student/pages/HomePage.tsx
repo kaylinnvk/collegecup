@@ -19,7 +19,7 @@ import {
   UserRound,
 } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CollegeEmblem } from '@/components/shared';
 import { ImagePlaceholder, PhotoGallery, type PhotoItem } from '@/components/motion/interactions';
@@ -569,13 +569,13 @@ function DashboardOverview({
   };
   const navigation = [
     { to: '/home', label: t('student:home.dashboardNav.overview'), Icon: LayoutDashboard },
-    { to: '/events', label: t('student:home.dashboardNav.fixtures'), Icon: ListVideo },
-    { to: '/rankings', label: t('student:home.dashboardNav.standings'), Icon: Medal },
-    { to: '/colleges', label: t('student:home.dashboardNav.college'), Icon: Building2 },
-    { to: '/moments', label: t('student:home.dashboardNav.highlights'), Icon: Images },
-    { to: '/announcements', label: t('student:home.dashboardNav.announcements'), Icon: Bell },
+    { to: '/home/matches', label: t('student:home.dashboardNav.fixtures'), Icon: ListVideo },
+    { to: '/home/standings', label: t('student:home.dashboardNav.standings'), Icon: Medal },
+    { to: '/home/college', label: t('student:home.dashboardNav.college'), Icon: Building2 },
+    { to: '/home/highlights', label: t('student:home.dashboardNav.highlights'), Icon: Images },
+    { to: '/home/announcements', label: t('student:home.dashboardNav.announcements'), Icon: Bell },
   ];
-  const isAnnouncementsView = pathname === '/announcements';
+  const isOverview = pathname === '/home';
   const updatesTitle = own
     ? t('student:home.dashboard.collegeUpdates', {
         college: locale.startsWith('zh') ? own.college.nameZh : own.college.nameEn,
@@ -691,21 +691,7 @@ function DashboardOverview({
             </Button>
           </div>
         </header>
-        {isAnnouncementsView ? (
-          <section className="dashboard-card dashboard-announcements dashboard-announcements--page">
-            <header>
-              <h2>{updatesTitle}</h2>
-            </header>
-            <AnnouncementsPanel
-              dashboard={dashboard}
-              collegeId={collegeId}
-              locale={locale}
-              theme={theme}
-              t={t}
-              showAll
-            />
-          </section>
-        ) : (
+        {!isOverview ? <Outlet /> : (
           <div className="dashboard-grid">
             <article className="dashboard-card dashboard-college-card">
               {own ? (
@@ -729,7 +715,7 @@ function DashboardOverview({
                   <ButtonLink
                     variant="accent"
                     className="dashboard-college-card__action"
-                    to={`/colleges/${own.college.slug}`}
+                    to="/home/college"
                   >
                     {t('student:home.dashboardNav.college')}
                   </ButtonLink>
@@ -776,7 +762,7 @@ function DashboardOverview({
             >
               <header>
                 <h2 id="dashboard-standings-title">{t('student:home.standings.title')}</h2>
-                <ButtonLink variant="header-action" to="/rankings">
+                <ButtonLink variant="header-action" to="/home/standings">
                   {t('student:home.standings.all')}
                 </ButtonLink>
               </header>
@@ -794,7 +780,7 @@ function DashboardOverview({
             >
               <header>
                 <h2 id="dashboard-fixtures-title">{t('student:home.dashboard.upcomingMatches')}</h2>
-                <ButtonLink variant="header-action" to="/events">
+                <ButtonLink variant="header-action" to="/home/matches">
                   {t('student:home.upcoming.all')}
                 </ButtonLink>
               </header>
@@ -806,7 +792,7 @@ function DashboardOverview({
             >
               <header>
                 <h2 id="dashboard-announcements-title">{updatesTitle}</h2>
-                <ButtonLink variant="header-action" to="/announcements">
+                <ButtonLink variant="header-action" to="/home/announcements">
                   {t('student:home.dashboard.viewAll')}
                 </ButtonLink>
               </header>

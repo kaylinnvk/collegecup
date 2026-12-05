@@ -38,7 +38,18 @@ export const router = createBrowserRouter([
           </RoleGuard>
         ),
         children: [
-          { path: '/home', element: isMockMode ? <HomePage /> : <AccountHomePage /> },
+          {
+            path: '/home', element: isMockMode ? <HomePage /> : <AccountHomePage />, children: [
+              { index: true, element: null },
+              { path: 'matches', element: <StudentPlaceholder routeKey="matches" /> },
+              { path: 'standings', element: <StudentPlaceholder routeKey="standings" /> },
+              { path: 'college', element: <StudentPlaceholder routeKey="college" /> },
+              { path: 'highlights', element: <StudentPlaceholder routeKey="highlights" /> },
+              { path: 'announcements', element: <StudentPlaceholder routeKey="announcements" /> },
+              { path: 'account', element: <StudentPlaceholder routeKey="account" /> },
+              { path: 'settings', element: <StudentPlaceholder routeKey="settings" /> },
+            ],
+          },
           { path: '/announcements', element: isMockMode ? <HomePage /> : <AccountHomePage /> },
           { path: '/onboarding', element: <ProfilePage onboarding /> },
           { path: '/profile', element: <ProfilePage /> },
