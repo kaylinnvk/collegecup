@@ -30,7 +30,7 @@ export function AppShell() {
   const location = useLocation();
   const isCampaign = location.pathname === '/';
   const isDesignSystem = location.pathname === '/dev/design-system';
-  const isStudentDashboard = location.pathname === '/home';
+  const isStudentDashboard = location.pathname === '/home' || location.pathname.startsWith('/home/');
 
   useEffect(() => {
     if (!isCampaign) return;
