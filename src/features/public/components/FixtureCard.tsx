@@ -45,12 +45,8 @@ export function FixtureCard({
           logoSrc: crestFor(fixture.awayCollege.slug),
           collegeSlug: collegeSlugOf(fixture.awayCollege.slug),
         }}
-        score={scoreText(result)}
-        detail={
-          result?.isDemo
-            ? `${dateTime(fixture.scheduledAt) ?? t('match.timeTbc')} · ${t('match.demoResult')}`
-            : (dateTime(fixture.scheduledAt) ?? t('match.timeTbc'))
-        }
+        score={result?.isDemo ? undefined : scoreText(result)}
+        detail={dateTime(fixture.scheduledAt) ?? t('match.timeTbc')}
         venue={fixture.venue ? label(fixture.venue) : undefined}
         sport={sport}
       />

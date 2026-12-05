@@ -19,10 +19,6 @@
     "signIn": "登录",
     "register": "加入书院杯"
   },
-  "demo": {
-    "role": "模拟角色",
-    "data": "模拟数据"
-  },
   "roles": { "student": "学生", "organizer": "组织者", "administrator": "管理员" },
   "status": { "approved": "已批准", "pending": "待审批", "draft": "草稿" },
   "media": {
@@ -30,13 +26,7 @@
     "open": "打开 {{title}}"
   },
   "footer": {
-    "prototype": "独立开发基础 · 仅使用模拟数据",
     "designSystem": "设计系统",
     "links": "页脚导航"
-  },
-  "placeholder": {
-    "eyebrow": "基础路由",
-    "description": "此功能占位页界定了功能团队的所有权和集成边界。",
-    "notFound": "此路由不属于当前基础版本。"
   }
 }

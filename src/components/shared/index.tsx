@@ -139,7 +139,7 @@ export function CollegeIdentityCard({
 
 export function StandingsTable({ rankings }: { rankings: Ranking[] }) {
   return (
-    <section className="standings-table" aria-label="Demo college standings">
+    <section className="standings-table" aria-label="College standings">
       <div className="standings-table__header" aria-hidden="true">
         <span>Rank</span>
         <span>College</span>

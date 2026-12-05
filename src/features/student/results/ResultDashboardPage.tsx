@@ -192,7 +192,6 @@ export function ResultDashboardPage() {
                             {label(fixture.homeCollege.name)} – {label(fixture.awayCollege.name)}
                           </Link>
                           <small>{fixture.fixtureKey}</small>
-                          {fixture.isDemo && <small>{t('simulation')}</small>}
                         </div>,
                         <div key="competition" className="grid gap-1">
                           {label(row.competitionTitle)}

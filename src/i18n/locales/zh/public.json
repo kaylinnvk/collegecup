@@ -48,8 +48,7 @@
     "timeTbc": "时间待定",
     "ariaLabel": "{{home}} 对阵 {{away}}",
     "notFoundTitle": "未找到该比赛",
-    "notFoundDescription": "该比赛可能已下线，或链接有误。",
-    "demoResult": "演示结果"
+    "notFoundDescription": "该比赛可能已下线，或链接有误。"
   },
   "highlights": {
     "title": "高光时刻",

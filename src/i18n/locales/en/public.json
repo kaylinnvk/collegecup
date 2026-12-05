@@ -48,8 +48,7 @@
     "timeTbc": "Time to be confirmed",
     "ariaLabel": "{{home}} versus {{away}}",
     "notFoundTitle": "Match not found",
-    "notFoundDescription": "It may have been unpublished, or the link may be incorrect.",
-    "demoResult": "Demo result"
+    "notFoundDescription": "It may have been unpublished, or the link may be incorrect."
   },
   "highlights": {
     "title": "Highlights",

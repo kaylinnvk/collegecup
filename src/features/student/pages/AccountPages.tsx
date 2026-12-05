@@ -5,7 +5,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { sessionKey, useAccount } from '@/app/useAccount';
 import { PageContainer, SectionHeading } from '@/components/layout/PageContainer';
 import { Button, Card, ErrorState, Input, Select, Spinner } from '@/components/ui';
-import { isMockMode, repositories } from '@/data/adapters';
+import { repositories } from '@/data/adapters';
 import { RepositoryError, type SessionInfo } from '@/data/contracts';
 import type { UserProfile } from '@/types/domain';
 import { accountDestination } from './accountDestination';
@@ -68,7 +68,7 @@ export function AccountAccessPage({ register = false }: { register?: boolean }) 
         {loading ? (
           <Spinner label={t('account.loading')} />
         ) : confirmation ? (
-          <p role="status">{t(isMockMode ? 'account.demoConfirmation' : 'account.confirmation')}</p>
+          <p role="status">{t('account.confirmation')}</p>
         ) : (
           <form className="grid gap-4" onSubmit={(event) => void submit(event)}>
             <label className="grid gap-2">
@@ -91,7 +91,6 @@ export function AccountAccessPage({ register = false }: { register?: boolean }) 
             </Button>
           </form>
         )}
-        {isMockMode && !register && <p>{t('account.demoCredentials')}</p>}
         <Link className="text-link" to={register ? '/login' : '/register'}>
           {t(register ? 'routes.login' : 'routes.register')}
         </Link>

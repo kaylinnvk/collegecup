@@ -450,7 +450,6 @@ export function ResultDetailPage() {
               <p>
                 {date(fixture.scheduledAt)} · {fixture.fixtureKey}
               </p>
-              {fixture.isDemo && <p>{t('simulation')}</p>}
               <div className="flex flex-wrap gap-2">
                 <SportsStatus value={fixture.status} />
                 <ResultStatus status={latest?.kind ?? 'none'} />

@@ -49,3 +49,7 @@ Use this registry with `DESIGN.md` before creating UI. Import through the listed
 | `CategoryIcon`                         | same                                                      | Category glyph. Pass a shared `Category` and optional `className`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 Feature code owns data loading, empty/loading/error boundaries, domain actions, and composition. Shared domain components are presentational; pass shared contracts rather than reconstructing their markup.
+
+### Account identity
+
+`ProfileAvatar` (`src/components/shared/ProfileAvatar.tsx`) renders an authenticated user's affiliated college crest with contained, padded artwork. It falls back to the generic user icon when the user has no affiliation; use it for compact account controls rather than recreating crest/avatar markup.
