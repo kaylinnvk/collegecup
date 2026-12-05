@@ -2,6 +2,7 @@ import {
   CalendarCog,
   Camera,
   ChevronRight,
+  ClipboardCheck,
   LayoutDashboard,
   ShieldCheck,
   Trophy,
@@ -30,6 +31,14 @@ export function AdminOverviewPage() {
         <span className="demo-chip">{t('common:demo.data')}</span>
       </header>
       <section className="admin-overview__actions" aria-label={t('student:admin.quickActions')}>
+        <Link to="/admin/results">
+          <ClipboardCheck aria-hidden="true" />
+          <span>
+            <strong>{t('student:results.title')}</strong>
+            <small>{t('student:results.quickAction')}</small>
+          </span>
+          <ChevronRight aria-hidden="true" />
+        </Link>
         <Link to="/admin/competitions">
           <CalendarCog aria-hidden="true" />
           <span>

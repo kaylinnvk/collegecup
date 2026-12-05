@@ -1,6 +1,6 @@
 # College Cup database design
 
-**Status:** The implemented Phase 0–2 foundation is described in [Database setup](../DATABASE.md). The relation and transaction details below retain later-phase proposals for A/B/C review. See the [API contract](../API_CONTRACTS.md), [security design](AUTH_SECURITY_DESIGN.md), and [open decisions](OPEN_DECISIONS.md).
+**Status:** Phases 0–2 and the Phase 3.1 result database are implemented. [Database setup](../DATABASE.md) describes local operation. The proposed relations and workflows below retain the longer-term design for A/B/C review. See the [API contract](../API_CONTRACTS.md), [security design](AUTH_SECURITY_DESIGN.md), and [open decisions](OPEN_DECISIONS.md).
 
 ## Goals and verified baseline
 
@@ -25,6 +25,33 @@ Use Supabase PostgreSQL as the authority for an eight-college, season-scoped spo
 The [Phase 2 migration](../../supabase/migrations/202611290002_competitions_and_fixtures.sql) implements the five catalog, edition, slot and fixture tables. Sports have descriptions, activation, display ordering, modification timestamps and write versions. Series titles are versioned. Edition time bounds and bilingual fixture venues are optional. Versions protect edition and fixture changes. Fixture visibility is separate from its operational status. An edition can be published with a valid slot, and its fixtures are published individually. Archived editions and their fixtures are hidden from public reads.
 
 Catalog creation obtains provenance from a trusted season. Edition creation validates the season, series and sport provenance, and fixture writes validate both colleges against the edition. Privileged commands use the Phase 1 administrator audit log. The Phase 2 schema leaves scoring profiles, result revisions, standings completeness, awards and registration for subsequent phases.
+
+## Implemented Phase 3.1 result database
+
+| Relation                         | Implemented keys and behavior                                                                                                                                                                                                                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `match_score_profiles`           | UUID per release version, unique by sport, division and version. At most one active release per sport/division. A trusted operator records immutable format, units, inclusive range, tie rule, provisional/final eligibility and approval reference. The sport identifies demo provenance. |
+| `competition_score_profile_pins` | One immutable pin per edition sport/division slot. Composite foreign keys bind the slot to the exact sport/division and approved profile version. The first accepted score creates the pin in the same transaction.                                                                        |
+| `match_results`                  | One head per fixture, linked to its slot and pin. Deferred composite foreign keys connect the head to its latest revision and optional visible provisional or published revision. The latest revision number is also the result version.                                                   |
+| `match_result_revisions`         | Immutable snapshots keyed by match and revision number. The generated previous revision reference requires each predecessor. Each revision records the score, exact profile release, actor, server recording time, optional correction reason and a publication time for final revisions.  |
+
+The backend supports a nonnegative integer pair. Approval, activation and bounds are checked in SQL. A previously pinned slot keeps its release even when a newer release is activated. Existing scores retain their profile, and the first accepted score freezes the fixture's college participants and slot identity. No score profiles are supplied by the migration. Official publication requires the team's approval for that specific sport/division release.
+
+Before final publication, draft saves are permitted on scheduled, live and completed fixtures. Provisional saves additionally require a live fixture, published fixture and edition, and a profile that allows provisional entry. Final publication requires a completed, published fixture in a published edition and revalidates the selected latest score. A correction requires a final result and a reason. Publication and correction both append a new revision. An edition archive hides public results and preserves history. Every accepted operation writes an administrator audit receipt in the same transaction. Award and standings dependencies are deferred.
+
+Phase 3.1 uses a dedicated public result projection. Schedule list and match detail API responses from Phase 2 keep their existing shapes. [Implemented SQL contract](../API_CONTRACTS.md#implemented-phase-31-result-rpcs)
+
+### Phase 3.1.1 integrity controls
+
+Deferred constraint triggers on the head and revision tables require the head to point to the highest revision at commit. An RPC appends the revision, advances the head and inserts the audit receipt in one transaction. A failed step rolls back the entire change. Correction and approval text must contain a non-whitespace character and stay within the existing length bounds.
+
+Private `match_score_activation_states` rows track a monotonic counter by sport/division. Private `match_score_profile_suspensions` rows record the exact suspended release, actor, reason and time. New writes using a suspended release stop while its immutable pins, history and eligible public finals remain available. Future pins can use a different approved release. Replacing an existing pin requires a separately designed and audited operator process.
+
+Phase 3.2 exposes these operations through `repositories.results`. The repository has separate public and administrator DTOs, and the result write receipt is the server's administrator snapshot. The application passes optimistic versions and request IDs through to the database. Score-profile selection and validation remain database responsibilities. [Repository contract](../API_CONTRACTS.md#implemented-phase-32-result-repository)
+
+Phase 3.3 adds `read_admin_match_result_dashboard`. It joins the fixture, latest result revision, and pinned or active score profile in one scoped query. Filtering and counts use the same dataset. Fixture projections are built for the requested page. Result history, publication and profile management continue through their existing operations. [Dashboard contract](../API_CONTRACTS.md#implemented-phase-33-administrator-results)
+
+Phase 3.4 adds `list_published_match_results`. It selects the current published final by the visible revision pointer, bounds the ordered candidate query to one page plus a lookahead, and joins public sport and college labels for that page. The cursor uses fixture schedule and match ID. The partial covering index on published heads complements existing fixture and competition indexes. No new copies of fixture or competition records are stored. [Public result contract](../API_CONTRACTS.md#implemented-phase-34-public-results)
 
 ## Proposed relations
 

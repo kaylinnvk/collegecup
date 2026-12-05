@@ -1,45 +1,22 @@
-import { ArrowRight, Flag, LogIn } from 'lucide-react';
+import { ArrowRight, Flag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { COLLEGES } from '@/constants/product';
 import { CollegeEmblem } from '@/components/shared';
-import {
-  MagneticButton,
-  PhotoGallery,
-  TiltCard,
-  type PhotoItem,
-} from '@/components/motion/interactions';
+import { MagneticButton, TiltCard } from '@/components/motion/interactions';
 import { MotionReveal } from '@/components/motion';
-import { CompetitionCard } from '../components/CompetitionCard';
+import { useAccount } from '@/app/useAccount';
+import { FeaturedCompetitions, HighlightsPreview } from '@/features/public';
 import { ElectricTitle } from '../components/ElectricTitle';
 import { HeroBackground } from '../components/HeroBackground';
 import { useSignatureEntrance } from '../components/useSignatureEntrance';
-
-const competitions = [{ key: 'festival' }, { key: 'freshman' }, { key: 'basketball' }];
+import { accountDestination } from './accountDestination';
 
 export function LandingPage() {
-  const { t } = useTranslation(['student', 'common']);
+  const { t } = useTranslation(['student', 'common', 'public']);
   const awakening = useSignatureEntrance(8000);
-  const highlights: PhotoItem[] = [
-    {
-      id: 'track',
-      title: t('student:landing.highlights.track.title'),
-      caption: t('student:landing.highlights.track.caption'),
-      category: t('student:landing.highlights.track.category'),
-    },
-    {
-      id: 'court',
-      title: t('student:landing.highlights.court.title'),
-      caption: t('student:landing.highlights.court.caption'),
-      category: t('student:landing.highlights.court.category'),
-    },
-    {
-      id: 'finish',
-      title: t('student:landing.highlights.finish.title'),
-      caption: t('student:landing.highlights.finish.caption'),
-      category: t('student:landing.highlights.finish.category'),
-    },
-  ];
+  const { session, profile } = useAccount();
+  const isSignedIn = Boolean(session.data);
 
   return (
     <main className="landing">
@@ -51,14 +28,30 @@ export function LandingPage() {
         {awakening.isPlaying && (
           <>
             <span className="guardian-awakening__energy" aria-hidden="true">
-              <img className="guardian-awakening__vfx guardian-awakening__vfx--streams" src="/images/hero/effects/Golden Energy Ribbons Converging-1.gif" alt="" />
-              <img className="guardian-awakening__vfx guardian-awakening__vfx--compression" src="/images/hero/effects/Golden Energy Vortex Animation-2.gif" alt="" />
-              <img className="guardian-awakening__vfx guardian-awakening__vfx--shockwave" src="/images/hero/effects/Golden Energy Burst Animation-3.gif" alt="" />
-              <img className="guardian-awakening__vfx guardian-awakening__vfx--embers" src="/images/hero/effects/Animated Golden Ember Sparks-4.gif" alt="" />
+              <img
+                className="guardian-awakening__vfx guardian-awakening__vfx--streams"
+                src="/images/hero/effects/Golden Energy Ribbons Converging-1.gif"
+                alt=""
+              />
+              <img
+                className="guardian-awakening__vfx guardian-awakening__vfx--compression"
+                src="/images/hero/effects/Golden Energy Vortex Animation-2.gif"
+                alt=""
+              />
+              <img
+                className="guardian-awakening__vfx guardian-awakening__vfx--shockwave"
+                src="/images/hero/effects/Golden Energy Burst Animation-3.gif"
+                alt=""
+              />
+              <img
+                className="guardian-awakening__vfx guardian-awakening__vfx--embers"
+                src="/images/hero/effects/Animated Golden Ember Sparks-4.gif"
+                alt=""
+              />
             </span>
             <img
               className="guardian-awakening__emblem"
-              src="/images/logo/icon.png"
+              src="/images/logo/icon-640.webp"
               alt=""
               onError={awakening.finish}
             />
@@ -69,16 +62,26 @@ export function LandingPage() {
             <p className="sports-kicker">{t('student:landing.eyebrow')}</p>
             <ElectricTitle id="campaign-title">{t('student:landing.title')}</ElectricTitle>
             <p className="campaign-hero__tagline">{t('student:landing.tagline')}</p>
-            <div className="campaign-hero__actions">
-              <MagneticButton>
-                <Link className="button button--primary button--campaign" to="/login">
-                  <LogIn aria-hidden="true" /> {t('common:actions.signIn')}
-                </Link>
-              </MagneticButton>
-              <Link className="button button--on-dark" to="/register">
-                {t('common:actions.register')} <ArrowRight aria-hidden="true" />
-              </Link>
-            </div>
+            {!session.isPending && (
+              <div className="campaign-hero__actions">
+                {isSignedIn ? (
+                  <MagneticButton>
+                    <Link
+                      className="button button--primary button--campaign"
+                      to={profile.data ? accountDestination(profile.data) : '/home'}
+                    >
+                      {t('common:nav.dashboard')} <ArrowRight aria-hidden="true" />
+                    </Link>
+                  </MagneticButton>
+                ) : (
+                  <MagneticButton>
+                    <Link className="button button--primary button--campaign" to="/register">
+                      {t('common:actions.register')} <ArrowRight aria-hidden="true" />
+                    </Link>
+                  </MagneticButton>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -149,20 +152,7 @@ export function LandingPage() {
               {t('student:landing.competitions.all')} <ArrowRight />
             </Link>
           </div>
-          <div className="competition-stack">
-            {competitions.map((competition) => (
-              <MotionReveal key={competition.key}>
-                <CompetitionCard
-                  category={t(`student:landing.competitions.items.${competition.key}.type`)}
-                  title={t(`student:landing.competitions.items.${competition.key}.title`)}
-                  description={t(`student:landing.competitions.items.${competition.key}.body`)}
-                  date={t(`student:landing.competitions.items.${competition.key}.date`)}
-                  to="/events"
-                />
-              </MotionReveal>
-            ))}
-          </div>
-          <p className="competition-stack__note">{t('student:landing.competitions.demoNote')}</p>
+          <FeaturedCompetitions />
         </div>
       </section>
 
@@ -173,9 +163,11 @@ export function LandingPage() {
               <p className="sports-kicker">04 · {t('student:landing.highlights.eyebrow')}</p>
               <h2 className="sports-heading">{t('student:landing.highlights.title')}</h2>
             </div>
-            <p>{t('student:landing.highlights.body')}</p>
+            <Link className="text-link" to="/highlights">
+              {t('public:highlights.viewAll')} <ArrowRight />
+            </Link>
           </div>
-          <PhotoGallery items={highlights} title={t('student:landing.highlights.title')} />
+          <HighlightsPreview />
         </div>
       </section>
 

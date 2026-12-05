@@ -592,12 +592,21 @@ function DashboardOverview({
     >
       {broadcast.isPlaying && own && (
         <div className="championship-broadcast" aria-hidden="true">
-          <img className="championship-broadcast__photo" src={collegeBuildingSrc(own.college.slug)} alt="" onError={broadcast.finish} />
+          <img
+            className="championship-broadcast__photo"
+            src={collegeBuildingSrc(own.college.slug)}
+            alt=""
+            onError={broadcast.finish}
+          />
           <span className="championship-broadcast__panels" />
           <div className="championship-broadcast__identity">
             <CollegeEmblem college={own.college} size="lg" />
-            <strong>{own.college.nameEn}</strong><span>{own.college.nameZh}</span>
-            <div><b>{own.rank === null ? '—' : own.rank}</b><b>{own.championshipScore ?? '—'}</b></div>
+            <strong>{own.college.nameEn}</strong>
+            <span>{own.college.nameZh}</span>
+            <div>
+              <b>{own.rank === null ? '—' : own.rank}</b>
+              <b>{own.championshipScore ?? '—'}</b>
+            </div>
           </div>
         </div>
       )}

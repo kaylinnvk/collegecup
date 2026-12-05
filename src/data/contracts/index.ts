@@ -4,7 +4,7 @@ import type {
   Competition,
   Event,
   Match,
-  MatchResult,
+  LegacyMatchResult,
   PointTransaction,
   Ranking,
   Registration,
@@ -112,7 +112,7 @@ export interface SportsRepository {
   listSports(): Promise<Sport[]>;
   listCompetitions(): Promise<Competition[]>;
   listMatches(competitionId?: string): Promise<Match[]>;
-  getMatchResult(matchId: string): Promise<MatchResult | null>;
+  getMatchResult(matchId: string): Promise<LegacyMatchResult | null>;
   listAnnouncements(collegeSlug?: string): Promise<Announcement[]>;
 }
 export interface EventsRepository {

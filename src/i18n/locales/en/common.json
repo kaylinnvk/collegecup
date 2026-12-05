@@ -8,7 +8,8 @@
     "impact": "My impact",
     "about": "About",
     "competitions": "Competitions",
-    "highlights": "Highlights"
+    "highlights": "Highlights",
+    "dashboard": "Dashboard"
   },
   "actions": {
     "close": "Close",
@@ -31,7 +32,8 @@
   },
   "footer": {
     "prototype": "Independent development foundation · Simulated data only",
-    "designSystem": "Design system"
+    "designSystem": "Design system",
+    "links": "Footer navigation"
   },
   "placeholder": {
     "eyebrow": "Foundation route",

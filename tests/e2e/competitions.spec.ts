@@ -3,6 +3,11 @@ import { expect, test } from '@playwright/test';
 test('administrator creates an edition with two sports, schedules a fixture, and publishes both', async ({
   page,
 }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('college-cup-demo-session')) {
+      localStorage.setItem('college-cup-demo-session', 'signed-out');
+    }
+  });
   await page.goto('/login');
   await page.getByLabel('Email', { exact: true }).fill('admin@example.invalid');
   await page.getByLabel('Password', { exact: true }).fill('collegecup-demo');
@@ -47,9 +52,9 @@ test('administrator creates an edition with two sports, schedules a fixture, and
   await page.getByRole('link', { name: 'Competition management', exact: true }).click();
   await page.getByRole('link', { name: 'Competitions', exact: true }).click();
   await page.getByRole('link', { name: 'Browser Test Cup', exact: true }).click();
-  await expect(page.getByText('Badminton · open')).toBeVisible();
-  await page.getByRole('link', { name: 'Shaw / Muse' }).click();
-  await expect(page.getByRole('heading', { name: 'Shaw / Muse' })).toBeVisible();
+  await expect(page.getByRole('radio', { name: /Badminton/ })).toBeVisible();
+  await page.getByRole('link', { name: /Shaw.*Muse/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Shaw versus Muse');
 });
 
 test('guest can browse published sports on mobile while student admin routes are guarded', async ({

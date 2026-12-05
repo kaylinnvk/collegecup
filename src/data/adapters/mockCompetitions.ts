@@ -40,6 +40,7 @@ const sports = new Map<string, CatalogAdmin<CatalogSport>>();
 const series = new Map<string, CatalogAdmin<CompetitionSeries>>();
 const editions = new Map<string, CatalogAdmin<CompetitionEdition>>();
 const fixtures = new Map<string, CatalogAdmin<Fixture>>();
+const scoredFixtures = new Set<string>();
 const receipts = new Map<string, { input: string; result: unknown }>();
 for (const [slug, en, zh, displayOrder] of [
   ['demo-basketball', 'Basketball', '篮球', 10],
@@ -94,6 +95,91 @@ fixtures.set('demo-match-1', {
   publishedAt: initialTime,
 });
 
+// 2026 college basketball league, from the published order of play (秩序册, 2026-10-19).
+// Knockout fixtures (19–26) are added once the group stage decides the teams.
+const leagueStamp = { ...demoStamp, isDemo: false };
+const leagueSeriesId = 'college-basketball-league';
+series.set(leagueSeriesId, {
+  ...leagueStamp,
+  id: leagueSeriesId,
+  slug: leagueSeriesId,
+  title: { en: 'College Basketball League', zh: '书院篮球联赛' },
+});
+const leagueId = 'college-basketball-league-2026';
+const leagueSlots = {
+  men: {
+    id: 'basketball-league-2026-men',
+    sport,
+    divisionKey: 'men',
+    divisionName: { en: "Men's", zh: '男子' },
+  },
+  women: {
+    id: 'basketball-league-2026-women',
+    sport,
+    divisionKey: 'women',
+    divisionName: { en: "Women's", zh: '女子' },
+  },
+};
+editions.set(leagueId, {
+  ...leagueStamp,
+  id: leagueId,
+  seasonId: season.id,
+  seriesId: leagueSeriesId,
+  editionKey: '2026',
+  title: {
+    en: '2026 CUHK-Shenzhen College Basketball League',
+    zh: '2026年香港中文大学（深圳）书院篮球联赛',
+  },
+  description: {
+    en: "Men's and women's 5-on-5. Group stage, then semi-finals, third-place games and finals on November 13.",
+    zh: '男子、女子5人制篮球赛。小组赛后进行半决赛、季军赛，11月13日决赛。',
+  },
+  sportSlots: [leagueSlots.men, leagueSlots.women],
+  startsAt: '2026-10-21T18:30:00+08:00',
+  endsAt: '2026-11-13T22:00:00+08:00',
+  publishedAt: initialTime,
+  status: 'published',
+});
+const leagueVenue = { en: 'University Gymnasium, Basketball Court 02', zh: '大学体育馆篮球场02' };
+const school = (slug: string) => schools.find((college) => college.slug === slug)!;
+for (const [number, division, date, time, home, away] of [
+  [1, 'men', '2026-10-21', '18:30', 'diligentia', 'duan-family'],
+  [2, 'men', '2026-10-21', '20:00', 'eighth', 'shaw'],
+  [3, 'women', '2026-10-23', '18:30', 'harmonia', 'muse'],
+  [4, 'women', '2026-10-23', '20:00', 'shaw', 'minerva'],
+  [5, 'men', '2026-10-25', '18:30', 'ling', 'muse'],
+  [6, 'men', '2026-10-25', '20:00', 'harmonia', 'minerva'],
+  [7, 'men', '2026-10-27', '18:30', 'muse', 'diligentia'],
+  [8, 'men', '2026-10-27', '20:00', 'eighth', 'harmonia'],
+  [9, 'women', '2026-10-28', '18:30', 'ling', 'shaw'],
+  [10, 'men', '2026-10-28', '20:00', 'minerva', 'shaw'],
+  [11, 'women', '2026-10-30', '18:30', 'muse', 'diligentia'],
+  [12, 'men', '2026-10-30', '20:00', 'diligentia', 'ling'],
+  [13, 'men', '2026-11-03', '18:30', 'duan-family', 'muse'],
+  [14, 'women', '2026-11-03', '20:00', 'diligentia', 'harmonia'],
+  [15, 'women', '2026-11-04', '18:30', 'minerva', 'ling'],
+  [16, 'men', '2026-11-04', '20:00', 'minerva', 'eighth'],
+  [17, 'men', '2026-11-06', '18:30', 'shaw', 'harmonia'],
+  [18, 'men', '2026-11-06', '20:00', 'ling', 'duan-family'],
+] as const) {
+  const fixtureKey = `match-${String(number).padStart(2, '0')}`;
+  const id = `${leagueId}-${fixtureKey}`;
+  fixtures.set(id, {
+    ...leagueStamp,
+    id,
+    competitionId: leagueId,
+    competitionSportId: leagueSlots[division].id,
+    fixtureKey,
+    homeCollege: school(home),
+    awayCollege: school(away),
+    status: 'scheduled',
+    visibility: 'published',
+    scheduledAt: `${date}T${time}:00+08:00`,
+    venue: leagueVenue,
+    publishedAt: initialTime,
+  });
+}
+
 function requireCondition(
   condition: unknown,
   code: RepositoryError['code'] = 'VALIDATION_ERROR',
@@ -145,6 +231,21 @@ function chronological(a: string | null, b: string | null, aId: string, bId: str
 }
 function fixturePublic(row: Fixture) {
   return row.visibility === 'published' && editions.get(row.competitionId)?.status === 'published';
+}
+
+export function getMockResultFixture(id: string) {
+  const fixture = fixtures.get(id);
+  const edition = fixture && editions.get(fixture.competitionId);
+  const slot = edition?.sportSlots.find((entry) => entry.id === fixture?.competitionSportId);
+  return fixture && edition && slot ? { fixture, edition, slot } : null;
+}
+
+export function listMockResultFixtures() {
+  return [...fixtures.keys()].flatMap((id) => getMockResultFixture(id) ?? []);
+}
+
+export function markMockMatchScored(id: string) {
+  scoredFixtures.add(id);
 }
 
 export const mockCompetitionReads: CompetitionReads = {
@@ -504,7 +605,7 @@ export const mockCompetitionCommands: CompetitionCommands = {
           ['postponed', 'cancelled'].includes(row.status) ||
           fields.scheduledAt,
       );
-      if (row.status === 'completed' || row.status === 'cancelled') {
+      if (scoredFixtures.has(row.id) || row.status === 'completed' || row.status === 'cancelled') {
         requireCondition(
           fields.homeCollege.id === row.homeCollege.id &&
             fields.awayCollege.id === row.awayCollege.id &&

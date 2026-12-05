@@ -3,6 +3,11 @@ import { expect, test } from '@playwright/test';
 test('mock account signs in, survives reload, and signs out of protected routes', async ({
   page,
 }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('college-cup-demo-session')) {
+      localStorage.setItem('college-cup-demo-session', 'signed-out');
+    }
+  });
   await page.goto('/login');
   await page.getByLabel('Email', { exact: true }).fill('student@example.invalid');
   await page.getByLabel('Password', { exact: true }).fill('wrong');
