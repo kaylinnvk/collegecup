@@ -1,6 +1,8 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { animate, useReducedMotion } from 'motion/react';
 import {
+  ArrowDown,
+  ArrowUp,
   Bell,
   Building2,
   CalendarDays,
@@ -18,12 +20,13 @@ import {
   UserRound,
 } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Outlet, useLocation, useNavigate, useOutletContext } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CollegeEmblem } from '@/components/shared';
 import { ProfileAvatar } from '@/components/shared/ProfileAvatar';
 import { ImagePlaceholder, PhotoGallery, type PhotoItem } from '@/components/motion/interactions';
 import { useAccount } from '@/app/useAccount';
+import { collegePointFeed, type CollegePointFeedItem } from '@/features/championship';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { StandingsTable, type MatchTeam } from '@/components/shared';
 import { Button, ButtonLink, Dialog, EmptyState, ErrorState, Skeleton } from '@/components/ui';
@@ -339,7 +342,6 @@ export function HomePage() {
           : profile.data?.displayName
       }
       locale={locale}
-      moments={moments}
       theme={theme}
       setTheme={setTheme}
       t={t}
@@ -446,7 +448,6 @@ function DashboardOverview({
   collegeId,
   displayName,
   locale,
-  moments,
   theme,
   setTheme,
   t,
@@ -455,7 +456,6 @@ function DashboardOverview({
   collegeId: string | null;
   displayName: string | undefined;
   locale: string;
-  moments: PhotoItem[];
   theme: 'light' | 'dark';
   setTheme: React.Dispatch<React.SetStateAction<'light' | 'dark'>>;
   t: ReturnType<typeof useTranslation>['t'];
@@ -601,7 +601,7 @@ function DashboardOverview({
         <div className="student-dashboard__brand-row">
           <Link
             className="student-dashboard__brand"
-            to="/home"
+            to="/"
             title="College Cup"
             aria-label="College Cup"
           >
@@ -674,7 +674,9 @@ function DashboardOverview({
           </div>
         </header>
         {!isOverview ? (
-          <Outlet />
+          <Outlet
+            context={{ dashboard, collegeId, locale, theme, t } satisfies DashboardOutletContext}
+          />
         ) : (
           <div className="dashboard-grid">
             <article className="dashboard-card dashboard-college-card">
@@ -778,28 +780,225 @@ function DashboardOverview({
                 t={t}
               />
             </section>
-            <section
-              className="dashboard-card dashboard-highlights"
-              aria-labelledby="dashboard-highlights-title"
-            >
-              <header>
-                <h2 id="dashboard-highlights-title">{t('student:home.moments.title')}</h2>
-              </header>
-              <div className="dashboard-highlights__grid">
-                {moments.map((moment) => (
-                  <article className="dashboard-highlight" key={moment.id}>
-                    <img src={moment.imageSrc} alt="" loading="lazy" />
-                    <div>
-                      <h3>{moment.title}</h3>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
           </div>
         )}
       </main>
     </div>
+  );
+}
+
+type DashboardOutletContext = {
+  dashboard: ReturnType<typeof useQuery<DashboardData>>;
+  collegeId: string | null;
+  locale: string;
+  theme: 'light' | 'dark';
+  t: ReturnType<typeof useTranslation>['t'];
+};
+
+/** `/home/standings`: the full table beside the college's points and ranking history. */
+export function DashboardStandingsPage() {
+  const { dashboard, collegeId, locale, t } = useOutletContext<DashboardOutletContext>();
+  if (dashboard.isPending) return <DashboardSkeleton />;
+  if (dashboard.isError || !dashboard.data)
+    return <DashboardError retry={() => void dashboard.refetch()} t={t} />;
+  const rankings = dashboard.data.rankings;
+  const own = rankings.find((ranking) => ranking.college.id === collegeId);
+  return (
+    <div className="dashboard-grid dashboard-grid--standings">
+      {own && <PointsFeed rankings={rankings} own={own} locale={locale} t={t} />}
+      <section
+        className={`dashboard-card dashboard-standings dashboard-standings-table${own ? '' : ' dashboard-standings-table--wide'}`}
+        aria-labelledby="dashboard-standings-table-title"
+      >
+        <header>
+          <h2 id="dashboard-standings-table-title">{t('student:home.standings.title')}</h2>
+        </header>
+        <StandingsPanel dashboard={dashboard} collegeId={collegeId} locale={locale} t={t} compact />
+      </section>
+    </div>
+  );
+}
+
+/** `/home/announcements`: every notice for the student's college and the university. */
+export function DashboardAnnouncementsPage() {
+  const { dashboard, collegeId, locale, theme, t } = useOutletContext<DashboardOutletContext>();
+  return (
+    <section
+      className="dashboard-card dashboard-announcements dashboard-announcements--page"
+      aria-label={t('student:home.dashboardNav.announcements')}
+    >
+      <AnnouncementsPanel
+        dashboard={dashboard}
+        collegeId={collegeId}
+        locale={locale}
+        theme={theme}
+        t={t}
+        showAll
+      />
+    </section>
+  );
+}
+
+function PointsFeed({
+  rankings,
+  own,
+  locale,
+  t,
+}: {
+  rankings: Ranking[];
+  own: Ranking;
+  locale: string;
+  t: ReturnType<typeof useTranslation>['t'];
+}) {
+  const feed = collegePointFeed(rankings, own.college.slug);
+  const zh = locale.startsWith('zh');
+  const collegeOf = (slug: string) =>
+    rankings.find((ranking) => ranking.college.slug === slug)?.college;
+  const name = (slug: string) => {
+    const college = collegeOf(slug);
+    return college ? (zh ? college.nameZh : college.nameEn) : slug;
+  };
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  const signed = new Intl.NumberFormat(locale, {
+    maximumFractionDigits: 1,
+    signDisplay: 'exceptZero',
+  });
+  const current = own.championshipScore;
+  return (
+    <section className="dashboard-points-feed" aria-labelledby="dashboard-points-feed-title">
+      <h2 id="dashboard-points-feed-title">{t('student:home.pointsFeed.title')}</h2>
+      <div className="scoreboard">
+        <div className="score-row score-row--static score-row--own">
+          <strong>#{own.rank ?? '—'}</strong>
+          <CollegeEmblem college={own.college} size="sm" decorative />
+          <span>
+            {zh ? own.college.nameZh : own.college.nameEn}
+            <small>{zh ? own.college.nameEn : own.college.nameZh}</small>
+          </span>
+          <span className="score-row__value">
+            <b>{current === null ? '—' : number.format(current)}</b>
+            {feed.start && current !== null && (
+              <small>
+                {t('student:home.pointsFeed.sinceChange', {
+                  value: signed.format(Math.round((current - feed.start.points) * 10) / 10),
+                  date: formatFeedDay(feed.start.at, locale),
+                })}
+              </small>
+            )}
+          </span>
+        </div>
+        {feed.items.length ? (
+          <ol className="dashboard-points-list">
+            {feed.items.map((item) => (
+              <PointFeedRow
+                key={item.update.id}
+                item={item}
+                college={collegeOf(item.update.collegeSlug)}
+                ownName={zh ? own.college.nameZh : own.college.nameEn}
+                name={name}
+                locale={locale}
+                number={number}
+                signed={signed}
+                t={t}
+              />
+            ))}
+          </ol>
+        ) : (
+          <p className="dashboard-points-empty">{t('student:home.pointsFeed.empty')}</p>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function PointFeedRow({
+  item,
+  college,
+  ownName,
+  name,
+  locale,
+  number,
+  signed,
+  t,
+}: {
+  item: CollegePointFeedItem;
+  college: Ranking['college'] | undefined;
+  ownName: string;
+  name: (slug: string) => string;
+  locale: string;
+  number: Intl.NumberFormat;
+  signed: Intl.NumberFormat;
+  t: ReturnType<typeof useTranslation>['t'];
+}) {
+  const { update } = item;
+  const reason = t(`student:home.pointsFeed.reasons.${update.reason}`);
+  const list = new Intl.ListFormat(locale, { type: 'conjunction' });
+  const isOwn = item.kind === 'own';
+  const detail = isOwn
+    ? item.passed.length > 0
+      ? t('student:home.pointsFeed.passed', { colleges: list.format(item.passed.map(name)) })
+      : null
+    : `${reason} · ${t('student:home.pointsFeed.points', { value: signed.format(update.points) })}`;
+  return (
+    <li className={`score-row score-row--static dashboard-points-row--${item.kind}`}>
+      <span className="dashboard-points-row__rank">
+        <strong>#{item.rankAfter}</strong>
+        <RankChange before={item.rankBefore} after={item.rankAfter} t={t} />
+      </span>
+      {college ? <CollegeEmblem college={college} size="sm" decorative /> : <span />}
+      <span>
+        {isOwn
+          ? reason
+          : t('student:home.pointsFeed.overtaken', {
+              college: name(update.collegeSlug),
+              own: ownName,
+            })}
+        <small>
+          <time dateTime={update.awardedAt}>{formatFeedDay(update.awardedAt, locale)}</time>
+          {detail && ` · ${detail}`}
+        </small>
+      </span>
+      {isOwn ? (
+        <span className="score-row__value">
+          <b className={update.points < 0 ? 'is-negative' : undefined}>
+            {signed.format(update.points)}
+          </b>
+          <small>
+            {number.format(item.pointsBefore)} → {number.format(item.pointsAfter)}
+          </small>
+        </span>
+      ) : (
+        <span />
+      )}
+    </li>
+  );
+}
+
+/** Rank movement; the arrow is visual and the sentence is for screen readers. */
+function RankChange({
+  before,
+  after,
+  t,
+}: {
+  before: number;
+  after: number;
+  t: ReturnType<typeof useTranslation>['t'];
+}) {
+  const direction = after < before ? 'up' : after > before ? 'down' : 'same';
+  const label =
+    direction === 'same'
+      ? t('student:home.pointsFeed.rankSame', { rank: after })
+      : t(`student:home.pointsFeed.rank${direction === 'up' ? 'Up' : 'Down'}`, {
+          from: before,
+          to: after,
+        });
+  return (
+    <span className={`dashboard-rank-change dashboard-rank-change--${direction}`}>
+      {direction === 'up' && <ArrowUp aria-hidden="true" />}
+      {direction === 'down' && <ArrowDown aria-hidden="true" />}
+      {direction !== 'same' && <span aria-hidden="true">#{before}</span>}
+      <span className="sr-only">{label}</span>
+    </span>
   );
 }
 
@@ -1448,6 +1647,14 @@ function formatScheduleTime(value: string, locale: string) {
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,
+  }).format(new Date(value));
+}
+/** Day and month only; the feed covers the current season. */
+function formatFeedDay(value: string, locale: string) {
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: campusTimeZone,
+    day: 'numeric',
+    month: 'short',
   }).format(new Date(value));
 }
 function formatAnnouncementDate(value: string, locale: string, includeTime: boolean) {

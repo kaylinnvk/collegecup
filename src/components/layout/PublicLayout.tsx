@@ -1,4 +1,12 @@
-import { ArrowRight, ChevronDown, LogOut, Menu, UserRound, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronDown,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  UserRound,
+  X,
+} from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -328,6 +336,7 @@ function PublicProfileMenu({
             to={profile ? dashboardDestination(profile) : '/home'}
             onClick={onClose}
           >
+            <LayoutDashboard aria-hidden="true" />
             {t('common:nav.dashboard')}
           </Link>
           <button role="menuitem" type="button" onClick={onSignOut} disabled={signingOut}>

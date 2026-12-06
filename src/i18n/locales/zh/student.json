@@ -278,6 +278,26 @@
       "highlights": "精彩瞬间",
       "announcements": "通知"
     },
+    "pointsFeed": {
+      "title": "积分与排名",
+      "sinceChange": "{{date}}以来 {{value}}",
+      "points": "{{value}} 分",
+      "empty": "暂无积分变动",
+      "overtaken": "{{college}}超过了{{own}}",
+      "passed": "超过了{{colleges}}",
+      "rankUp": "排名从第{{from}}升至第{{to}}",
+      "rankDown": "排名从第{{from}}降至第{{to}}",
+      "rankSame": "排名保持第{{rank}}",
+      "reasons": {
+        "basketballWin": "篮球联赛胜场",
+        "footballWin": "足球杯胜场",
+        "badmintonPodium": "羽毛球赛领奖台",
+        "swimmingPodium": "游泳赛领奖台",
+        "participation": "活动参与",
+        "volunteer": "志愿服务",
+        "correction": "分数更正"
+      }
+    },
     "announcements": {
       "eyebrow": "来自你的书院",
       "title": "逸夫动态",

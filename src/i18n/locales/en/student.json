@@ -284,6 +284,26 @@
       "highlights": "Highlights",
       "announcements": "Announcements"
     },
+    "pointsFeed": {
+      "title": "Points & ranking",
+      "sinceChange": "{{value}} since {{date}}",
+      "points": "{{value}} pts",
+      "empty": "No point changes yet",
+      "overtaken": "{{college}} moved above {{own}}",
+      "passed": "Moved above {{colleges}}",
+      "rankUp": "Up from rank {{from}} to {{to}}",
+      "rankDown": "Down from rank {{from}} to {{to}}",
+      "rankSame": "Rank unchanged at {{rank}}",
+      "reasons": {
+        "basketballWin": "Basketball league win",
+        "footballWin": "Football cup win",
+        "badmintonPodium": "Badminton tournament podium",
+        "swimmingPodium": "Swimming gala podium",
+        "participation": "Event participation",
+        "volunteer": "Volunteer service",
+        "correction": "Score correction"
+      }
+    },
     "announcements": {
       "eyebrow": "From your college",
       "title": "SHAW UPDATES",

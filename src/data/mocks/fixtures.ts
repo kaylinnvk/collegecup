@@ -114,6 +114,112 @@ export const demoAnnouncements: Announcement[] = [
     publishedAt: '2026-11-28T09:00:00+08:00',
     isDemo: true,
   },
+  {
+    id: 'demo-announcement-2',
+    collegeSlug: null,
+    audience: 'university',
+    titleEn: 'Registration open: Winter Badminton Open',
+    titleZh: '报名开启：冬季羽毛球公开赛',
+    bodyEn:
+      'Singles and doubles brackets are open to every college. Register through your college sports representative by 15 December. Matches run on 20 and 21 December in the University Gymnasium, and every match played earns participation points for your college.',
+    bodyZh:
+      '单打和双打赛事面向所有书院开放。请在12月15日前通过书院体育代表报名。比赛将于12月20日至21日在大学体育馆进行，每场参赛均可为书院赢得参与分。',
+    status: 'published',
+    publishedAt: '2026-12-05T10:00:00+08:00',
+    isDemo: true,
+  },
+  {
+    id: 'demo-announcement-3',
+    collegeSlug: 'shaw',
+    audience: 'college',
+    titleEn: 'Shaw volunteers needed for Lantern Night Run',
+    titleZh: '逸夫书院招募灯光夜跑志愿者',
+    bodyEn:
+      'We need 20 volunteers for water stations and route marshalling on 19 December. Volunteer hours count toward Shaw’s championship points. Sign up at the college office by 12 December.',
+    bodyZh:
+      '12月19日需要20名志愿者负责补给站和赛道引导。志愿服务时长将计入逸夫书院的书院杯积分。请于12月12日前到书院办公室报名。',
+    status: 'published',
+    publishedAt: '2026-12-04T15:00:00+08:00',
+    isDemo: true,
+  },
+  {
+    id: 'demo-announcement-4',
+    collegeSlug: null,
+    audience: 'university',
+    titleEn: 'New event: Lantern Night Run',
+    titleZh: '新活动：灯光夜跑',
+    bodyEn:
+      'A 5 km evening run around campus on 19 December, starting at 19:00. Lanterns and glow sticks are provided at the start. Every finisher earns participation points for their college.',
+    bodyZh:
+      '12月19日19:00开始，环校园5公里夜跑。起点提供灯笼和荧光棒。每位完赛者均可为所在书院赢得参与分。',
+    status: 'published',
+    publishedAt: '2026-12-03T12:00:00+08:00',
+    isDemo: true,
+  },
+  {
+    id: 'demo-announcement-5',
+    collegeSlug: null,
+    audience: 'university',
+    titleEn: 'University Gymnasium closed on 12 December',
+    titleZh: '12月12日大学体育馆暂停开放',
+    bodyEn:
+      'The gymnasium is closed all day for floor maintenance. Basketball league games scheduled that day move to 13 December at the same times.',
+    bodyZh: '体育馆因地板维护全天关闭。原定当天的篮球联赛比赛顺延至12月13日，时间不变。',
+    status: 'published',
+    publishedAt: '2026-12-02T09:30:00+08:00',
+    isDemo: true,
+  },
+  {
+    id: 'demo-announcement-6',
+    collegeSlug: 'shaw',
+    audience: 'college',
+    titleEn: 'Shaw badminton team trials',
+    titleZh: '逸夫书院羽毛球队选拔',
+    bodyEn:
+      'Trials for the Winter Badminton Open take place on 9 December from 18:30 in the University Gymnasium. Bring your own racket; shuttles are provided.',
+    bodyZh: '冬季羽毛球公开赛选拔将于12月9日18:30在大学体育馆进行。请自备球拍，现场提供羽毛球。',
+    status: 'published',
+    publishedAt: '2026-12-01T18:00:00+08:00',
+    isDemo: true,
+  },
+  {
+    id: 'demo-announcement-7',
+    collegeSlug: null,
+    audience: 'university',
+    titleEn: 'Basketball league: knockout schedule published',
+    titleZh: '篮球联赛淘汰赛赛程公布',
+    bodyEn:
+      'Semi-finals are on 16 December and the finals on 18 December, both in the University Gymnasium. Check Live & Matches for exact times.',
+    bodyZh: '半决赛于12月16日、决赛于12月18日在大学体育馆举行。具体时间请查看“直播与比赛”。',
+    status: 'published',
+    publishedAt: '2026-11-30T11:00:00+08:00',
+    isDemo: true,
+  },
+  {
+    id: 'demo-announcement-8',
+    collegeSlug: null,
+    audience: 'university',
+    titleEn: 'Call for players: Table Tennis Team Cup',
+    titleZh: '招募选手：乒乓球团体杯',
+    bodyEn:
+      'Each college can enter one team of three to five players. Team lists are due on 10 December, and the cup starts on 14 December.',
+    bodyZh: '每个书院可派出一支3至5人的队伍。参赛名单须于12月10日前提交，比赛于12月14日开始。',
+    status: 'published',
+    publishedAt: '2026-11-26T14:00:00+08:00',
+    isDemo: true,
+  },
+  {
+    id: 'demo-announcement-9',
+    collegeSlug: 'diligentia',
+    audience: 'college',
+    titleEn: 'Diligentia football training moved',
+    titleZh: '学勤书院足球训练时间调整',
+    bodyEn: 'This week’s training moves to Thursday at 18:00 on the main pitch.',
+    bodyZh: '本周训练改至周四18:00在主足球场进行。',
+    status: 'published',
+    publishedAt: '2026-11-25T09:00:00+08:00',
+    isDemo: true,
+  },
 ];
 const starts = new Date('2026-11-15T09:00:00+08:00');
 export const demoEvents: Event[] = Array.from({ length: 18 }, (_, index) => {

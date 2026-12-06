@@ -9111,7 +9111,6 @@ html[lang^='zh'] .dashboard-topbar h1 {
 .dashboard-announcements--page {
   width: min(900px, 100%);
   min-height: 320px;
-  margin-inline: auto;
 }
 .dashboard-announcement-row {
   width: 100%;
@@ -11209,5 +11208,165 @@ html[lang^='zh'] .dashboard-college-card__action {
   .highlight-tile:hover img,
   .highlight-tile:focus-visible img {
     transform: none;
+  }
+}
+
+/* Student dashboard: standings (/home/standings). The points feed reuses the rankings
+   scoreboard (.scoreboard / .score-row). */
+.dashboard-grid--standings > .dashboard-points-feed {
+  display: grid;
+  gap: var(--space-3);
+  grid-column: 1 / span 7;
+  align-content: start;
+  min-width: 0;
+}
+.dashboard-grid--standings > .dashboard-standings-table {
+  grid-column: 8 / -1;
+  grid-row: auto;
+  align-self: start;
+}
+.dashboard-grid--standings > .dashboard-standings-table--wide {
+  grid-column: 1 / -1;
+}
+.dashboard-points-feed > h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.32rem;
+  font-weight: 700;
+}
+.dashboard-points-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dashboard-points-list .score-row:last-child {
+  border-bottom: 0;
+}
+.score-row--static:hover {
+  background: transparent;
+}
+.score-row--own {
+  background: #dbeafe;
+}
+.score-row--own:hover {
+  background: #dbeafe;
+}
+.score-row--own > strong,
+.dashboard-points-row__rank > strong {
+  font-family: var(--font-score);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.score-row--own > span:nth-of-type(1),
+.dashboard-points-feed .score-row > span:nth-child(3) {
+  min-width: 0;
+  font-weight: 600;
+}
+.dashboard-points-feed .score-row small {
+  color: var(--dashboard-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.score-row__value {
+  display: grid;
+  align-content: center;
+  justify-items: end;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.score-row--own .score-row__value b {
+  font-size: 2.25rem;
+  line-height: 0.9;
+}
+.score-row__value b {
+  color: var(--color-primary);
+}
+.score-row--own .score-row__value b {
+  color: inherit;
+}
+.score-row__value b.is-negative,
+.dashboard-rank-change--down {
+  color: #b91c1c;
+}
+.dashboard-points-row__rank {
+  display: grid;
+  gap: 2px;
+}
+.dashboard-rank-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dashboard-rank-change svg {
+  width: 14px;
+  height: 14px;
+}
+.dashboard-rank-change--up {
+  color: var(--color-primary);
+}
+.dashboard-points-empty {
+  margin: 0;
+  padding: var(--space-6);
+  color: var(--dashboard-muted);
+}
+.student-dashboard--dark .dashboard-points-feed .scoreboard {
+  border-color: var(--dashboard-border);
+  background: var(--dashboard-card);
+}
+.student-dashboard--dark .dashboard-points-feed .score-row {
+  border-bottom-color: var(--dashboard-border);
+}
+.student-dashboard--dark .score-row--own,
+.student-dashboard--dark .score-row--own:hover {
+  background: rgb(37 99 235 / 0.18);
+}
+.student-dashboard--dark .score-row__value b,
+.student-dashboard--dark .dashboard-rank-change--up {
+  color: var(--color-gold);
+}
+.student-dashboard--dark .score-row--own .score-row__value b {
+  color: var(--dashboard-text);
+}
+.student-dashboard--dark .score-row__value b.is-negative,
+.student-dashboard--dark .dashboard-rank-change--down {
+  color: #fca5a5;
+}
+@media (max-width: 1180px) {
+  .dashboard-grid--standings > .dashboard-points-feed,
+  .dashboard-grid--standings > .dashboard-standings-table {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  /* The value moves under the text so names and reasons keep their width. */
+  .dashboard-points-feed .score-row {
+    grid-template-columns: 40px 40px minmax(0, 1fr);
+    gap: var(--space-1) var(--space-2);
+    padding: var(--space-3);
+  }
+  .dashboard-points-feed .score-row > :first-child {
+    grid-row: span 2;
+  }
+  .dashboard-points-feed .score-row > :nth-child(2) {
+    grid-row: span 2;
+  }
+  .dashboard-points-feed .score-row__value {
+    grid-column: 3;
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+  .dashboard-points-feed .score-row__value b {
+    grid-column: auto;
+  }
+  .score-row--own .score-row__value b {
+    font-size: 1.75rem;
   }
 }

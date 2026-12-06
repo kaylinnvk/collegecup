@@ -52,7 +52,6 @@ describe('application integration', () => {
       'THE TABLE',
       'Upcoming matches',
       'Updates',
-      'FROM THE SIDELINES',
     ]);
   });
   it('loads mock event navigation', async () => {
