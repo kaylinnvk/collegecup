@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FocusEvent } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { isMockMode } from '@/data/adapters';
 import { highlightEvents } from '../data/highlights';
 import { usePublicCopy } from '../lib/usePublicCopy';
 import { HighlightEventCard } from './HighlightEventCard';
@@ -40,7 +39,7 @@ const prefersReducedMotion = () =>
  */
 export function HighlightsPreview() {
   const { t } = usePublicCopy();
-  const events = isMockMode ? highlightEvents.slice(0, PREVIEW_COUNT) : [];
+  const events = highlightEvents.slice(0, PREVIEW_COUNT);
   const total = events.length;
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
@@ -122,8 +121,7 @@ export function HighlightsPreview() {
             aria-hidden={position === 'back' ? true : undefined}
           >
             <div className="highlight-ring__card" inert={position !== 'front'}>
-              {/* Placings are demo content, so they stay out of Supabase builds. */}
-              <HighlightEventCard event={event} showPlacings={isMockMode} headingLevel={3} />
+              <HighlightEventCard event={event} showPlacings headingLevel={3} />
             </div>
             {isSide && (
               <button

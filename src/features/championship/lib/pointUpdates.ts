@@ -1,4 +1,4 @@
-import { isMockMode } from '@/data/adapters';
+import { isMockContentMode } from '@/data/adapters';
 import type { CollegeSlug, Ranking } from '@/types/domain';
 
 export type PointUpdateReason =
@@ -121,5 +121,5 @@ export function replayCollegePointFeed(
 
 /** The signed-in college's points and ranking history. Demo data exists only in mock builds. */
 export function collegePointFeed(rankings: Ranking[], collegeSlug: CollegeSlug): CollegePointFeed {
-  return replayCollegePointFeed(rankings, isMockMode ? demoPointUpdates : [], collegeSlug);
+  return replayCollegePointFeed(rankings, isMockContentMode ? demoPointUpdates : [], collegeSlug);
 }

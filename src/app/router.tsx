@@ -5,7 +5,6 @@ import { EventDetailPage, EventsPlaceholder } from '@/features/events';
 import { CompetitionPage, EventsPage, HighlightsPage, MatchPage } from '@/features/public';
 import {
   AccountAccessPage,
-  AccountHomePage,
   AdminAffiliationsPage,
   AdminOverviewPage,
   CatalogManagementPage,
@@ -22,7 +21,6 @@ import {
   ResultDetailPage,
   StudentPlaceholder,
 } from '@/features/student';
-import { isMockMode } from '@/data/adapters';
 import { DesignSystemPage } from './DesignSystemPage';
 import { RoleGuard } from './RoleGuard';
 import { PageContainer, SectionHeading } from '@/components/layout/PageContainer';
@@ -43,7 +41,7 @@ export const router = createBrowserRouter([
         children: [
           {
             path: '/home',
-            element: isMockMode ? <HomePage /> : <AccountHomePage />,
+            element: <HomePage />,
             children: [
               { index: true, element: null },
               { path: 'matches', element: <LiveMatchesPage /> },

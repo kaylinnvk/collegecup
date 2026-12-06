@@ -3,8 +3,6 @@ import {
   RepositoryError,
   type EventsRepository,
   type PointsRepository,
-  type SportsRepository,
-  type StudentRepository,
 } from '@/data/contracts';
 import {
   mockAccountAdmin,
@@ -19,12 +17,13 @@ import {
 } from './mock';
 import { supabaseAccountAdmin, supabaseAuth, supabaseProfile } from './supabase';
 import { mockCompetitionCommands, mockCompetitionReads } from './mockCompetitions';
-import { supabaseCompetitionCommands, supabaseCompetitionReads } from './supabaseSports';
+import { supabaseCompetitionCommands } from './supabaseSports';
 import { mockMatchResults } from './mockMatchResults';
 import { supabaseMatchResults } from './supabaseMatchResults';
-import { supabaseChampionship } from './supabaseChampionship';
 
 export const isMockMode = env.VITE_DATA_MODE === 'mock';
+/** Public and dashboard presentation use the established fixture catalogue in both modes. */
+export const isMockContentMode = true;
 export const demoRoleSwitcher = isMockMode ? switchDemoRole : null;
 
 function unavailable(): Promise<never> {
@@ -38,15 +37,7 @@ const unavailableEvents: EventsRepository = {
   verifyAttendance: unavailable,
   submitResult: unavailable,
 };
-const unavailableSports: SportsRepository = {
-  listSports: unavailable,
-  listCompetitions: unavailable,
-  listMatches: unavailable,
-  getMatchResult: unavailable,
-  listAnnouncements: unavailable,
-};
 const unavailablePoints: PointsRepository = { award: unavailable };
-const unavailableStudent: StudentRepository = { getStats: unavailable, getHistory: unavailable };
 
 export const repositories = isMockMode
   ? {
@@ -64,10 +55,10 @@ export const repositories = isMockMode
       auth: supabaseAuth,
       profile: supabaseProfile,
       admin: { ...supabaseAccountAdmin, ...supabaseCompetitionCommands },
-      championship: supabaseChampionship,
+      championship: mockChampionship,
       events: unavailableEvents,
       points: unavailablePoints,
-      sports: { ...unavailableSports, ...supabaseCompetitionReads },
+      sports: { ...mockSports, ...mockCompetitionReads },
       results: supabaseMatchResults,
-      student: unavailableStudent,
+      student: mockStudent,
     };

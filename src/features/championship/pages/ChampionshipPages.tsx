@@ -7,7 +7,7 @@ import { PageContainer, SectionHeading } from '@/components/layout/PageContainer
 import { AnimatedNumber, MotionReveal } from '@/components/motion';
 import { CollegeEmblem, MatchCard } from '@/components/shared';
 import { Card, EmptyState, Spinner } from '@/components/ui';
-import { isMockMode, repositories } from '@/data/adapters';
+import { repositories } from '@/data/adapters';
 import { collegeMetadata } from '@/data/collegeMetadata';
 import { collegeCrestSrc } from '@/data/dashboardAssets';
 import {
@@ -107,8 +107,7 @@ export function CollegePage() {
   const item = query.data;
   const metadata = collegeMetadata[item.college.slug];
   const heroImageFailed = failedHeroSource === metadata.buildingSrc;
-  const profileDemo =
-    isMockMode && collegeProfileDemoEnabled ? collegeProfileDemoFor(item.college.slug) : null;
+  const profileDemo = collegeProfileDemoEnabled ? collegeProfileDemoFor(item.college.slug) : null;
   return (
     <main
       className="college-profile"

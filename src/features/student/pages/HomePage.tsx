@@ -38,7 +38,7 @@ import {
   Skeleton,
   StatusBadge,
 } from '@/components/ui';
-import { isMockMode, repositories } from '@/data/adapters';
+import { isMockContentMode, repositories } from '@/data/adapters';
 import type { Announcement, Ranking } from '@/types/domain';
 import type { CatalogSport, CompetitionEdition, Fixture } from '@/data/contracts/sports';
 import { collegeBuildingSrc, collegeCrestSrc, sportMediaFor } from '@/data/dashboardAssets';
@@ -350,7 +350,7 @@ export function HomePage() {
       dashboard={dashboard}
       collegeId={profile.data?.collegeId ?? null}
       displayName={
-        isMockMode &&
+        isMockContentMode &&
         profile.data?.id === 'demo-student' &&
         profile.data.displayName === 'Demo Student'
           ? t('common:roles.student')
@@ -1186,7 +1186,7 @@ function LivePanel({
   locale: string;
   t: ReturnType<typeof useTranslation>['t'];
 }) {
-  const showBroadcast = isMockMode && demoBroadcastEnabled;
+  const showBroadcast = isMockContentMode && demoBroadcastEnabled;
   if (showBroadcast) return <FeaturedBroadcast locale={locale} t={t} />;
   if (dashboard.isPending) return <DashboardSkeleton />;
   if (dashboard.isError || !dashboard.data)
@@ -1515,7 +1515,7 @@ function AnnouncementsPanel({
     .filter(
       (item) =>
         item.status === 'published' &&
-        !(isMockMode && item.id === 'demo-announcement-1') &&
+        !(isMockContentMode && item.id === 'demo-announcement-1') &&
         (item.audience === 'university' || item.collegeSlug === college?.slug),
     )
     .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
@@ -1612,12 +1612,12 @@ function matchPresentation(
 ) {
   const competition = data.competitions.find((item) => item.id === match.competitionId);
   const slot = competition?.sportSlots.find((item) => item.id === match.competitionSportId);
-  const isSeededFixture = isMockMode && match.id === 'demo-match-1';
+  const isSeededFixture = isMockContentMode && match.id === 'demo-match-1';
   return {
     home: matchTeam(match.homeCollege, locale, t),
     away: matchTeam(match.awayCollege, locale, t),
     detail: match.scheduledAt ? formatDate(match.scheduledAt, locale) : t('home.dashboard.timeTbd'),
-    competition: isMockMode && competition?.isDemo ? null : localized(competition, locale, ''),
+    competition: isMockContentMode && competition?.isDemo ? null : localized(competition, locale, ''),
     sport: localized(slot?.sport, locale, t('home.dashboard.sportTbd')),
     venue: isSeededFixture
       ? undefined

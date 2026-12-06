@@ -145,11 +145,13 @@ export const mockProfile: ProfileRepository = {
     const profile = editableProfile(id, expectedVersion);
     if (!COLLEGES.some((college) => college.id === collegeId))
       throw new RepositoryError('NOT_FOUND');
-    if (profile.collegeId === collegeId || profile.requestedCollegeId === collegeId)
+    if (profile.collegeId === collegeId)
       throw new RepositoryError('CONFLICT');
     return saveProfile(profile, {
-      requestedCollegeId: collegeId,
-      affiliationRequestedAt: new Date().toISOString(),
+      collegeId,
+      affiliationVerifiedAt: new Date().toISOString(),
+      requestedCollegeId: null,
+      affiliationRequestedAt: null,
     });
   },
 };

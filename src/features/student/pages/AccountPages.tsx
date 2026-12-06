@@ -138,6 +138,7 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
   const colleges = useQuery({
     queryKey: ['colleges', 'directory'],
     queryFn: repositories.profile.listColleges,
+    refetchOnMount: 'always',
   });
   const accept = (updated: UserProfile) => {
     if (queryClient.getQueryData<SessionInfo | null>(sessionKey)?.userId !== updated.id) return;
@@ -163,9 +164,7 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
     expectedVersion: user.version,
     requestId: crypto.randomUUID(),
   });
-  const selectable =
-    colleges.data?.filter(({ id }) => id !== user.collegeId && id !== user.requestedCollegeId) ??
-    [];
+  const selectable = colleges.data?.filter(({ id }) => id !== user.collegeId) ?? [];
   const busy = update.isPending || request.isPending;
   return (
     <PageContainer>
@@ -207,11 +206,6 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
           ) : (
             <p>{t('account.unaffiliated')}</p>
           )}
-          {user.requestedCollegeId && (
-            <p role="status">
-              {t('account.pending', { college: nameOf(user.requestedCollegeId) ?? '' })}
-            </p>
-          )}
           {colleges.isPending && <Spinner label={t('account.loading')} />}
           {colleges.isError && (
             <ErrorState
@@ -242,7 +236,7 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
                 loading={request.isPending}
                 disabled={busy || !selectable.some(({ id }) => id === requestedCollege)}
               >
-                {t('account.requestAffiliation')}
+                {t('account.confirmCollege')}
               </Button>
             </form>
           )}

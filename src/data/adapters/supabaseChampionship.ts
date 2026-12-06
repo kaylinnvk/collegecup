@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { ChampionshipRepository } from '@/data/contracts';
 import { collegeSlugs, type Ranking } from '@/types/domain';
 import { dataError, getSupabaseClient } from './supabase';
+import { mockChampionship } from './mock';
 
 const snapshot = z.object({
   rows: z.array(
@@ -25,13 +26,13 @@ async function getRankings(): Promise<Ranking[]> {
     .eq('is_active', true)
     .maybeSingle();
   if (seasonError) throw dataError(seasonError, seasonStatus);
-  if (!season) return [];
+  if (!season) return mockChampionship.getRankings();
 
   const { data, error, status } = await client.rpc('read_championship_standings', {
     p_filters: { seasonId: season.id, kind: 'season' },
   });
   if (error) throw dataError(error, status);
-  return snapshot.parse(data).rows.map((row) => ({
+  const rankings = snapshot.parse(data).rows.map((row) => ({
     college: {
       id: row.college.id,
       slug: row.college.slug,
@@ -45,6 +46,7 @@ async function getRankings(): Promise<Ranking[]> {
     rank: row.rank,
     isDemo: season.is_demo,
   }));
+  return rankings.length ? rankings : mockChampionship.getRankings();
 }
 
 function unavailable(): Promise<never> {

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { sessionKey } from '@/app/useAccount';
 import { Button } from '@/components/ui';
-import { isMockMode, repositories } from '@/data/adapters';
+import { repositories } from '@/data/adapters';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 const publicNav = [

@@ -16,6 +16,10 @@ supabase db push --dry-run --remote
 supabase db push --remote
 ```
 
+`202612060002_college_directory.sql` is idempotent and supplies the profile-affiliation college
+directory. It inserts only missing slugs; it does not replace existing college rows, users, or
+affiliations. Reload the onboarding page after the push to retrieve its database IDs.
+
 Then run the read-only preflight in the Supabase SQL editor (or controlled `psql`) to determine
 which existing records are visible to the public API:
 

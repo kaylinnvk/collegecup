@@ -12005,3 +12005,54 @@ html[lang^='zh'] .dashboard-college-card__action {
     width: min(78%, 380px);
   }
 }
+
+/* Landing page layout correction */
+.landing {
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.landing .campaign-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 110px 24px 80px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.landing .campaign-hero__content {
+  position: relative;
+  z-index: 3;
+  width: min(var(--content-width-wide), 100%);
+  margin: 0 auto;
+  padding-inline: clamp(20px, 3.2vw, 56px);
+}
+
+.landing .campaign-hero__copy {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+/* Avoid extra top padding from the shared layout */
+.public-layout__content:has(.landing) {
+  padding-top: 0;
+}
+
+@media (max-width: 760px) {
+  .landing .campaign-hero {
+    min-height: 100svh;
+    padding: 100px 18px 60px;
+  }
+
+  .landing .campaign-hero__content {
+    padding-inline: 0;
+  }
+}
