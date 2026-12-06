@@ -5,7 +5,6 @@ import {
   Building2,
   CalendarDays,
   ChevronDown,
-  Images,
   LayoutDashboard,
   ListVideo,
   Medal,
@@ -571,8 +570,6 @@ function DashboardOverview({
     { to: '/home', label: t('student:home.dashboardNav.overview'), Icon: LayoutDashboard },
     { to: '/home/matches', label: t('student:home.dashboardNav.fixtures'), Icon: ListVideo },
     { to: '/home/standings', label: t('student:home.dashboardNav.standings'), Icon: Medal },
-    { to: '/home/college', label: t('student:home.dashboardNav.college'), Icon: Building2 },
-    { to: '/home/highlights', label: t('student:home.dashboardNav.highlights'), Icon: Images },
     { to: '/home/announcements', label: t('student:home.dashboardNav.announcements'), Icon: Bell },
   ];
   const isOverview = pathname === '/home';
@@ -712,13 +709,6 @@ function DashboardOverview({
                     <h2>{own.college.nameEn}</h2>
                     <span className="dashboard-college-card__chinese">{own.college.nameZh}</span>
                   </div>
-                  <ButtonLink
-                    variant="accent"
-                    className="dashboard-college-card__action"
-                    to="/home/college"
-                  >
-                    {t('student:home.dashboardNav.college')}
-                  </ButtonLink>
                   <div className="dashboard-college-card__record">
                     <div>
                       <span>{t('student:home.dashboard.currentRank')}</span>
