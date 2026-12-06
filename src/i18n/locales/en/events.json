@@ -1,6 +1,6 @@
 {
   "title": "Events",
-  "description": "Discover approved opportunities across all six categories.",
+  "description": "Discover ongoing and past events across all categories.",
   "routes": {
     "detail": "Event details",
     "register": "Event registration",

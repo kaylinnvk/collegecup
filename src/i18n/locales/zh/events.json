@@ -1,6 +1,6 @@
 {
   "title": "活动",
-  "description": "探索六大类别中已获批准的机会。",
+  "description": "探索各类别正在进行和往期的活动。",
   "routes": {
     "detail": "活动详情",
     "register": "活动报名",
