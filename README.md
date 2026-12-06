@@ -1,5 +1,7 @@
 # College Cup | 书院杯
 
+[English](README.md) | [简体中文](README-CN.md)
+
 Bilingual, mock-first foundation for a campus engagement and inter-college championship platform. All bundled events, rankings, accounts, emblems, and results are simulated—not official CUHKSZ information.
 
 ![College Cup home page](docs/screenshots/home-hero.jpg)

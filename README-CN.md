@@ -1,5 +1,7 @@
 # 书院杯（College Cup）
 
+[English](README.md) | [简体中文](README-CN.md)
+
 面向校园参与活动和书院间锦标赛平台的双语基础版本，以模拟数据为主。项目中内置的所有赛事、排名、账户、徽章和比赛结果均为模拟数据，并非香港中文大学（深圳）的官方信息。
 
 ![书院杯首页](docs/screenshots/home-hero.jpg)
