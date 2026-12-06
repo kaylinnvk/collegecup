@@ -4,6 +4,8 @@
 
 Bilingual, mock-first foundation for a campus engagement and inter-college championship platform. All bundled events, rankings, accounts, emblems, and results are simulated—not official CUHKSZ information.
 
+Depending on your network, you may need a VPN to access the deployed website.
+
 ![College Cup home page](docs/screenshots/home-hero.jpg)
 
 ## Contents
@@ -73,15 +75,16 @@ Past events, newest first, filterable by sport. Each event has a photo carousel,
 
 ### Accounts
 
-- Register and sign in, then choose your college during onboarding. College membership is a request that an administrator approves.
-- Edit your profile and see your points, events attended, and volunteer hours (`/my-impact`).
+- Create an account with your email, password, and password confirmation. Follow the confirmation link, then sign in.
+- Choose and confirm your college during onboarding. The selection takes effect immediately, then you can continue to the dashboard.
+- Edit your display name from your profile.
 - The profile menu in the header links to your profile and dashboard, and signs you out.
 
-| Sign in | Register |
+| Page | Screenshot |
 | --- | --- |
-| ![Sign in](docs/screenshots/login.jpg) | ![Register](docs/screenshots/register.jpg) |
-
-![My impact](docs/screenshots/my-impact.jpg)
+| Sign in | ![Sign in](docs/screenshots/login.jpg) |
+| Create account | ![Create account](docs/screenshots/register.jpg) |
+| Onboarding | ![Onboarding complete](docs/screenshots/onboarding.jpg) |
 
 ### Student dashboard (`/home`)
 
@@ -144,8 +147,8 @@ University-wide notices and notices for your own college, newest first. Open one
 | `/standings` | College standings |
 | `/colleges`, `/colleges/:slug` | Colleges and college profile |
 | `/highlights` | Highlights |
-| `/login`, `/register`, `/onboarding` | Sign in, registration, and college selection |
-| `/profile`, `/my-impact` | Profile and personal impact |
+| `/login`, `/register`, `/onboarding` | Sign in, account creation, and college onboarding |
+| `/profile` | Profile |
 | `/home` | Student dashboard overview |
 | `/home/matches`, `/home/standings`, `/home/announcements` | Dashboard sections |
 
