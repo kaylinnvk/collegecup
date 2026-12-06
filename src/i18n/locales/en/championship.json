@@ -4,6 +4,36 @@
   "achievement": "Achievement",
   "participation": "Participation",
   "score": "Championship score",
+  "rank": "Current rank",
+  "statsLabel": "Championship statistics",
+  "officialWebsite": "Official website",
+  "competitionHistory": "Competition history",
+  "upcomingMatches": "Upcoming matches",
+  "viewAllMatches": "View all matches",
+  "columns": {
+    "date": "Date",
+    "competition": "Competition",
+    "sport": "Sport",
+    "placement": "Placement",
+    "result": "Result"
+  },
+  "highlights": "Highlights",
+  "historyEmpty": {
+    "title": "No published competition history",
+    "description": "Results will appear here once they are published."
+  },
+  "fixturesEmpty": {
+    "title": "No upcoming fixtures",
+    "description": "Check back when the next schedule is published."
+  },
+  "highlightsEmpty": {
+    "title": "No published highlights",
+    "description": "Highlights will appear here when available."
+  },
+  "notFound": {
+    "title": "College not found",
+    "description": "No matching college profile is available."
+  },
   "routes": { "profile": "College profile" },
   "normalization": "Achievement normalization remains a team decision."
 }

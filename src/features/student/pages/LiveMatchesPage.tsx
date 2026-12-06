@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { CollegeEmblem } from '@/components/shared';
@@ -24,6 +25,7 @@ import {
   demoBroadcastVideo,
   isDemoBroadcast,
 } from '../liveMatchesDemo';
+import { useBroadcastPlayback } from '../components/useBroadcastPlayback';
 type DisplayStatus = Fixture['status'] | 'awaiting';
 type FilterStatus = 'all' | DisplayStatus;
 
@@ -36,11 +38,12 @@ type LiveMatchesData = {
 export function LiveMatchesPage() {
   const { t, i18n } = useTranslation('student');
   const locale = i18n.resolvedLanguage?.startsWith('zh') ? 'zh-CN' : 'en-GB';
+  const [searchParams] = useSearchParams();
   const [competitionId, setCompetitionId] = useState('all');
   const [sportId, setSportId] = useState('all');
-  const [collegeId, setCollegeId] = useState('all');
+  const [collegeId, setCollegeId] = useState(() => searchParams.get('college') ?? 'all');
   const [status, setStatus] = useState<FilterStatus>('all');
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(() => searchParams.get('broadcast'));
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({});
   const hub = useQuery({
     queryKey: ['student-live-matches'],
@@ -81,11 +84,14 @@ export function LiveMatchesPage() {
   const featured = useMemo(() => {
     const selected = selectedId ? filtered.find((fixture) => fixture.id === selectedId) : undefined;
     if (selected && isFeatureEligible(selected, hub.data?.results)) return selected;
-    const live = filtered.find(isDemoBroadcast) ?? filtered.find((fixture) => fixture.status === 'live');
+    const live =
+      filtered.find(isDemoBroadcast) ?? filtered.find((fixture) => fixture.status === 'live');
     if (live) return live;
-    return [...filtered]
-      .filter((fixture) => matchStatus(fixture, hub.data!.results) === 'scheduled')
-      .sort(bySchedule)[0] ?? null;
+    return (
+      [...filtered]
+        .filter((fixture) => matchStatus(fixture, hub.data!.results) === 'scheduled')
+        .sort(bySchedule)[0] ?? null
+    );
   }, [filtered, hub.data, selectedId]);
 
   if (hub.isPending) return <LiveMatchesSkeleton />;
@@ -105,7 +111,10 @@ export function LiveMatchesPage() {
   const uniqueSports = [...new Map(sports.map((sport) => [sport.id, sport])).values()];
   const uniqueColleges = [
     ...new Map(
-      (demoBroadcastEnabled ? [demoBroadcastFixture, ...demoUpcomingFixtures, ...hub.data.fixtures] : hub.data.fixtures)
+      (demoBroadcastEnabled
+        ? [demoBroadcastFixture, ...demoUpcomingFixtures, ...hub.data.fixtures]
+        : hub.data.fixtures
+      )
         .flatMap((fixture) => [fixture.homeCollege, fixture.awayCollege])
         .map((college) => [college.id, college]),
     ).values(),
@@ -154,9 +163,42 @@ export function LiveMatchesPage() {
                 className="live-matches__queue"
                 aria-label={t('home.dashboard.liveMatches.queue')}
               >
-                <RailSection title={t('home.dashboard.liveMatches.queue')} matches={otherMatches} data={hub.data} locale={locale} t={t} expanded={Boolean(expandedSections.upNext)} onToggle={() => setExpandedSections((value) => ({ ...value, upNext: !value.upNext }))} onSelect={setSelectedId} />
-                <RailSection title={t('home.dashboard.liveMatches.awaiting')} matches={awaiting} data={hub.data} locale={locale} t={t} expanded={Boolean(expandedSections.awaiting)} onToggle={() => setExpandedSections((value) => ({ ...value, awaiting: !value.awaiting }))} onSelect={setSelectedId} />
-                <RailSection title={t('home.dashboard.liveMatches.completed')} matches={completed} data={hub.data} locale={locale} t={t} expanded={Boolean(expandedSections.completed)} onToggle={() => setExpandedSections((value) => ({ ...value, completed: !value.completed }))} onSelect={setSelectedId} />
+                <RailSection
+                  title={t('home.dashboard.liveMatches.queue')}
+                  matches={otherMatches}
+                  data={hub.data}
+                  locale={locale}
+                  t={t}
+                  expanded={Boolean(expandedSections.upNext)}
+                  onToggle={() =>
+                    setExpandedSections((value) => ({ ...value, upNext: !value.upNext }))
+                  }
+                  onSelect={setSelectedId}
+                />
+                <RailSection
+                  title={t('home.dashboard.liveMatches.awaiting')}
+                  matches={awaiting}
+                  data={hub.data}
+                  locale={locale}
+                  t={t}
+                  expanded={Boolean(expandedSections.awaiting)}
+                  onToggle={() =>
+                    setExpandedSections((value) => ({ ...value, awaiting: !value.awaiting }))
+                  }
+                  onSelect={setSelectedId}
+                />
+                <RailSection
+                  title={t('home.dashboard.liveMatches.completed')}
+                  matches={completed}
+                  data={hub.data}
+                  locale={locale}
+                  t={t}
+                  expanded={Boolean(expandedSections.completed)}
+                  onToggle={() =>
+                    setExpandedSections((value) => ({ ...value, completed: !value.completed }))
+                  }
+                  onSelect={setSelectedId}
+                />
               </aside>
             </div>
           ) : (
@@ -171,6 +213,7 @@ export function LiveMatchesPage() {
 }
 
 function BroadcastViewer({ fixture, data, locale, t }: MatchViewProps) {
+  const videoRef = useBroadcastPlayback(false);
   const presentation = matchPresentation(fixture, data, locale);
   const score = scoreFor(fixture, data.results);
   const status = matchStatus(fixture, data.results);
@@ -179,7 +222,13 @@ function BroadcastViewer({ fixture, data, locale, t }: MatchViewProps) {
     <article className="broadcast-viewer">
       <div className="broadcast-viewer__media" data-status={status}>
         {demo ? (
-          <video className="broadcast-viewer__video" controls poster={demoBroadcastPoster} preload="metadata">
+          <video
+            ref={videoRef}
+            className="broadcast-viewer__video"
+            controls
+            poster={demoBroadcastPoster}
+            preload="metadata"
+          >
             <source src={demoBroadcastVideo} type="video/mp4" />
           </video>
         ) : (
@@ -200,8 +249,16 @@ function BroadcastViewer({ fixture, data, locale, t }: MatchViewProps) {
         </StatusBadge>
       </div>
       <div className="broadcast-viewer__body">
-        <h3 className="broadcast-viewer__title">{demo ? "Ling vs Shaw | Women's Basketball" : `${presentation.home} vs ${presentation.away} | ${presentation.sport}`}</h3>
-        {presentation.competition && <div className="broadcast-viewer__context"><span>{presentation.competition}</span></div>}
+        <h3 className="broadcast-viewer__title">
+          {demo
+            ? "Ling vs Shaw | Women's Basketball"
+            : `${presentation.home} vs ${presentation.away} | ${presentation.sport}`}
+        </h3>
+        {presentation.competition && (
+          <div className="broadcast-viewer__context">
+            <span>{presentation.competition}</span>
+          </div>
+        )}
         <div className="broadcast-viewer__teams">
           <Team college={fixture.homeCollege} name={presentation.home} />
           <b>{score ?? (status === 'completed' ? '—' : 'VS')}</b>
@@ -231,25 +288,69 @@ function QueueMatch({
         <QueueCrest college={fixture.awayCollege} />
       </span>
       <span className="broadcast-queue-match__copy">
-        {status === 'live' && <StatusBadge tone="live">{t(`home.dashboard.liveMatches.status.${status}`)}</StatusBadge>}
-        <strong>{presentation.home} <b>{score ?? 'VS'}</b> {presentation.away}</strong>
+        {status === 'live' && (
+          <StatusBadge tone="live">{t(`home.dashboard.liveMatches.status.${status}`)}</StatusBadge>
+        )}
+        <strong>
+          {presentation.home} <b>{score ?? 'VS'}</b> {presentation.away}
+        </strong>
         <small>{formatDate(fixture.scheduledAt, locale, t)}</small>
       </span>
     </button>
   );
 }
 
-function RailSection({ title, matches, data, locale, t, expanded, onToggle, onSelect }: {
-  title: string; matches: Fixture[]; data: LiveMatchesData; locale: string;
-  t: ReturnType<typeof useTranslation>['t']; expanded: boolean; onToggle: () => void; onSelect: (id: string) => void;
+function RailSection({
+  title,
+  matches,
+  data,
+  locale,
+  t,
+  expanded,
+  onToggle,
+  onSelect,
+}: {
+  title: string;
+  matches: Fixture[];
+  data: LiveMatchesData;
+  locale: string;
+  t: ReturnType<typeof useTranslation>['t'];
+  expanded: boolean;
+  onToggle: () => void;
+  onSelect: (id: string) => void;
 }) {
   if (!matches.length) return null;
   const visible = expanded ? matches : matches.slice(0, 3);
-  return <section className="live-matches__rail-section">
-    <h3>{title}</h3>
-    {visible.map((fixture) => <QueueMatch key={fixture.id} fixture={fixture} data={data} locale={locale} t={t} onSelect={() => onSelect(fixture.id)} />)}
-    {matches.length > 3 && <Button variant="ghost" className="live-matches__expand" onClick={onToggle}>{expanded ? t('home.dashboard.liveMatches.showLess') : t('home.dashboard.liveMatches.showAllMatches', { count: matches.length })}<ChevronDown aria-hidden="true" className={expanded ? 'live-matches__expand-icon live-matches__expand-icon--up' : 'live-matches__expand-icon'} /></Button>}
-  </section>;
+  return (
+    <section className="live-matches__rail-section">
+      <h3>{title}</h3>
+      {visible.map((fixture) => (
+        <QueueMatch
+          key={fixture.id}
+          fixture={fixture}
+          data={data}
+          locale={locale}
+          t={t}
+          onSelect={() => onSelect(fixture.id)}
+        />
+      ))}
+      {matches.length > 3 && (
+        <Button variant="ghost" className="live-matches__expand" onClick={onToggle}>
+          {expanded
+            ? t('home.dashboard.liveMatches.showLess')
+            : t('home.dashboard.liveMatches.showAllMatches', { count: matches.length })}
+          <ChevronDown
+            aria-hidden="true"
+            className={
+              expanded
+                ? 'live-matches__expand-icon live-matches__expand-icon--up'
+                : 'live-matches__expand-icon'
+            }
+          />
+        </Button>
+      )}
+    </section>
+  );
 }
 
 function MatchFilters({
@@ -299,10 +400,12 @@ function MatchFilters({
   ];
   const statusOptions: SelectOption[] = [
     all,
-    ...(['live', 'scheduled', 'awaiting', 'completed', 'postponed', 'cancelled'] as const).map((value) => ({
-      value,
-      label: t(`home.dashboard.liveMatches.status.${value}`),
-    })),
+    ...(['live', 'scheduled', 'awaiting', 'completed', 'postponed', 'cancelled'] as const).map(
+      (value) => ({
+        value,
+        label: t(`home.dashboard.liveMatches.status.${value}`),
+      }),
+    ),
   ];
   return (
     <div className="live-matches__filters">
@@ -368,9 +471,15 @@ function MatchupGraphic({
 }) {
   return (
     <div className="broadcast-matchup-graphic" aria-hidden="true">
-      <span className="broadcast-matchup-graphic__team"><QueueCrest college={fixture.homeCollege} /><strong>{presentation.home}</strong></span>
+      <span className="broadcast-matchup-graphic__team">
+        <QueueCrest college={fixture.homeCollege} />
+        <strong>{presentation.home}</strong>
+      </span>
       <b>{score ?? 'VS'}</b>
-      <span className="broadcast-matchup-graphic__team"><QueueCrest college={fixture.awayCollege} /><strong>{presentation.away}</strong></span>
+      <span className="broadcast-matchup-graphic__team">
+        <QueueCrest college={fixture.awayCollege} />
+        <strong>{presentation.away}</strong>
+      </span>
       <span>{presentation.sport}</span>
     </div>
   );
@@ -424,10 +533,7 @@ function matchStatus(fixture: Fixture, results: Map<string, PublicMatchResult>):
   }
   return fixture.status;
 }
-function isFeatureEligible(
-  fixture: Fixture,
-  results: Map<string, PublicMatchResult> | undefined,
-) {
+function isFeatureEligible(fixture: Fixture, results: Map<string, PublicMatchResult> | undefined) {
   if (!results) return false;
   const state = matchStatus(fixture, results);
   return state === 'live' || state === 'scheduled';

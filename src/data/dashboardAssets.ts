@@ -1,26 +1,13 @@
 import type { CollegeSlug } from '@/types/domain';
+import { collegeMetadata } from './collegeMetadata';
 
 /** Local dashboard media; event associations stay empty pending provenance metadata. */
-const collegeCrests: Record<CollegeSlug, string> = {
-  shaw: '/images/colleges/shaw.webp',
-  diligentia: '/images/colleges/diligentia.webp',
-  muse: '/images/colleges/muse.webp',
-  harmonia: '/images/colleges/harmonia.webp',
-  ling: '/images/colleges/ling.webp',
-  minerva: '/images/colleges/minerva.png',
-  'duan-family': '/images/colleges/duan.webp',
-  eighth: '/images/colleges/eighth.png',
-};
-const collegeBuildings: Record<CollegeSlug, string> = {
-  shaw: '/images/colleges/buildings/shaw.jpg',
-  diligentia: '/images/colleges/buildings/diligentia.jpg',
-  muse: '/images/colleges/buildings/muse.png',
-  harmonia: '/images/colleges/buildings/harmonia.jpg',
-  ling: '/images/colleges/buildings/ling.jpg',
-  minerva: '/images/colleges/buildings/minerva.jpg',
-  'duan-family': '/images/colleges/buildings/duan.jpg',
-  eighth: '/images/colleges/buildings/eighth.png',
-};
+const collegeCrests = Object.fromEntries(
+  Object.entries(collegeMetadata).map(([slug, metadata]) => [slug, metadata.crestSrc]),
+) as Record<CollegeSlug, string>;
+const collegeBuildings = Object.fromEntries(
+  Object.entries(collegeMetadata).map(([slug, metadata]) => [slug, metadata.buildingSrc]),
+) as Record<CollegeSlug, string>;
 const sportMedia: Record<string, { photo: string; court: string }> = {
   basketball: {
     photo: '/images/photography/basketball/lanqiu3.jpg',

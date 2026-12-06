@@ -1,21 +1,15 @@
 import type { Category, College, CollegeSlug, UserRole } from '@/types/domain';
+import { collegeMetadata } from '@/data/collegeMetadata';
 
-export const COLLEGES: College[] = [
-  ['shaw', 'Shaw', '逸夫书院'],
-  ['diligentia', 'Diligentia', '学勤书院'],
-  ['muse', 'Muse', '思廷书院'],
-  ['harmonia', 'Harmonia', '祥波书院'],
-  ['ling', 'Ling', '道扬书院'],
-  ['minerva', 'Minerva', '厚含书院'],
-  ['duan-family', 'Duan Family', '永平书院'],
-  ['eighth', 'Eighth', '第八书院'],
-].map(([slug, nameEn, nameZh], index) => ({
+export const COLLEGES: College[] = (
+  Object.entries(collegeMetadata) as [CollegeSlug, (typeof collegeMetadata)[CollegeSlug]][]
+).map(([slug, metadata], index) => ({
   id: `college-${index + 1}`,
   slug,
-  nameEn,
-  nameZh,
+  nameEn: metadata.nameEn,
+  nameZh: metadata.nameZh,
   isDemo: true,
-})) as College[];
+}));
 
 export const CATEGORY_LABELS: Record<Category, { en: string; zh: string }> = {
   sports: { en: 'Sports & Fitness', zh: '体育与健康' },
@@ -29,12 +23,12 @@ export const DEMO_ROLES: UserRole[] = ['student', 'organizer', 'administrator'];
 
 /** Presentation accents for shared UI only; these are not claimed as official college brand colors. */
 export const COLLEGE_PRESENTATION: Record<CollegeSlug, { accent: string; surface: string }> = {
-  shaw: { accent: '#2563EB', surface: '#DBEAFE' },
-  diligentia: { accent: '#F59E0B', surface: '#FEF3C7' },
-  muse: { accent: '#7C3AED', surface: '#EDE9FE' },
-  harmonia: { accent: '#059669', surface: '#D1FAE5' },
-  ling: { accent: '#E11D48', surface: '#FFE4E6' },
-  minerva: { accent: '#0891B2', surface: '#CFFAFE' },
-  'duan-family': { accent: '#EA580C', surface: '#FFEDD5' },
-  eighth: { accent: '#475569', surface: '#E2E8F0' },
+  shaw: collegeMetadata.shaw,
+  diligentia: collegeMetadata.diligentia,
+  muse: collegeMetadata.muse,
+  harmonia: collegeMetadata.harmonia,
+  ling: collegeMetadata.ling,
+  minerva: collegeMetadata.minerva,
+  'duan-family': collegeMetadata['duan-family'],
+  eighth: collegeMetadata.eighth,
 };

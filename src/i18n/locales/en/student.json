@@ -263,6 +263,7 @@
       "streamUnavailable": "No live video is available for this match.",
       "streamNotStarted": "Livestream unavailable",
       "watchLivestream": "WATCH",
+      "recordingNotice": "Recorded match footage",
       "scoreUnavailable": "Score unavailable",
       "live": "LIVE",
       "matchDetails": "Match details",

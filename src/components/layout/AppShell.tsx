@@ -228,7 +228,6 @@ export function Footer() {
         />
         <div>
           <strong>College Cup · 书院杯</strong>
-          {(import.meta.env.DEV || isMockMode) && <p>{t('footer.prototype')}</p>}
         </div>
       </div>
       <nav className="footer__links" aria-label={t('footer.links')}>
@@ -236,9 +235,6 @@ export function Footer() {
         <NavLink to="/highlights">{t('nav.highlights')}</NavLink>
         <NavLink to="/rankings">{t('nav.rankings')}</NavLink>
         <NavLink to="/colleges">{t('nav.colleges')}</NavLink>
-        {import.meta.env.DEV && (
-          <NavLink to="/dev/design-system">{t('footer.designSystem')}</NavLink>
-        )}
       </nav>
     </footer>
   );

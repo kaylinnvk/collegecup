@@ -20,19 +20,34 @@ import {
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CollegeEmblem } from '@/components/shared';
+import { CollegeEmblem, CollegeLogo } from '@/components/shared';
 import { ProfileAvatar } from '@/components/shared/ProfileAvatar';
 import { ImagePlaceholder, PhotoGallery, type PhotoItem } from '@/components/motion/interactions';
 import { useAccount } from '@/app/useAccount';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { StandingsTable, type MatchTeam } from '@/components/shared';
-import { Button, ButtonLink, Dialog, EmptyState, ErrorState, Skeleton } from '@/components/ui';
+import {
+  Button,
+  ButtonLink,
+  Dialog,
+  EmptyState,
+  ErrorState,
+  Skeleton,
+  StatusBadge,
+} from '@/components/ui';
 import { isMockMode, repositories } from '@/data/adapters';
 import type { Announcement, Ranking } from '@/types/domain';
 import type { CatalogSport, CompetitionEdition, Fixture } from '@/data/contracts/sports';
 import { collegeBuildingSrc, collegeCrestSrc, sportMediaFor } from '@/data/dashboardAssets';
 import { BrandBackdrop } from '../components/BrandBackdrop';
 import { useSignatureEntrance } from '../components/useSignatureEntrance';
+import {
+  demoBroadcastEnabled,
+  demoBroadcastFixture,
+  demoBroadcastPoster,
+  demoBroadcastVideo,
+} from '../liveMatchesDemo';
+import { useBroadcastPlayback } from '../components/useBroadcastPlayback';
 
 export function LegacyHomePage() {
   return null;
@@ -972,6 +987,8 @@ function LivePanel({
   locale: string;
   t: ReturnType<typeof useTranslation>['t'];
 }) {
+  const showBroadcast = isMockMode && demoBroadcastEnabled;
+  if (showBroadcast) return <FeaturedBroadcast locale={locale} t={t} />;
   if (dashboard.isPending) return <DashboardSkeleton />;
   if (dashboard.isError || !dashboard.data)
     return <DashboardError retry={() => void dashboard.refetch()} t={t} />;
@@ -1008,6 +1025,68 @@ function LivePanel({
         <LiveMatch key={match.id} match={match} data={dashboard.data} locale={locale} t={t} />
       ))}
     </div>
+  );
+}
+
+function FeaturedBroadcast({
+  locale,
+  t,
+}: {
+  locale: string;
+  t: ReturnType<typeof useTranslation>['t'];
+}) {
+  const videoRef = useBroadcastPlayback(true);
+  const fixture = demoBroadcastFixture;
+  return (
+    <article className="arena-upcoming arena-upcoming--live arena-upcoming--broadcast">
+      <video
+        ref={videoRef}
+        className="arena-upcoming__video"
+        src={demoBroadcastVideo}
+        poster={demoBroadcastPoster}
+        muted
+        playsInline
+        loop
+        preload="metadata"
+        aria-hidden="true"
+      />
+      <div className="arena-upcoming__gradient" aria-hidden="true" />
+      <div className="arena-upcoming__content">
+        <StatusBadge tone="live">{t('home.dashboard.live')}</StatusBadge>
+        <div className="dashboard-featured-match">
+          <div className="dashboard-featured-match__sport">
+            <strong>{locale.startsWith('zh') ? '女子篮球' : "Women's Basketball"}</strong>
+          </div>
+          <div className="dashboard-featured-match__teams">
+            {[fixture.homeCollege, fixture.awayCollege].map((college, index) => (
+              <div
+                className="dashboard-featured-match__team"
+                key={college.id}
+                style={{ gridColumn: index === 0 ? 1 : 3 }}
+              >
+                {isCollegeSlug(college.slug) && (
+                  <CollegeLogo
+                    college={{ slug: college.slug, nameEn: college.name.en }}
+                    className="dashboard-featured-match__logo"
+                  />
+                )}
+                <strong>{locale.startsWith('zh') ? college.name.zh : college.name.en}</strong>
+              </div>
+            ))}
+            <b className="dashboard-featured-match__score">VS</b>
+          </div>
+        </div>
+        <div className="arena-upcoming__actions">
+          <ButtonLink variant="accent" to={`/home/matches?broadcast=${fixture.id}`}>
+            <Play aria-hidden="true" />
+            {t('home.dashboard.watchLivestream')}
+          </ButtonLink>
+          <Link className="arena-upcoming__schedule" to="/home/matches">
+            {t('home.upcoming.all')}
+          </Link>
+        </div>
+      </div>
+    </article>
   );
 }
 

@@ -33,7 +33,13 @@ function collegeEmblemSrc(college: Pick<College, 'slug'>) {
   return collegeCrestSrc(college.slug);
 }
 
-function CollegeLogo({ college, className }: { college: College; className?: string }) {
+export function CollegeLogo({
+  college,
+  className,
+}: {
+  college: Pick<College, 'slug' | 'nameEn'>;
+  className?: string;
+}) {
   return <img className={className} src={collegeEmblemSrc(college)} alt="" />;
 }
 
@@ -87,11 +93,7 @@ export function CollegeEmblem({
       )}
       data-college={college.slug}
     >
-      <img
-        className="emblem__image"
-        src={collegeEmblemSrc(college)}
-        alt={decorative ? '' : `${college.nameEn} college badge`}
-      />
+      <CollegeLogo college={college} className="emblem__image" />
     </span>
   );
 }
@@ -183,7 +185,11 @@ function MatchTeamCrest({ team }: { team: MatchTeam }) {
       </span>
     );
   }
-  return team.logoSrc ? <img src={team.logoSrc} alt={team.logoAlt ?? ''} /> : null;
+  return team.collegeSlug ? (
+    <CollegeLogo college={{ slug: team.collegeSlug, nameEn: team.name }} />
+  ) : team.logoSrc ? (
+    <img src={team.logoSrc} alt={team.logoAlt ?? ''} />
+  ) : null;
 }
 
 export type MatchCardStatus = 'live' | 'upcoming' | 'completed' | 'postponed' | 'cancelled';

@@ -368,7 +368,6 @@ export function Footer() {
             {t(item.label)}
           </Link>
         ))}
-        {import.meta.env.DEV && <Link to="/dev/design-system">{t('footer.designSystem')}</Link>}
       </nav>
     </footer>
   );

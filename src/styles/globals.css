@@ -2664,6 +2664,413 @@ button:not(:disabled),
   }
 }
 
+/* Public college profile: one photographic editorial composition, not a stacked card treatment. */
+.college-profile {
+  --college-accent: var(--color-blue);
+  overflow: clip;
+}
+.college-profile__hero {
+  position: relative;
+  min-height: clamp(620px, 72vh, 820px);
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(112px, 12vw, 168px) max(24px, calc((100vw - 1240px) / 2)) clamp(40px, 5vw, 72px);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--college-accent), var(--color-navy) 58%);
+  color: var(--color-slate-white);
+}
+.college-profile__hero-image,
+.college-profile__scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.college-profile__hero-image {
+  z-index: -3;
+  object-fit: cover;
+  object-position: center;
+}
+.college-profile__scrim {
+  z-index: -2;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15, 23, 42, 0.94) 0%,
+      rgba(15, 23, 42, 0.68) 42%,
+      rgba(15, 23, 42, 0.16) 74%
+    ),
+    linear-gradient(0deg, rgba(15, 23, 42, 0.9) 0%, transparent 48%),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--college-accent) 35%, transparent),
+      transparent 52%
+    );
+}
+.college-profile__hero--fallback .college-profile__scrim {
+  opacity: 0.7;
+}
+.college-profile__hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: min(72vw, 900px);
+}
+.college-profile__kicker {
+  margin: 0 0 10px;
+  color: var(--color-pale-gold);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.college-profile h1 {
+  display: grid;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.74;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.college-profile h1 span:first-child {
+  font-size: clamp(4.5rem, 11vw, 10rem);
+}
+.college-profile h1 span:last-child {
+  margin-top: 0.16em;
+  font-family: var(--font-body);
+  font-size: clamp(2.25rem, 5vw, 5rem);
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  text-transform: none;
+}
+.college-profile__hero-action {
+  position: absolute;
+  z-index: 1;
+  right: max(24px, calc((100vw - 1240px) / 2));
+  bottom: clamp(40px, 5vw, 72px);
+  display: grid;
+  justify-items: end;
+  gap: 18px;
+}
+.college-profile__hero-action .emblem {
+  width: clamp(74px, 8vw, 120px);
+  height: clamp(74px, 8vw, 120px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transform: none;
+}
+.college-profile__website {
+  --button-border: rgba(241, 245, 249, 0.85);
+  --button-text: var(--color-slate-white);
+  min-width: 178px;
+  background: rgba(15, 23, 42, 0.36);
+}
+.college-profile__website svg {
+  width: 18px;
+  height: 18px;
+}
+.college-profile__content {
+  min-height: auto;
+  padding-top: 0;
+}
+.college-profile__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(28px, 4vw, 52px);
+  border-block: 1px solid #cbd5e1;
+}
+.college-profile__stats > div {
+  min-width: 0;
+  padding: 22px clamp(14px, 2vw, 28px);
+}
+.college-profile__stats > div + div {
+  border-left: 1px solid #cbd5e1;
+}
+.college-profile__stats strong,
+.college-profile__stats span {
+  display: block;
+}
+.college-profile__stats strong {
+  font-family: var(--font-score);
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 700;
+  line-height: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+.college-profile__stats span {
+  margin-top: 10px;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.college-profile__section {
+  padding-top: clamp(40px, 5vw, 64px);
+}
+.college-profile__section .section-heading {
+  margin-bottom: 22px;
+}
+.college-profile__section .section-heading h1 {
+  font-size: clamp(2.25rem, 4vw, 3.6rem);
+}
+.college-profile__section .state {
+  min-height: 150px;
+  padding: 28px;
+  align-items: flex-start;
+}
+.college-profile__section--tint {
+  padding: clamp(32px, 4vw, 52px);
+  margin: clamp(40px, 5vw, 64px) calc((100% - 100vw) / 2) 0;
+  background: linear-gradient(
+    104deg,
+    #e8f0fd,
+    #f8fafc 58%,
+    color-mix(in srgb, var(--college-accent) 9%, #f8fafc)
+  );
+}
+.college-profile__section--tint + .college-profile__section {
+  padding-top: clamp(40px, 5vw, 64px);
+}
+.college-profile__section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.college-profile__section-heading .section-heading {
+  margin-bottom: 22px;
+}
+.college-profile__view-all {
+  min-height: 44px;
+  padding: 10px 0;
+  color: #1d4ed8;
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.college-profile__view-all:hover {
+  color: var(--color-navy);
+}
+.college-profile__history {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #cbd5e1;
+  list-style: none;
+}
+.college-profile__history-columns,
+.college-profile__history li {
+  display: grid;
+  grid-template-columns:
+    minmax(94px, 0.65fr) minmax(150px, 1.6fr) minmax(88px, 0.7fr) minmax(96px, 0.7fr)
+    minmax(70px, 0.55fr);
+  column-gap: 20px;
+}
+.college-profile__history-columns {
+  padding: 10px 0;
+  border-bottom: 1px solid #cbd5e1;
+  color: #64748b;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.college-profile__history-columns span:last-child {
+  text-align: right;
+}
+.college-profile__history li {
+  align-items: center;
+  min-height: 100px;
+  border-bottom: 1px solid #cbd5e1;
+}
+.college-profile__history li:hover {
+  background: color-mix(in srgb, var(--college-accent) 6%, transparent);
+}
+.college-profile__history time,
+.college-profile__highlights time {
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.college-profile__history strong {
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+}
+.college-profile__history-sport {
+  color: #475569;
+  font-size: 0.85rem;
+}
+.college-profile__history-placement {
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.college-profile__history--champion .college-profile__history-placement {
+  color: #a16207;
+}
+.college-profile__history b {
+  justify-self: end;
+  max-width: 15ch;
+  color: #334155;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.college-profile__history b.college-profile__result--score {
+  color: var(--color-navy);
+  font-family: var(--font-score);
+  font-size: 2rem;
+  line-height: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+.college-profile__matches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 380px));
+  gap: 20px;
+  justify-content: start;
+}
+.college-profile__matches .match-card {
+  min-width: 0;
+  height: 100%;
+}
+.college-profile__highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.college-profile__highlights article {
+  position: relative;
+  min-height: 250px;
+  overflow: hidden;
+  background: var(--color-navy);
+  color: var(--color-slate-white);
+}
+.college-profile__highlights > a {
+  color: inherit;
+}
+.college-profile__highlights img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.82;
+  transition: transform var(--motion-ui) var(--ease-out);
+}
+.college-profile__highlights article:hover img {
+  transform: scale(1.035);
+}
+.college-profile__highlights article::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(15, 23, 42, 0.92), transparent 68%);
+  content: '';
+}
+.college-profile__highlights article > div {
+  position: absolute;
+  z-index: 1;
+  right: 24px;
+  bottom: 22px;
+  left: 24px;
+}
+.college-profile__highlights time {
+  color: #cbd5e1;
+}
+.college-profile__highlights h3 {
+  max-width: 20ch;
+  margin: 5px 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  line-height: 1;
+}
+@media (max-width: 720px) {
+  .college-profile__hero {
+    min-height: 68svh;
+    align-items: flex-end;
+    padding: 104px 20px 32px;
+  }
+  .college-profile__scrim {
+    background:
+      linear-gradient(90deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.28)),
+      linear-gradient(0deg, rgba(15, 23, 42, 0.94), transparent 60%);
+  }
+  .college-profile__hero-content {
+    max-width: calc(100% - 92px);
+  }
+  .college-profile h1 span:first-child {
+    font-size: clamp(3.8rem, 18vw, 6rem);
+  }
+  .college-profile h1 span:last-child {
+    font-size: clamp(2rem, 11vw, 3.5rem);
+  }
+  .college-profile__hero-action {
+    right: 20px;
+    bottom: 32px;
+    gap: 10px;
+  }
+  .college-profile__hero-action .emblem {
+    width: 58px;
+    height: 58px;
+  }
+  .college-profile__website {
+    min-width: 0;
+    padding-inline: 14px;
+    font-size: 0.78rem;
+  }
+  .college-profile__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .college-profile__stats > div:nth-child(3) {
+    border-left: 0;
+    border-top: 1px solid #cbd5e1;
+  }
+  .college-profile__stats > div:nth-child(4) {
+    border-top: 1px solid #cbd5e1;
+  }
+  .college-profile__section--tint {
+    padding: 32px 16px;
+  }
+  .college-profile__section-heading {
+    gap: 12px;
+  }
+  .college-profile__history-columns {
+    display: none;
+  }
+  .college-profile__history li {
+    grid-template-columns: minmax(0, 1fr) minmax(82px, 0.75fr);
+    gap: 8px 16px;
+    padding: 18px 0;
+  }
+  .college-profile__history time,
+  .college-profile__history strong,
+  .college-profile__history-sport,
+  .college-profile__history-placement {
+    grid-column: 1;
+  }
+  .college-profile__history b {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+  .college-profile__matches,
+  .college-profile__highlights {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .college-profile__highlights img,
+  .college-profile__highlights article:hover img {
+    transform: none;
+  }
+}
+
 /* Locale-aware typography: keep Latin brand and score roles stable while Chinese copy
  * receives its own display scale, upright weight, leading, tracking, and line breaking. */
 :root {
@@ -10032,7 +10439,8 @@ html[lang^='zh'] .dashboard-college-card__action {
 /* Side events lean out and brighten under the pointer; the front event lifts. */
 .highlight-ring__slide[data-position='right']:hover {
   opacity: 0.95;
-  transform: translateX(calc(var(--ring-side-shift) + 3%)) scale(calc(var(--ring-side-scale) + 0.03));
+  transform: translateX(calc(var(--ring-side-shift) + 3%))
+    scale(calc(var(--ring-side-scale) + 0.03));
 }
 .highlight-ring__slide[data-position='left']:hover {
   opacity: 0.95;
@@ -10600,8 +11008,7 @@ html[lang^='zh'] .dashboard-college-card__action {
   isolation: isolate;
   background:
     linear-gradient(118deg, rgb(37 99 235 / 0.34), transparent 42%),
-    linear-gradient(300deg, rgb(245 158 11 / 0.15), transparent 46%),
-    #071226;
+    linear-gradient(300deg, rgb(245 158 11 / 0.15), transparent 46%), #071226;
 }
 .broadcast-viewer__media::before,
 .broadcast-match-card::before {
@@ -10619,14 +11026,12 @@ html[lang^='zh'] .dashboard-college-card__action {
 .broadcast-viewer__media[data-status='live'] {
   background:
     linear-gradient(118deg, rgb(185 28 28 / 0.48), transparent 44%),
-    linear-gradient(300deg, rgb(37 99 235 / 0.32), transparent 48%),
-    #080f20;
+    linear-gradient(300deg, rgb(37 99 235 / 0.32), transparent 48%), #080f20;
 }
 .broadcast-viewer__media[data-status='completed'] {
   background:
     linear-gradient(118deg, rgb(21 128 61 / 0.32), transparent 44%),
-    linear-gradient(300deg, rgb(245 158 11 / 0.22), transparent 48%),
-    #081421;
+    linear-gradient(300deg, rgb(245 158 11 / 0.22), transparent 48%), #081421;
 }
 .broadcast-viewer__media .status-badge {
   z-index: 1;
@@ -10708,9 +11113,7 @@ html[lang^='zh'] .dashboard-college-card__action {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  background:
-    linear-gradient(135deg, rgb(37 99 235 / 0.34), transparent 62%),
-    #0f1d38;
+  background: linear-gradient(135deg, rgb(37 99 235 / 0.34), transparent 62%), #0f1d38;
 }
 .broadcast-queue-match__thumb {
   height: 60px;
@@ -10725,8 +11128,13 @@ html[lang^='zh'] .dashboard-college-card__action {
   scrollbar-width: thin;
   scrollbar-color: var(--dashboard-border, #94a3b8) transparent;
 }
-.live-matches__queue::-webkit-scrollbar { width: 6px; }
-.live-matches__queue::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--dashboard-border, #94a3b8); }
+.live-matches__queue::-webkit-scrollbar {
+  width: 6px;
+}
+.live-matches__queue::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--dashboard-border, #94a3b8);
+}
 .live-matches__rail-section {
   display: grid;
   gap: 4px;
@@ -10745,20 +11153,76 @@ html[lang^='zh'] .dashboard-college-card__action {
   border-radius: 8px;
   background: transparent;
 }
-.broadcast-queue-match__thumb { width: 100%; height: auto; min-height: 56px; padding: 7px; border-radius: 6px; }
-.broadcast-queue-match__thumb .emblem { width: 25px; height: 25px; padding: 0; border: 0; border-radius: 0; background: transparent; filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.35)); }
-.broadcast-queue-match__thumb b { font-size: 1rem; }
-.broadcast-queue-match__copy strong { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.broadcast-queue-match__copy { gap: 2px; }
-.broadcast-queue-match__copy strong { font-size: 0.82rem; line-height: 1.15; }
-.broadcast-queue-match__copy small { font-size: 0.7rem; }
-.broadcast-queue-match__copy .status-badge { padding: 2px 6px; font-size: 0.58rem; }
-.broadcast-viewer__media .status-badge { min-width: 64px; padding: 6px 12px; border-radius: 5px; line-height: 1; }
-.broadcast-viewer__media .status-badge::before { margin-right: 6px; }
-.live-matches__expand { min-height: 32px; padding: 2px 6px; color: var(--dashboard-muted, #475569); font-size: 0.75rem; font-weight: 600; }
-.live-matches__expand-icon { width: 14px; height: 14px; transition: transform var(--motion-micro); }
-.live-matches__expand-icon--up { transform: rotate(180deg); }
-@media (max-width: 1000px) { .live-matches__queue { max-height: none; overflow: visible; } }
+.broadcast-queue-match__thumb {
+  width: 100%;
+  height: auto;
+  min-height: 56px;
+  padding: 7px;
+  border-radius: 6px;
+}
+.broadcast-queue-match__thumb .emblem {
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.35));
+}
+.broadcast-queue-match__thumb b {
+  font-size: 1rem;
+}
+.broadcast-queue-match__copy strong {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.broadcast-queue-match__copy {
+  gap: 2px;
+}
+.broadcast-queue-match__copy strong {
+  font-size: 0.82rem;
+  line-height: 1.15;
+}
+.broadcast-queue-match__copy small {
+  font-size: 0.7rem;
+}
+.broadcast-queue-match__copy .status-badge {
+  padding: 2px 6px;
+  font-size: 0.58rem;
+}
+.broadcast-viewer__media .status-badge {
+  min-width: 64px;
+  padding: 6px 12px;
+  border-radius: 5px;
+  line-height: 1;
+}
+.broadcast-viewer__media .status-badge::before {
+  margin-right: 6px;
+}
+.live-matches__expand {
+  min-height: 32px;
+  padding: 2px 6px;
+  color: var(--dashboard-muted, #475569);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.live-matches__expand-icon {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--motion-micro);
+}
+.live-matches__expand-icon--up {
+  transform: rotate(180deg);
+}
+@media (max-width: 1000px) {
+  .live-matches__queue {
+    max-height: none;
+    overflow: visible;
+  }
+}
 .broadcast-queue-match__thumb .emblem {
   justify-self: center;
   width: 27px;
@@ -10984,8 +11448,7 @@ html[lang^='zh'] .dashboard-college-card__action {
   padding: 22px 14px 36px;
   background:
     linear-gradient(125deg, rgb(37 99 235 / 0.42), transparent 56%),
-    linear-gradient(310deg, rgb(245 158 11 / 0.16), transparent 54%),
-    #0f1d38;
+    linear-gradient(310deg, rgb(245 158 11 / 0.16), transparent 54%), #0f1d38;
 }
 .broadcast-match-card__graphic .emblem {
   width: 54px;
@@ -11060,8 +11523,7 @@ html[lang^='zh'] .dashboard-college-card__action {
   border-radius: 12px;
   background:
     linear-gradient(120deg, rgb(37 99 235 / 0.26), transparent 44%),
-    linear-gradient(300deg, rgb(245 158 11 / 0.14), transparent 48%),
-    var(--color-navy);
+    linear-gradient(300deg, rgb(245 158 11 / 0.14), transparent 48%), var(--color-navy);
 }
 .broadcast-team {
   display: grid;
@@ -11100,9 +11562,17 @@ html[lang^='zh'] .dashboard-college-card__action {
   font-size: 0.8rem;
 }
 @media (max-width: 520px) {
-  .broadcast-viewer__teams { gap: 10px; padding: 10px; }
-  .broadcast-team .emblem { width: 48px; height: 48px; }
-  .broadcast-viewer__teams > b { font-size: 1.6rem; }
+  .broadcast-viewer__teams {
+    gap: 10px;
+    padding: 10px;
+  }
+  .broadcast-team .emblem {
+    width: 48px;
+    height: 48px;
+  }
+  .broadcast-viewer__teams > b {
+    font-size: 1.6rem;
+  }
 }
 .broadcast-viewer__body {
   padding: 14px 0 0;
@@ -11145,7 +11615,9 @@ html[lang^='zh'] .dashboard-college-card__action {
   aspect-ratio: 16 / 9;
 }
 @media (max-width: 1000px) {
-  .live-matches__stage { grid-template-columns: 1fr; }
+  .live-matches__stage {
+    grid-template-columns: 1fr;
+  }
 }
 @media (max-width: 720px) {
   .broadcast-viewer__media {
@@ -11209,5 +11681,116 @@ html[lang^='zh'] .dashboard-college-card__action {
   .highlight-tile:hover img,
   .highlight-tile:focus-visible img {
     transform: none;
+  }
+}
+
+.arena-upcoming--broadcast {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-navy);
+  min-height: 240px;
+}
+.arena-upcoming--broadcast .arena-upcoming__video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.arena-upcoming--broadcast .arena-upcoming__gradient {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgb(4 17 35 / 0.9) 0%,
+    rgb(4 17 35 / 0.75) 42%,
+    rgb(4 17 35 / 0.17) 72%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+.arena-upcoming--broadcast .arena-upcoming__content {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 9px;
+  min-height: 0;
+  padding: 16px 24px;
+  background: transparent;
+}
+.arena-upcoming--broadcast .status-badge {
+  display: inline-flex;
+  width: fit-content;
+  align-self: flex-start;
+  flex: 0 0 auto;
+}
+.arena-upcoming--broadcast .dashboard-featured-match {
+  width: min(66%, 410px);
+  max-width: none;
+  gap: 5px;
+}
+.arena-upcoming--broadcast .dashboard-featured-match__sport strong {
+  font-size: 17px;
+}
+.arena-upcoming--broadcast .dashboard-featured-match__teams {
+  grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
+  gap: 4px;
+}
+.arena-upcoming--broadcast .dashboard-featured-match__score {
+  grid-column: 2;
+  grid-row: 1;
+}
+.arena-upcoming--broadcast .dashboard-featured-match__team {
+  grid-row: 1;
+  grid-template-rows: 70px auto;
+  gap: 3px;
+}
+.arena-upcoming--broadcast .dashboard-featured-match__logo {
+  display: block;
+  width: 70px;
+  height: 70px;
+  max-width: 100%;
+  margin-inline: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.65));
+}
+.arena-upcoming--broadcast .dashboard-featured-match__score {
+  font-size: 42px;
+}
+.arena-upcoming--broadcast .dashboard-featured-match__team strong {
+  font-size: clamp(14px, 1.3vw, 18px);
+}
+.arena-upcoming--broadcast .arena-upcoming__actions {
+  margin-top: auto;
+}
+.arena-upcoming--broadcast .arena-upcoming__schedule {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: 4px;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 640px) {
+  .arena-upcoming--broadcast .arena-upcoming__gradient {
+    background: linear-gradient(90deg, rgb(4 17 35 / 0.94), rgb(4 17 35 / 0.68) 65%, rgb(4 17 35 / 0.16));
+  }
+  .arena-upcoming--broadcast .arena-upcoming__content {
+    padding: 15px 16px;
+  }
+  .arena-upcoming--broadcast .dashboard-featured-match {
+    width: min(78%, 380px);
   }
 }
