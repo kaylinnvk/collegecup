@@ -2825,14 +2825,25 @@ button:not(:disabled),
   align-items: flex-start;
 }
 .college-profile__section--tint {
-  padding: clamp(32px, 4vw, 52px);
-  margin: clamp(40px, 5vw, 64px) calc((100% - 100vw) / 2) 0;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(32px, 4vw, 52px) 0;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.college-profile__section--tint::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  left: 50%;
+  width: 100vw;
   background: linear-gradient(
     104deg,
     #e8f0fd,
     #f8fafc 58%,
     color-mix(in srgb, var(--college-accent) 9%, #f8fafc)
   );
+  content: '';
+  transform: translateX(-50%);
 }
 .college-profile__section--tint + .college-profile__section {
   padding-top: clamp(40px, 5vw, 64px);
@@ -2937,6 +2948,12 @@ button:not(:disabled),
   gap: 20px;
   justify-content: start;
 }
+.college-profile__matches:has(.match-card:only-child) {
+  grid-template-columns: minmax(0, 380px);
+}
+.college-profile__section--tint:has(.match-card:only-child) {
+  padding-block: clamp(28px, 3vw, 40px);
+}
 .college-profile__matches .match-card {
   min-width: 0;
   height: 100%;
@@ -3036,7 +3053,7 @@ button:not(:disabled),
     border-top: 1px solid #cbd5e1;
   }
   .college-profile__section--tint {
-    padding: 32px 16px;
+    padding-inline: 0;
   }
   .college-profile__section-heading {
     gap: 12px;
