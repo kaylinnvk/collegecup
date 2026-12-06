@@ -18,6 +18,7 @@
     "explore": "探索活动",
     "retry": "重试",
     "signIn": "登录",
+    "rankings": "查看排名",
     "register": "加入书院杯"
   },
   "roles": { "student": "学生", "organizer": "组织者", "administrator": "管理员" },
