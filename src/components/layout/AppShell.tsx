@@ -38,7 +38,9 @@ export function AppShell() {
   const isSignedIn = Boolean(session.data);
   const isCampaign = location.pathname === '/';
   const isDesignSystem = location.pathname === '/dev/design-system';
-  const isStudentDashboard = location.pathname === '/home';
+  // The dashboard and its subpages bring their own navigation.
+  const isStudentDashboard =
+    location.pathname === '/home' || location.pathname.startsWith('/home/');
   const showAccountLink = !session.isPending && !accountRoutes.includes(location.pathname);
   const accountLink = {
     to: isSignedIn ? '/home' : '/login',

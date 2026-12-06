@@ -12,6 +12,7 @@
     "dashboard": "Dashboard"
   },
   "actions": {
+    "rankings": "View rankings",
     "close": "Close",
     "menu": "Open menu",
     "explore": "Explore events",

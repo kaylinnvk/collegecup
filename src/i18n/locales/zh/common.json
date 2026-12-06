@@ -12,6 +12,7 @@
     "dashboard": "我的主页"
   },
   "actions": {
+    "rankings": "查看排名",
     "close": "关闭",
     "menu": "打开菜单",
     "explore": "探索活动",
