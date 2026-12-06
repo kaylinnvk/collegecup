@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
@@ -131,15 +131,14 @@ export function AccountHomePage() {
 
 export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
   const { t, i18n } = useTranslation('student');
-  const { profile } = useAccount();
+  const { profile, college, collegeDirectory } = useAccount();
   const user = profile.data;
   const queryClient = useQueryClient();
-  const [requestedCollege, setRequestedCollege] = useState('');
-  const colleges = useQuery({
-    queryKey: ['colleges', 'directory'],
-    queryFn: repositories.profile.listColleges,
-    refetchOnMount: 'always',
-  });
+  const [requestedCollege, setRequestedCollege] = useState<{
+    profileId: string;
+    version: number;
+    collegeId: string;
+  } | null>(null);
   const accept = async (updated: UserProfile) => {
     if (queryClient.getQueryData<SessionInfo | null>(sessionKey)?.userId !== updated.id) return;
     const key = ['profile', updated.id];
@@ -156,15 +155,25 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
   if (!user) return null;
 
   const nameOf = (collegeId: string | null) => {
-    const college = colleges.data?.find(({ id }) => id === collegeId);
-    return college && (i18n.resolvedLanguage?.startsWith('zh') ? college.nameZh : college.nameEn);
+    const resolvedCollege =
+      college?.id === collegeId
+        ? college
+        : collegeDirectory.data?.find(({ id }) => id === collegeId);
+    return (
+      resolvedCollege &&
+      (i18n.resolvedLanguage?.startsWith('zh') ? resolvedCollege.nameZh : resolvedCollege.nameEn)
+    );
   };
   const baseInput = () => ({
     id: user.id,
     expectedVersion: user.version,
     requestId: crypto.randomUUID(),
   });
-  const selectable = colleges.data?.filter(({ id }) => id !== user.collegeId) ?? [];
+  const selectable = collegeDirectory.data ?? [];
+  const selectedCollege =
+    requestedCollege?.profileId === user.id && requestedCollege.version === user.version
+      ? requestedCollege.collegeId
+      : (user.collegeId ?? '');
   const busy = update.isPending || request.isPending;
   return (
     <PageContainer>
@@ -206,27 +215,33 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
           ) : (
             <p>{t('account.unaffiliated')}</p>
           )}
-          {colleges.isPending && <Spinner label={t('account.loading')} />}
-          {colleges.isError && (
+          {collegeDirectory.isPending && <Spinner label={t('account.loading')} />}
+          {collegeDirectory.isError && (
             <ErrorState
               title={t('account.errors.INTERNAL_ERROR')}
               description=""
-              action={<Button onClick={() => void colleges.refetch()}>{t('account.retry')}</Button>}
+              action={
+                <Button onClick={() => void collegeDirectory.refetch()}>
+                  {t('account.retry')}
+                </Button>
+              }
             />
           )}
-          {colleges.data && selectable.length > 0 && (
+          {collegeDirectory.data && selectable.length > 0 && (
             <form
               className="grid gap-4"
               onSubmit={(event) => {
                 event.preventDefault();
-                request.mutate({ ...baseInput(), collegeId: requestedCollege });
+                request.mutate({ ...baseInput(), collegeId: selectedCollege });
               }}
             >
               <Select
                 label={t('account.chooseCollege')}
                 placeholder={t('account.chooseCollege')}
-                value={requestedCollege}
-                onValueChange={setRequestedCollege}
+                value={selectedCollege}
+                onValueChange={(collegeId) =>
+                  setRequestedCollege({ profileId: user.id, version: user.version, collegeId })
+                }
                 options={selectable.map(({ id }) => ({ value: id, label: nameOf(id) ?? id }))}
                 disabled={busy}
               />
@@ -234,13 +249,17 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
               <Button
                 type="submit"
                 loading={request.isPending}
-                disabled={busy || !selectable.some(({ id }) => id === requestedCollege)}
+                disabled={
+                  busy ||
+                  selectedCollege === user.collegeId ||
+                  !selectable.some(({ id }) => id === selectedCollege)
+                }
               >
                 {t('account.confirmCollege')}
               </Button>
             </form>
           )}
-          {colleges.data && selectable.length === 0 && (
+          {collegeDirectory.data && selectable.length === 0 && (
             <p className="account-profile__directory-empty" role="status">
               {t('account.noColleges')}
             </p>

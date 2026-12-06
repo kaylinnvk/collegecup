@@ -297,14 +297,8 @@ type DashboardData = {
 /** Reads the shared sports contracts; it does not infer standings from match scores. */
 export function HomePage() {
   const { t, i18n } = useTranslation(['student', 'common']);
-  const { profile } = useAccount();
-  const collegeDirectory = useQuery({
-    queryKey: ['colleges', 'directory'],
-    queryFn: repositories.profile.listColleges,
-    refetchOnMount: 'always',
-  });
+  const { profile, college, collegeDirectory } = useAccount();
   const profileCollegeId = profile.data?.collegeId ?? null;
-  const college = collegeDirectory.data?.find(({ id }) => id === profileCollegeId);
   const [theme, setTheme] = useState<'light' | 'dark'>(() =>
     localStorage.getItem('college-cup-dashboard-theme') === 'dark' ? 'dark' : 'light',
   );

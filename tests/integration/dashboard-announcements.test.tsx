@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { COLLEGES } from '@/constants/product';
+import { PublicLayout } from '@/components/layout/PublicLayout';
 import { repositories } from '@/data/adapters';
 import {
   DashboardAnnouncementsPage,
@@ -30,6 +31,21 @@ function renderDashboard(path: '/home' | '/home/standings' | '/home/announcement
             },
           ],
           { initialEntries: [path] },
+        )}
+      />
+    </QueryClientProvider>,
+  );
+}
+
+function renderPublicLayout() {
+  return render(
+    <QueryClientProvider
+      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+    >
+      <RouterProvider
+        router={createMemoryRouter(
+          [{ path: '/', element: <PublicLayout />, children: [{ index: true, element: <div /> }] }],
+          { initialEntries: ['/'] },
         )}
       />
     </QueryClientProvider>,
@@ -123,6 +139,19 @@ describe('dashboard standings', () => {
   }, 15000);
 });
 
+describe('public account identity', () => {
+  it('uses the profile-resolved college for the navbar avatar and dropdown', async () => {
+    await mockProfileWithMismatchedShawIds();
+    renderPublicLayout();
+
+    const trigger = await screen.findByRole('button', { name: 'Profile' });
+    await waitFor(() => expect(trigger.querySelector('.profile-avatar img')).toBeInTheDocument());
+    fireEvent.click(trigger);
+
+    expect(await screen.findByText('College affiliation · Shaw')).toBeInTheDocument();
+  }, 15000);
+});
+
 describe('dashboard announcements', () => {
   it('lists university and own-college notices, newest first', async () => {
     renderDashboard('/home/announcements');
@@ -140,6 +169,28 @@ describe('dashboard announcements', () => {
 });
 
 describe('profile affiliation', () => {
+  it('preselects the currently verified college in the profile dropdown', async () => {
+    await mockProfileWithMismatchedShawIds();
+
+    render(
+      <QueryClientProvider
+        client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+      >
+        <RouterProvider
+          router={createMemoryRouter([{ path: '/profile', element: <ProfilePage onboarding /> }], {
+            initialEntries: ['/profile'],
+          })}
+        />
+      </QueryClientProvider>,
+    );
+
+    expect(await screen.findByText('Verified college · Shaw')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Choose a college' })).toHaveTextContent(
+      'Shaw',
+    );
+    expect(screen.getByRole('button', { name: 'Confirm college' })).toBeDisabled();
+  }, 15000);
+
   it('persists a college selection through the profile repository and refreshes the profile query', async () => {
     const profile = await repositories.profile.getProfile();
     const shaw = COLLEGES.find(({ slug }) => slug === 'shaw');

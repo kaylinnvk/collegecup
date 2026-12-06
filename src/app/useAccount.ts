@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { repositories } from '@/data/adapters';
+import type { College } from '@/types/domain';
 
 export const sessionKey = ['auth', 'session'] as const;
 
@@ -14,6 +15,15 @@ export function useAccount() {
     enabled: Boolean(userId),
     refetchOnWindowFocus: 'always',
   });
+  const collegeDirectory = useQuery({
+    queryKey: ['colleges', 'directory'],
+    queryFn: repositories.profile.listColleges,
+    enabled: Boolean(userId),
+    refetchOnMount: 'always',
+  });
+  const college: College | undefined = collegeDirectory.data?.find(
+    ({ id }) => id === profile.data?.collegeId,
+  );
   const role = profile.data?.role;
   useEffect(() => {
     if (userId && role && role !== 'administrator') {
@@ -22,5 +32,5 @@ export function useAccount() {
       queryClient.removeQueries(adminQueries);
     }
   }, [queryClient, role, userId]);
-  return { session, profile };
+  return { session, profile, college, collegeDirectory };
 }

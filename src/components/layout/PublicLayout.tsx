@@ -1,22 +1,13 @@
-import {
-  ArrowRight,
-  ChevronDown,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  UserRound,
-  X,
-} from 'lucide-react';
+import { ArrowRight, ChevronDown, LayoutDashboard, LogOut, Menu, UserRound, X } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { sessionKey } from '@/app/useAccount';
+import { useMutation } from '@tanstack/react-query';
+import { useAccount } from '@/app/useAccount';
 import { Button } from '@/components/ui';
 import { repositories } from '@/data/adapters';
-import { COLLEGES } from '@/constants/product';
 import { ProfileAvatar } from '@/components/shared/ProfileAvatar';
-import type { UserProfile } from '@/types/domain';
+import type { College, UserProfile } from '@/types/domain';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 const publicNavigation = [
@@ -58,6 +49,7 @@ const accountRoutes = ['/login', '/register'];
 /** Persistent shell for public routes. Dashboard routes use their own layout. */
 export function PublicLayout() {
   const { t } = useTranslation('common');
+  const { session, profile, college } = useAccount();
   const [open, setOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
@@ -69,13 +61,7 @@ export function PublicLayout() {
   const linkRefs = useRef(new Map<string, HTMLAnchorElement>());
   const location = useLocation();
   const navigate = useNavigate();
-  const session = useQuery({ queryKey: sessionKey, queryFn: repositories.auth.getSession });
   const isSignedIn = Boolean(session.data);
-  const profile = useQuery({
-    queryKey: ['profile', session.data?.userId],
-    queryFn: repositories.profile.getProfile,
-    enabled: isSignedIn,
-  });
   const signOut = useMutation({
     mutationFn: repositories.auth.signOut,
     onSuccess: () => void navigate('/', { replace: true }),
@@ -88,8 +74,6 @@ export function PublicLayout() {
     to: isSignedIn ? '/home' : '/login',
     label: t(isSignedIn ? 'nav.dashboard' : 'actions.signIn'),
   };
-  const college = COLLEGES.find((item) => item.id === profile.data?.collegeId);
-
   useEffect(() => {
     if (!isLanding) return;
     const updateNavbar = () =>
@@ -281,7 +265,7 @@ function PublicProfileMenu({
   onSignOut,
   signingOut,
 }: {
-  college: (typeof COLLEGES)[number] | undefined;
+  college: College | undefined;
   profile?: UserProfile;
   open: boolean;
   menuRef: React.RefObject<HTMLDivElement | null>;
