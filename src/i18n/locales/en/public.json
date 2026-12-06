@@ -3,7 +3,6 @@
     "competitions": "Competitions",
     "liveNow": "Live now",
     "upcomingFixtures": "Upcoming fixtures",
-    "highlights": "Highlights",
     "timeFilter": "Filter by time",
     "sportFilter": "Sport",
     "allSports": "All sports",
@@ -54,15 +53,29 @@
   "highlights": {
     "title": "Highlights",
     "all": "All",
-    "filterLabel": "Filter photos by sport",
+    "filterLabel": "Filter events by sport",
     "viewAll": "View all highlights",
-    "open": "View {{sport}} photo",
+    "open": "View {{title}} photo",
     "previous": "Previous photo",
     "next": "Next photo",
     "position": "{{current}} of {{total}}",
     "credit": "Photo: {{name}}",
-    "empty": "No photos for this sport yet.",
-    "close": "Close photo"
+    "empty": "No events for this sport yet.",
+    "close": "Close photo",
+    "photosLabel": "{{title}} photos",
+    "winners": "Winners",
+    "place": {
+      "champion": "Champion",
+      "runnerUp": "Runner-up",
+      "third": "Third place"
+    },
+    "division": {
+      "men": "Men's",
+      "women": "Women's"
+    },
+    "recentLabel": "Recent events",
+    "previousEvent": "Previous event: {{title}}",
+    "nextEvent": "Next event: {{title}}"
   },
   "sports": {
     "basketball": "Basketball",
@@ -89,5 +102,43 @@
     "soccer-team": "A football team in black kit lines up for a group photo on the pitch.",
     "swimming-stroke": "A swimmer in an orange cap breathes mid-stroke in a pool lane.",
     "tennis-handshake": "Players shake hands at the net on an outdoor tennis court."
+  },
+  "highlightEvents": {
+    "basketball-league-2026": {
+      "title": "2026 College Basketball League",
+      "description": "Eight men’s and six women’s college teams worked through a month of group games before the semi-finals, third-place games and finals in the University Gymnasium."
+    },
+    "illumi-run-2026": {
+      "title": "2026 Illumi Run",
+      "description": "A night run around campus with glow sticks, music along the route and a finish under the lit arch."
+    },
+    "football-cup-2026": {
+      "title": "2026 College Football Cup",
+      "description": "Three weekends on the main pitch, from round-robin groups to a final settled in the last ten minutes."
+    },
+    "swimming-gala-2026": {
+      "title": "2026 Swimming Gala",
+      "description": "Freestyle and breaststroke heats through the evening, closed out by the college relays."
+    },
+    "color-run-2026": {
+      "title": "2026 Color Run",
+      "description": "A 5 km fun run through colour stations and foam zones, ending at an inflatable pool."
+    },
+    "badminton-2025": {
+      "title": "2025 Sports Festival Badminton",
+      "description": "Two days of singles and doubles at the Sports Festival, played in front of packed sidelines."
+    },
+    "tennis-open-2025": {
+      "title": "2025 College Tennis Open",
+      "description": "Singles matches on the outdoor courts, each one finished with a handshake at the net."
+    },
+    "table-tennis-2025": {
+      "title": "2025 Table Tennis Championship",
+      "description": "College teams met in best-of-five ties of singles and doubles."
+    },
+    "billiards-2025": {
+      "title": "2025 Billiards Invitational",
+      "description": "A one-evening eight-ball knockout between college representatives."
+    }
   }
 }

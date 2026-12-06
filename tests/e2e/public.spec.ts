@@ -77,15 +77,10 @@ test('guest on a phone browses events, a competition and a match, then a photo',
   await expect(page.getByRole('heading', { level: 1 })).toContainText('versus');
 
   await page.goto('/highlights');
-  await page
-    .getByRole('button', { name: /^View .* photo$/ })
-    .first()
-    .click();
-  const dialog = page.getByRole('dialog');
-  await expect(dialog.getByRole('img')).toBeVisible();
-  await dialog.getByRole('button', { name: 'Next photo' }).click();
-  await page.keyboard.press('Escape');
-  await expect(dialog).toHaveCount(0);
+  const event = page.getByRole('article').first();
+  await expect(event.getByRole('img')).toBeVisible();
+  await event.getByRole('button', { name: 'Next photo' }).click();
+  await expect(event.getByText('2 of 3')).toBeVisible();
 });
 
 test('photo derivatives stay light enough for the first mobile load', async ({ page }) => {
@@ -98,7 +93,7 @@ test('photo derivatives stay light enough for the first mobile load', async ({ p
     imageBytes.push(length);
   });
   await page.goto('/highlights');
-  await page.locator('.highlight-tile img').first().scrollIntoViewIfNeeded();
+  await page.locator('.highlight-event img').first().scrollIntoViewIfNeeded();
   await page.waitForLoadState('networkidle');
   expect(imageBytes.length).toBeGreaterThan(0);
   for (const bytes of imageBytes) expect(bytes).toBeLessThan(250 * 1024);

@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { repositories } from '@/data/adapters';
 import { EventsPage } from '@/features/events';
@@ -32,7 +32,14 @@ describe('application integration', () => {
       await screen.findByRole('link', { name: 'Dashboard' }, { timeout: 5000 }),
     ).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /sign in/i })).not.toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: /view .* photo/i }).length).toBeGreaterThan(0);
+    expect(screen.queryByRole('link', { name: 'Join the championship' })).not.toBeInTheDocument();
+    expect(screen.queryByText(/college-personalized dashboard/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /rankings/i })).toBeInTheDocument();
+    const recent = screen.getByRole('region', { name: 'Recent events' });
+    expect(within(recent).getAllByRole('heading', { level: 3 })[0]).toHaveTextContent(
+      '2026 College Basketball League',
+    );
+    expect(within(recent).getByRole('button', { name: 'Next event: 2026 Illumi Run' })).toBeInTheDocument();
   }, 15000);
   it('keeps the student overview sections in editorial order', () => {
     renderRoute(<HomePage />);

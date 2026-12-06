@@ -1,6 +1,6 @@
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { sessionKey } from '@/app/useAccount';
@@ -206,6 +206,8 @@ export function AppShell() {
           </Button>
         </header>
       )}
+      {/* New pages open at the top; back and forward restore the previous position. */}
+      <ScrollRestoration />
       <Outlet />
       {!isStudentDashboard && <Footer />}
     </div>
