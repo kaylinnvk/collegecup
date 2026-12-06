@@ -205,6 +205,36 @@
       "mediaUnavailable": "暂无照片",
       "overviewTitle": "概览",
       "arenaTitle": "实时赛场",
+      "liveMatches": {
+        "kicker": "赛事中心",
+        "queue": "接下来",
+        "queueEmpty": "没有其他符合筛选条件的比赛。",
+        "upcoming": "即将开始的比赛",
+        "awaiting": "等待赛果",
+        "completed": "最新赛果",
+        "showAllMatches": "显示全部 {{count}} 场比赛",
+        "showLess": "收起",
+        "simulatedBroadcast": "演示直播",
+        "demoDisclosure": "书院杯展示用演示直播。",
+        "goLive": "回到直播",
+        "streamUnavailable": "这场比赛暂无直播画面。",
+        "empty": "没有符合筛选条件的比赛。",
+        "all": "全部",
+        "filters": {
+          "competition": "赛事",
+          "sport": "运动项目",
+          "college": "书院",
+          "status": "状态"
+        },
+        "status": {
+          "live": "进行中",
+          "scheduled": "即将开始",
+          "awaiting": "等待赛果",
+          "completed": "已结束",
+          "postponed": "已延期",
+          "cancelled": "已取消"
+        }
+      },
       "expandSidebar": "展开侧边栏",
       "collapseSidebar": "收起侧边栏",
       "darkMode": "切换深色模式",

@@ -12,6 +12,7 @@ import {
   CompetitionManagementPage,
   FixtureManagementPage,
   HomePage,
+  LiveMatchesPage,
   ImpactPage,
   LandingPage,
   ProfilePage,
@@ -43,7 +44,7 @@ export const router = createBrowserRouter([
             element: isMockMode ? <HomePage /> : <AccountHomePage />,
             children: [
               { index: true, element: null },
-              { path: 'matches', element: <StudentPlaceholder routeKey="matches" /> },
+              { path: 'matches', element: <LiveMatchesPage /> },
               { path: 'standings', element: <StudentPlaceholder routeKey="standings" /> },
               { path: 'college', element: <StudentPlaceholder routeKey="college" /> },
               { path: 'highlights', element: <StudentPlaceholder routeKey="highlights" /> },

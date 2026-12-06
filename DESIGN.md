@@ -445,6 +445,10 @@ Every visible label must inform or enable an action. Remove unnecessary text rat
 
 Do not add icons by default beside headings, labels, buttons or statistics. Keep meaningful navigation, playback, close and theme controls; use official college crests as identity elements. Badges communicate real states rather than decorate space. Prefer intentional whitespace to filler content.
 
+### Broadcast hub
+
+The authenticated Live & Matches route uses the existing dashboard shell and presents one selected match in a 16:9 media surface beside a compact match queue on desktop; the queue stacks below the player on small screens. Reuse the existing fixture, competition, result, crest, status-badge, and button contracts. Use sport photography only as decorative, correctly associated media when no verified stream or competition thumbnail is available. Do not invent video, replay, scores, viewers, clocks, or telemetry: if the current contracts have no stream or replay URL, display a concise unavailable-stream state and retain a match-details action. Live badges are reserved for actual `live` fixture status. College crests retain their aspect ratio with `object-fit: contain`; never crop them to fill media tiles.
+
 ## 23. Design review and implementation handoff
 
 Before implementing a visual change, inspect the relevant existing design-system primitives and professional references. Do not build a parallel visual language or use the deprecated generated dashboard target. Preserve feature ownership and shared contracts; coordinate shared changes with other developers. Use actual browser screenshots at 100% zoom where tooling permits, in both themes and responsive widths. Check media cropping, contrast, spacing, hierarchy, keyboard behavior, motion and performance. Passing lint or typecheck is not evidence of visual fidelity. Report limitations honestly and update the owning developer's AI collaboration log.

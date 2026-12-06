@@ -211,6 +211,36 @@
       "mediaUnavailable": "Photo unavailable",
       "overviewTitle": "Overview",
       "arenaTitle": "LIVE ARENA",
+      "liveMatches": {
+        "kicker": "Match centre",
+        "queue": "Up next",
+        "queueEmpty": "No other matches match these filters.",
+        "upcoming": "Upcoming matches",
+        "awaiting": "Awaiting results",
+        "completed": "Recent results",
+        "showAllMatches": "Show all {{count}} matches",
+        "showLess": "Show less",
+        "simulatedBroadcast": "Simulated broadcast",
+        "demoDisclosure": "Demonstration stream for the College Cup presentation.",
+        "goLive": "Go Live",
+        "streamUnavailable": "No live video is available for this match.",
+        "empty": "No matches match these filters.",
+        "all": "All",
+        "filters": {
+          "competition": "Competition",
+          "sport": "Sport",
+          "college": "College",
+          "status": "Status"
+        },
+        "status": {
+          "live": "Live",
+          "scheduled": "Upcoming",
+          "awaiting": "Awaiting results",
+          "completed": "Completed",
+          "postponed": "Postponed",
+          "cancelled": "Cancelled"
+        }
+      },
       "expandSidebar": "Expand sidebar",
       "collapseSidebar": "Collapse sidebar",
       "darkMode": "Switch to dark mode",
