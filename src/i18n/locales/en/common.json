@@ -17,6 +17,7 @@
     "explore": "Explore events",
     "retry": "Try again",
     "signIn": "Sign in",
+    "rankings": "View rankings",
     "register": "Join the championship"
   },
   "roles": { "student": "Student", "organizer": "Organizer", "administrator": "Administrator" },
