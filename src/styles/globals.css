@@ -11842,3 +11842,111 @@ html[lang^='zh'] .dashboard-college-card__action {
     font-size: 1.75rem;
   }
 }
+.arena-upcoming--broadcast {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-navy);
+  min-height: 240px;
+}
+.arena-upcoming--broadcast .arena-upcoming__video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.arena-upcoming--broadcast .arena-upcoming__gradient {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgb(4 17 35 / 0.9) 0%,
+    rgb(4 17 35 / 0.75) 42%,
+    rgb(4 17 35 / 0.17) 72%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+.arena-upcoming--broadcast .arena-upcoming__content {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 9px;
+  min-height: 0;
+  padding: 16px 24px;
+  background: transparent;
+}
+.arena-upcoming--broadcast .status-badge {
+  display: inline-flex;
+  width: fit-content;
+  align-self: flex-start;
+  flex: 0 0 auto;
+}
+.arena-upcoming--broadcast .dashboard-featured-match {
+  width: min(66%, 410px);
+  max-width: none;
+  gap: 5px;
+}
+.arena-upcoming--broadcast .dashboard-featured-match__sport strong {
+  font-size: 17px;
+}
+.arena-upcoming--broadcast .dashboard-featured-match__teams {
+  grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
+  gap: 4px;
+}
+.arena-upcoming--broadcast .dashboard-featured-match__score {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 42px;
+}
+.arena-upcoming--broadcast .dashboard-featured-match__team {
+  grid-row: 1;
+  grid-template-rows: 70px auto;
+  gap: 3px;
+}
+.arena-upcoming--broadcast .dashboard-featured-match__logo {
+  display: block;
+  width: 70px;
+  height: 70px;
+  max-width: 100%;
+  margin-inline: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.65));
+}
+.arena-upcoming--broadcast .dashboard-featured-match__team strong {
+  font-size: clamp(14px, 1.3vw, 18px);
+}
+.arena-upcoming--broadcast .arena-upcoming__actions {
+  margin-top: auto;
+}
+.arena-upcoming--broadcast .arena-upcoming__schedule {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: 4px;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 640px) {
+  .arena-upcoming--broadcast .arena-upcoming__gradient {
+    background: linear-gradient(90deg, rgb(4 17 35 / 0.94), rgb(4 17 35 / 0.68) 65%, rgb(4 17 35 / 0.16));
+  }
+  .arena-upcoming--broadcast .arena-upcoming__content {
+    padding: 15px 16px;
+  }
+  .arena-upcoming--broadcast .dashboard-featured-match {
+    width: min(78%, 380px);
+  }
+}
