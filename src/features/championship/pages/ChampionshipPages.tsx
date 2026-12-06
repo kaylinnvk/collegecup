@@ -33,24 +33,27 @@ export function RankingsPage() {
   return (
     <PageContainer>
       <SectionHeading title={t('rankings')} />
-      <div className="scoreboard">
-        {query.data?.map((item) => (
-          <MotionReveal key={item.college.id}>
-            <Link to={`/colleges/${item.college.slug}`} className="score-row">
-              <strong>#{item.rank}</strong>
-              <CollegeEmblem college={item.college} size="sm" />
-              <span>
-                {item.college.nameEn}
-                <small>{item.college.nameZh}</small>
-              </span>
-              <b>
-                <AnimatedNumber value={item.championshipScore ?? 0} />
-              </b>
-            </Link>
-          </MotionReveal>
-        ))}
-      </div>
-      <p className="decision-note">{t('normalization')}</p>
+      {query.data?.length ? (
+        <div className="scoreboard">
+          {query.data.map((item) => (
+            <MotionReveal key={item.college.id}>
+              <Link to={`/colleges/${item.college.slug}`} className="score-row">
+                <strong>#{item.rank}</strong>
+                <CollegeEmblem college={item.college} size="sm" />
+                <span>
+                  {item.college.nameEn}
+                  <small>{item.college.nameZh}</small>
+                </span>
+                <b>
+                  <AnimatedNumber value={item.championshipScore ?? 0} />
+                </b>
+              </Link>
+            </MotionReveal>
+          ))}
+        </div>
+      ) : (
+        <EmptyState title={t('rankingsEmpty.title')} description={t('rankingsEmpty.description')} />
+      )}
     </PageContainer>
   );
 }
@@ -63,17 +66,21 @@ export function CollegesPage() {
   return (
     <PageContainer>
       <SectionHeading title={t('colleges')} />
-      <div className="college-grid">
-        {query.data?.map(({ college }) => (
-          <Link key={college.id} to={`/colleges/${college.slug}`}>
-            <Card>
-              <CollegeEmblem college={college} size="lg" />
-              <h2>{college.nameEn}</h2>
-              <p>{college.nameZh}</p>
-            </Card>
-          </Link>
-        ))}
-      </div>
+      {query.data?.length ? (
+        <div className="college-grid">
+          {query.data.map(({ college }) => (
+            <Link key={college.id} to={`/colleges/${college.slug}`}>
+              <Card>
+                <CollegeEmblem college={college} size="lg" />
+                <h2>{college.nameEn}</h2>
+                <p>{college.nameZh}</p>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <EmptyState title={t('collegesEmpty.title')} description={t('collegesEmpty.description')} />
+      )}
     </PageContainer>
   );
 }

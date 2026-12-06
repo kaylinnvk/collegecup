@@ -1,7 +1,6 @@
 import { env } from '@/config/env';
 import {
   RepositoryError,
-  type ChampionshipRepository,
   type EventsRepository,
   type PointsRepository,
   type SportsRepository,
@@ -23,6 +22,7 @@ import { mockCompetitionCommands, mockCompetitionReads } from './mockCompetition
 import { supabaseCompetitionCommands, supabaseCompetitionReads } from './supabaseSports';
 import { mockMatchResults } from './mockMatchResults';
 import { supabaseMatchResults } from './supabaseMatchResults';
+import { supabaseChampionship } from './supabaseChampionship';
 
 export const isMockMode = env.VITE_DATA_MODE === 'mock';
 export const demoRoleSwitcher = isMockMode ? switchDemoRole : null;
@@ -31,12 +31,6 @@ function unavailable(): Promise<never> {
   return Promise.reject(new RepositoryError('INTERNAL_ERROR'));
 }
 
-const unavailableChampionship: ChampionshipRepository = {
-  getRankings: unavailable,
-  getCollege: unavailable,
-  listTransactions: unavailable,
-  listStandings: unavailable,
-};
 const unavailableEvents: EventsRepository = {
   listEvents: unavailable,
   getEvent: unavailable,
@@ -70,7 +64,7 @@ export const repositories = isMockMode
       auth: supabaseAuth,
       profile: supabaseProfile,
       admin: { ...supabaseAccountAdmin, ...supabaseCompetitionCommands },
-      championship: unavailableChampionship,
+      championship: supabaseChampionship,
       events: unavailableEvents,
       points: unavailablePoints,
       sports: { ...unavailableSports, ...supabaseCompetitionReads },

@@ -18,6 +18,14 @@
     "result": "Result"
   },
   "highlights": "Highlights",
+  "rankingsEmpty": {
+    "title": "Rankings are not available yet",
+    "description": "Certified standings will appear here when published."
+  },
+  "collegesEmpty": {
+    "title": "College profiles are not available yet",
+    "description": "Published college records will appear here when available."
+  },
   "historyEmpty": {
     "title": "No published competition history",
     "description": "Results will appear here once they are published."
@@ -34,6 +42,5 @@
     "title": "College not found",
     "description": "No matching college profile is available."
   },
-  "routes": { "profile": "College profile" },
-  "normalization": "Achievement normalization remains a team decision."
+  "routes": { "profile": "College profile" }
 }

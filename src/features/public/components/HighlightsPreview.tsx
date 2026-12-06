@@ -40,7 +40,7 @@ const prefersReducedMotion = () =>
  */
 export function HighlightsPreview() {
   const { t } = usePublicCopy();
-  const events = highlightEvents.slice(0, PREVIEW_COUNT);
+  const events = isMockMode ? highlightEvents.slice(0, PREVIEW_COUNT) : [];
   const total = events.length;
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);

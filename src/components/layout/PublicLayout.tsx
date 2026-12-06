@@ -261,7 +261,7 @@ export function PublicLayout() {
           <Menu />
         </Button>
       </header>
-      <div className={isLanding ? undefined : 'public-layout__content'}>
+      <div className={`public-layout__main${isLanding ? '' : ' public-layout__content'}`}>
         <Outlet />
       </div>
       <Footer />

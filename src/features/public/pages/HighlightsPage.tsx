@@ -11,24 +11,30 @@ export function HighlightsPage() {
   const [sport, setSport] = useState('all');
   const events = useMemo(
     () =>
-      sport === 'all' ? highlightEvents : highlightEvents.filter((event) => event.sport === sport),
+      !isMockMode
+        ? []
+        : sport === 'all'
+          ? highlightEvents
+          : highlightEvents.filter((event) => event.sport === sport),
     [sport],
   );
 
   return (
     <PageContainer className="public-page">
       <SectionHeading title={t('highlights.title')} />
-      <div className="public-filter-scroll">
-        <SegmentedControl
-          ariaLabel={t('highlights.filterLabel')}
-          value={sport}
-          onValueChange={setSport}
-          items={[
-            { value: 'all', label: t('highlights.all') },
-            ...highlightSports.map((value) => ({ value, label: t(`sports.${value}`) })),
-          ]}
-        />
-      </div>
+      {isMockMode && (
+        <div className="public-filter-scroll">
+          <SegmentedControl
+            ariaLabel={t('highlights.filterLabel')}
+            value={sport}
+            onValueChange={setSport}
+            items={[
+              { value: 'all', label: t('highlights.all') },
+              ...highlightSports.map((value) => ({ value, label: t(`sports.${value}`) })),
+            ]}
+          />
+        </div>
+      )}
       {events.length === 0 ? (
         <EmptyState description={t('highlights.empty')} />
       ) : (

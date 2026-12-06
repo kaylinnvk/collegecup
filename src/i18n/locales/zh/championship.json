@@ -18,6 +18,14 @@
     "result": "\u6210\u7ee9"
   },
   "highlights": "\u7cbe\u5f69\u56de\u987e",
+  "rankingsEmpty": {
+    "title": "\u6392\u540d\u6682\u672a\u53d1\u5e03",
+    "description": "\u7ecf\u8ba4\u8bc1\u7684\u6392\u540d\u53d1\u5e03\u540e\u5c06\u663e\u793a\u5728\u8fd9\u91cc\u3002"
+  },
+  "collegesEmpty": {
+    "title": "\u4e66\u9662\u8d44\u6599\u6682\u4e0d\u53ef\u7528",
+    "description": "\u5df2\u53d1\u5e03\u7684\u4e66\u9662\u8d44\u6599\u5c06\u5728\u8fd9\u91cc\u663e\u793a\u3002"
+  },
   "historyEmpty": {
     "title": "\u6682\u65e0\u5df2\u53d1\u5e03\u7684\u8d5b\u4e8b\u8bb0\u5f55",
     "description": "\u8d5b\u4e8b\u7ed3\u679c\u53d1\u5e03\u540e\u5c06\u5728\u8fd9\u91cc\u663e\u793a\u3002"
@@ -34,6 +42,5 @@
     "title": "\u672a\u627e\u5230\u4e66\u9662",
     "description": "\u6682\u65e0\u5339\u914d\u7684\u4e66\u9662\u8d44\u6599\u3002"
   },
-  "routes": { "profile": "书院资料" },
-  "normalization": "成就标准化方法仍需团队决定。"
+  "routes": { "profile": "书院资料" }
 }

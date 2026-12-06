@@ -13,6 +13,13 @@ import { collegeSlugs, type UserProfile } from '@/types/domain';
 import type { SportsRpcFunctions } from './supabaseSports';
 import type { MatchResultRpcFunctions } from './supabaseMatchResults';
 
+type ChampionshipRpcFunctions = {
+  read_championship_standings: {
+    Args: { p_filters: { seasonId: string; kind: 'season' } };
+    Returns: unknown;
+  };
+};
+
 let client: ReturnType<typeof createClient<Database>> | undefined;
 
 export function getSupabaseClient() {
@@ -68,7 +75,8 @@ type Database = {
     };
     Views: Record<string, never>;
     Functions: SportsRpcFunctions &
-      MatchResultRpcFunctions & {
+      MatchResultRpcFunctions &
+      ChampionshipRpcFunctions & {
         update_profile: ProfileRpc<{ p_display_name: string }>;
         request_affiliation: ProfileRpc<{ p_college_id: string }>;
         verify_college_affiliation: ProfileRpc<{

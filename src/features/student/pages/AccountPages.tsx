@@ -170,7 +170,7 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
   return (
     <PageContainer>
       <SectionHeading title={t(onboarding ? 'routes.onboarding' : 'routes.profile')} />
-      <div className="grid max-w-xl gap-4">
+      <div className="account-profile__stack">
         {!onboarding && (
           <Card>
             <form
@@ -220,7 +220,7 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
               action={<Button onClick={() => void colleges.refetch()}>{t('account.retry')}</Button>}
             />
           )}
-          {colleges.data && (
+          {colleges.data && selectable.length > 0 && (
             <form
               className="grid gap-4"
               onSubmit={(event) => {
@@ -245,6 +245,11 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
                 {t('account.requestAffiliation')}
               </Button>
             </form>
+          )}
+          {colleges.data && selectable.length === 0 && (
+            <p className="account-profile__directory-empty" role="status">
+              {t('account.noColleges')}
+            </p>
           )}
         </Card>
         <Link className="text-link" to={user.role === 'administrator' ? '/admin' : '/home'}>

@@ -109,6 +109,7 @@
     "pending": "待审核 · {{college}}",
     "chooseCollege": "选择书院",
     "requestAffiliation": "提交书院归属申请",
+    "noColleges": "暂时没有可选书院，请稍后再试。",
     "continue": "前往主页",
     "reviewTitle": "书院归属申请",
     "backToAdmin": "返回管理首页",
