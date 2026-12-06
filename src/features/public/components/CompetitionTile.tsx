@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Card, StatusBadge } from '@/components/ui';
 import type { CompetitionEdition } from '@/data/contracts/sports';
-import { sportMediaFor } from '@/data/dashboardAssets';
+import { competitionPhotoFor } from '@/data/dashboardAssets';
 import { competitionPhase, slotLabel } from '../lib/sportsRead';
 import { usePublicCopy } from '../lib/usePublicCopy';
 
@@ -14,7 +14,7 @@ export function CompetitionTile({ competition }: { competition: CompetitionEditi
   const phase = competitionPhase(competition);
   const description = label(competition.description);
   const slots = competition.sportSlots;
-  const photo = sportMediaFor(slots[0]?.sport.slug)?.photo ?? fallbackPhoto;
+  const photo = competitionPhotoFor(competition.id, slots[0]?.sport.slug) ?? fallbackPhoto;
 
   return (
     <Card className="competition-tile">

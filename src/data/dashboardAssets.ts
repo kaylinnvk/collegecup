@@ -31,6 +31,9 @@ const sportMedia: Record<string, { photo: string; court: string }> = {
     court: '/assets/svg-assets/running-track.svg',
   },
 };
+const competitionPhotos: Record<string, string> = {
+  'demo-competition-sports-festival': '/images/photography/basketball/basketball.jpg',
+};
 export const dashboardDecorations = {
   diagonalBold: '/assets/svg-assets/diagonal-stripes-bold.svg',
   diagonalSubtle: '/assets/svg-assets/diagonal-stripes-subtle.svg',
@@ -50,4 +53,7 @@ export function sportMediaFor(sport?: string) {
   if (normalized.includes('soccer')) return sportMedia.football;
   if (normalized.includes('track') || normalized.includes('run')) return sportMedia.running;
   return Object.entries(sportMedia).find(([key]) => normalized.includes(key))?.[1];
+}
+export function competitionPhotoFor(competitionId: string, sport?: string) {
+  return competitionPhotos[competitionId] ?? sportMediaFor(sport)?.photo;
 }
