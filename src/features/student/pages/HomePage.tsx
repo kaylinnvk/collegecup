@@ -39,7 +39,7 @@ import {
   StatusBadge,
 } from '@/components/ui';
 import { isMockContentMode, repositories } from '@/data/adapters';
-import type { Announcement, Ranking } from '@/types/domain';
+import type { Announcement, College, Ranking } from '@/types/domain';
 import type { CatalogSport, CompetitionEdition, Fixture } from '@/data/contracts/sports';
 import { collegeBuildingSrc, collegeCrestSrc, sportMediaFor } from '@/data/dashboardAssets';
 import { BrandBackdrop } from '../components/BrandBackdrop';
@@ -298,6 +298,13 @@ type DashboardData = {
 export function HomePage() {
   const { t, i18n } = useTranslation(['student', 'common']);
   const { profile } = useAccount();
+  const collegeDirectory = useQuery({
+    queryKey: ['colleges', 'directory'],
+    queryFn: repositories.profile.listColleges,
+    refetchOnMount: 'always',
+  });
+  const profileCollegeId = profile.data?.collegeId ?? null;
+  const college = collegeDirectory.data?.find(({ id }) => id === profileCollegeId);
   const [theme, setTheme] = useState<'light' | 'dark'>(() =>
     localStorage.getItem('college-cup-dashboard-theme') === 'dark' ? 'dark' : 'light',
   );
@@ -348,7 +355,10 @@ export function HomePage() {
   return (
     <DashboardOverview
       dashboard={dashboard}
-      collegeId={profile.data?.collegeId ?? null}
+      college={college}
+      profileCollegeId={profileCollegeId}
+      profileLoading={profile.isPending}
+      collegeDirectory={collegeDirectory}
       displayName={
         isMockContentMode &&
         profile.data?.id === 'demo-student' &&
@@ -407,7 +417,7 @@ export function HomePage() {
             </Link>
           }
         >
-          <StandingsPanel dashboard={dashboard} collegeId={profile.data?.collegeId ?? null} t={t} />
+          <StandingsPanel dashboard={dashboard} college={college} t={t} />
         </DashboardSection>
         <DashboardSection
           number="02"
@@ -446,12 +456,7 @@ export function HomePage() {
           id="announcements-title"
           icon={<Trophy />}
         >
-          <AnnouncementsPanel
-            dashboard={dashboard}
-            collegeId={profile.data?.collegeId ?? null}
-            locale={locale}
-            t={t}
-          />
+          <AnnouncementsPanel dashboard={dashboard} college={college} locale={locale} t={t} />
         </DashboardSection>
       </main>
     </div>
@@ -460,7 +465,10 @@ export function HomePage() {
 
 function DashboardOverview({
   dashboard,
-  collegeId,
+  college,
+  profileCollegeId,
+  profileLoading,
+  collegeDirectory,
   displayName,
   locale,
   theme,
@@ -468,14 +476,19 @@ function DashboardOverview({
   t,
 }: {
   dashboard: ReturnType<typeof useQuery<DashboardData>>;
-  collegeId: string | null;
+  college: College | undefined;
+  profileCollegeId: string | null;
+  profileLoading: boolean;
+  collegeDirectory: ReturnType<typeof useQuery<College[]>>;
   displayName: string | undefined;
   locale: string;
   theme: 'light' | 'dark';
   setTheme: React.Dispatch<React.SetStateAction<'light' | 'dark'>>;
   t: ReturnType<typeof useTranslation>['t'];
 }) {
-  const own = dashboard.data?.rankings.find((ranking) => ranking.college.id === collegeId);
+  const own = college
+    ? dashboard.data?.rankings.find((ranking) => ranking.college.slug === college.slug)
+    : undefined;
   const broadcast = useSignatureEntrance(3800, 'college-cup:championship-broadcast:played');
   const [collapsed, setCollapsed] = useState(
     () => localStorage.getItem('college-cup-sidebar-collapsed') === 'true',
@@ -573,9 +586,9 @@ function DashboardOverview({
     { to: '/home/announcements', label: t('student:home.dashboardNav.announcements'), Icon: Bell },
   ];
   const isOverview = pathname === '/home';
-  const updatesTitle = own
+  const updatesTitle = college
     ? t('student:home.dashboard.collegeUpdates', {
-        college: locale.startsWith('zh') ? own.college.nameZh : own.college.nameEn,
+        college: locale.startsWith('zh') ? college.nameZh : college.nameEn,
       })
     : t('student:home.dashboard.updates');
   const activeNavigation =
@@ -587,19 +600,19 @@ function DashboardOverview({
       ref={dashboardRef}
       className={`student-dashboard student-dashboard--${theme}${collapsed ? ' student-dashboard--collapsed' : ''}${broadcast.isPlaying ? ' student-dashboard--broadcasting' : ''}`}
     >
-      {broadcast.isPlaying && own && (
+      {broadcast.isPlaying && own && college && (
         <div className="championship-broadcast" aria-hidden="true">
           <img
             className="championship-broadcast__photo"
-            src={collegeBuildingSrc(own.college.slug)}
+            src={collegeBuildingSrc(college.slug)}
             alt=""
             onError={broadcast.finish}
           />
           <span className="championship-broadcast__panels" />
           <div className="championship-broadcast__identity">
-            <CollegeEmblem college={own.college} size="lg" />
-            <strong>{own.college.nameEn}</strong>
-            <span>{own.college.nameZh}</span>
+            <CollegeEmblem college={college} size="lg" />
+            <strong>{college.nameEn}</strong>
+            <span>{college.nameZh}</span>
             <div>
               <b>{own.rank === null ? '—' : own.rank}</b>
               <b>{own.championshipScore ?? '—'}</b>
@@ -663,7 +676,7 @@ function DashboardOverview({
         </nav>
         <DashboardAccountProfile
           displayName={displayName}
-          college={own?.college}
+          college={college}
           locale={locale}
           t={t}
         />
@@ -690,12 +703,12 @@ function DashboardOverview({
         </header>
         {!isOverview ? (
           <Outlet
-            context={{ dashboard, collegeId, locale, theme, t } satisfies DashboardOutletContext}
+            context={{ dashboard, college, locale, theme, t } satisfies DashboardOutletContext}
           />
         ) : (
           <div className="dashboard-grid">
             <article className="dashboard-card dashboard-college-card">
-              {own ? (
+              {college ? (
                 <>
                   <BrandBackdrop
                     variant="banner"
@@ -705,18 +718,18 @@ function DashboardOverview({
                   />
                   <img
                     className="dashboard-college-card__building"
-                    src={collegeBuildingSrc(own.college.slug)}
+                    src={collegeBuildingSrc(college.slug)}
                     alt=""
                   />
-                  <CollegeEmblem college={own.college} size="lg" />
+                  <CollegeEmblem college={college} size="lg" />
                   <div className="dashboard-college-card__content">
-                    <h2>{own.college.nameEn}</h2>
-                    <span className="dashboard-college-card__chinese">{own.college.nameZh}</span>
+                    <h2>{college.nameEn}</h2>
+                    <span className="dashboard-college-card__chinese">{college.nameZh}</span>
                   </div>
                   <div className="dashboard-college-card__record">
                     <div>
                       <span>{t('student:home.dashboard.currentRank')}</span>
-                      <strong>{own.rank === null ? '—' : String(own.rank).padStart(2, '0')}</strong>
+                      <strong>{own?.rank == null ? '—' : String(own.rank).padStart(2, '0')}</strong>
                       <small>
                         {dashboard.data?.rankings.length ?? '—'}{' '}
                         {t('student:home.dashboard.collegesCount')}
@@ -724,16 +737,30 @@ function DashboardOverview({
                     </div>
                     <div>
                       <span>{t('student:home.dashboard.championshipPoints')}</span>
-                      <strong>{own.championshipScore ?? '—'}</strong>
+                      <strong>{own?.championshipScore ?? '—'}</strong>
                     </div>
                   </div>
                 </>
+              ) : profileLoading || (profileCollegeId !== null && collegeDirectory.isPending) ? (
+                <Skeleton className="dashboard-college-card__loading" />
+              ) : profileCollegeId === null ? (
+                <div className="dashboard-college-card__content">
+                  <h2>{t('student:home.dashboard.noAffiliation')}</h2>
+                  <ButtonLink variant="accent" to="/profile">
+                    {t('student:home.dashboard.completeProfile')}
+                  </ButtonLink>
+                </div>
               ) : (
-                <EmptyState
-                  title={t('student:home.dashboard.noAffiliation')}
-                  description=""
-                  icon={<Building2 />}
-                />
+                <div className="dashboard-college-card__content">
+                  <p>{t('student:account.errors.INTERNAL_ERROR')}</p>
+                  <Button
+                    variant="accent"
+                    onClick={() => void collegeDirectory.refetch()}
+                    loading={collegeDirectory.isFetching}
+                  >
+                    {t('common:actions.retry')}
+                  </Button>
+                </div>
               )}
             </article>
             <section
@@ -759,7 +786,7 @@ function DashboardOverview({
               </header>
               <StandingsPanel
                 dashboard={dashboard}
-                collegeId={collegeId}
+                college={college}
                 locale={locale}
                 t={t}
                 compact
@@ -789,7 +816,7 @@ function DashboardOverview({
               </header>
               <AnnouncementsPanel
                 dashboard={dashboard}
-                collegeId={collegeId}
+                college={college}
                 locale={locale}
                 theme={theme}
                 t={t}
@@ -804,7 +831,7 @@ function DashboardOverview({
 
 type DashboardOutletContext = {
   dashboard: ReturnType<typeof useQuery<DashboardData>>;
-  collegeId: string | null;
+  college: College | undefined;
   locale: string;
   theme: 'light' | 'dark';
   t: ReturnType<typeof useTranslation>['t'];
@@ -812,15 +839,19 @@ type DashboardOutletContext = {
 
 /** `/home/standings`: the full table beside the college's points and ranking history. */
 export function DashboardStandingsPage() {
-  const { dashboard, collegeId, locale, t } = useOutletContext<DashboardOutletContext>();
+  const { dashboard, college, locale, t } = useOutletContext<DashboardOutletContext>();
   if (dashboard.isPending) return <DashboardSkeleton />;
   if (dashboard.isError || !dashboard.data)
     return <DashboardError retry={() => void dashboard.refetch()} t={t} />;
   const rankings = dashboard.data.rankings;
-  const own = rankings.find((ranking) => ranking.college.id === collegeId);
+  const own = college
+    ? rankings.find((ranking) => ranking.college.slug === college.slug)
+    : undefined;
   return (
     <div className="dashboard-grid dashboard-grid--standings">
-      {own && <PointsFeed rankings={rankings} own={own} locale={locale} t={t} />}
+      {own && college && (
+        <PointsFeed rankings={rankings} own={own} college={college} locale={locale} t={t} />
+      )}
       <section
         className={`dashboard-card dashboard-standings dashboard-standings-table${own ? '' : ' dashboard-standings-table--wide'}`}
         aria-labelledby="dashboard-standings-table-title"
@@ -828,7 +859,7 @@ export function DashboardStandingsPage() {
         <header>
           <h2 id="dashboard-standings-table-title">{t('student:home.standings.title')}</h2>
         </header>
-        <StandingsPanel dashboard={dashboard} collegeId={collegeId} locale={locale} t={t} compact />
+        <StandingsPanel dashboard={dashboard} college={college} locale={locale} t={t} compact />
       </section>
     </div>
   );
@@ -836,7 +867,7 @@ export function DashboardStandingsPage() {
 
 /** `/home/announcements`: every notice for the student's college and the university. */
 export function DashboardAnnouncementsPage() {
-  const { dashboard, collegeId, locale, theme, t } = useOutletContext<DashboardOutletContext>();
+  const { dashboard, college, locale, theme, t } = useOutletContext<DashboardOutletContext>();
   return (
     <section
       className="dashboard-card dashboard-announcements dashboard-announcements--page"
@@ -844,7 +875,7 @@ export function DashboardAnnouncementsPage() {
     >
       <AnnouncementsPanel
         dashboard={dashboard}
-        collegeId={collegeId}
+        college={college}
         locale={locale}
         theme={theme}
         t={t}
@@ -857,18 +888,22 @@ export function DashboardAnnouncementsPage() {
 function PointsFeed({
   rankings,
   own,
+  college,
   locale,
   t,
 }: {
   rankings: Ranking[];
   own: Ranking;
+  college: College;
   locale: string;
   t: ReturnType<typeof useTranslation>['t'];
 }) {
-  const feed = collegePointFeed(rankings, own.college.slug);
+  const feed = collegePointFeed(rankings, college.slug);
   const zh = locale.startsWith('zh');
   const collegeOf = (slug: string) =>
-    rankings.find((ranking) => ranking.college.slug === slug)?.college;
+    slug === college.slug
+      ? college
+      : rankings.find((ranking) => ranking.college.slug === slug)?.college;
   const name = (slug: string) => {
     const college = collegeOf(slug);
     return college ? (zh ? college.nameZh : college.nameEn) : slug;
@@ -885,10 +920,10 @@ function PointsFeed({
       <div className="scoreboard">
         <div className="score-row score-row--static score-row--own">
           <strong>#{own.rank ?? '—'}</strong>
-          <CollegeEmblem college={own.college} size="sm" decorative />
+          <CollegeEmblem college={college} size="sm" decorative />
           <span>
-            {zh ? own.college.nameZh : own.college.nameEn}
-            <small>{zh ? own.college.nameEn : own.college.nameZh}</small>
+            {zh ? college.nameZh : college.nameEn}
+            <small>{zh ? college.nameEn : college.nameZh}</small>
           </span>
           <span className="score-row__value">
             <b>{current === null ? '—' : number.format(current)}</b>
@@ -909,7 +944,7 @@ function PointsFeed({
                 key={item.update.id}
                 item={item}
                 college={collegeOf(item.update.collegeSlug)}
-                ownName={zh ? own.college.nameZh : own.college.nameEn}
+                ownName={zh ? college.nameZh : college.nameEn}
                 name={name}
                 locale={locale}
                 number={number}
@@ -1024,7 +1059,7 @@ function DashboardAccountProfile({
   t,
 }: {
   displayName: string | undefined;
-  college: DashboardData['rankings'][number]['college'] | undefined;
+  college: College | undefined;
   locale: string;
   t: ReturnType<typeof useTranslation>['t'];
 }) {
@@ -1116,13 +1151,13 @@ function DashboardAccountProfile({
 
 function StandingsPanel({
   dashboard,
-  collegeId,
+  college,
   locale,
   t,
   compact = false,
 }: {
   dashboard: ReturnType<typeof useQuery<DashboardData>>;
-  collegeId: string | null;
+  college: College | undefined;
   locale?: string;
   t: ReturnType<typeof useTranslation>['t'];
   compact?: boolean;
@@ -1130,7 +1165,9 @@ function StandingsPanel({
   if (dashboard.isPending) return <DashboardSkeleton />;
   if (dashboard.isError || !dashboard.data)
     return <DashboardError retry={() => void dashboard.refetch()} t={t} />;
-  const own = dashboard.data.rankings.find((ranking) => ranking.college.id === collegeId);
+  const own = college
+    ? dashboard.data.rankings.find((ranking) => ranking.college.slug === college.slug)
+    : undefined;
   if (compact) {
     const maximum = Math.max(
       1,
@@ -1139,7 +1176,10 @@ function StandingsPanel({
     return (
       <ol className="dashboard-standing-rows">
         {dashboard.data.rankings.map((ranking) => (
-          <li key={ranking.college.id} className={ranking.college.id === collegeId ? 'is-own' : ''}>
+          <li
+            key={ranking.college.id}
+            className={ranking.college.slug === college?.slug ? 'is-own' : ''}
+          >
             <span>{ranking.rank ?? '—'}</span>
             <img src={collegeCrestSrc(ranking.college.slug)} alt="" />
             <strong>
@@ -1161,18 +1201,18 @@ function StandingsPanel({
   return (
     <div className="home-standings">
       <StandingsTable rankings={dashboard.data.rankings} />
-      {own ? (
+      {own && college ? (
         <div className="my-college-strip">
           <span>{t('home.standings.yourCollege')}</span>
-          <CollegeEmblem college={own.college} size="sm" />
-          <strong>{own.college.nameEn}</strong>
+          <CollegeEmblem college={college} size="sm" />
+          <strong>{college.nameEn}</strong>
           <b>
             #{own.rank ?? '—'} · {own.championshipScore ?? '—'} PTS
           </b>
         </div>
-      ) : (
+      ) : !college ? (
         <p className="dashboard-note">{t('home.dashboard.noAffiliation')}</p>
-      )}
+      ) : null}
     </div>
   );
 }
@@ -1490,14 +1530,14 @@ function FixturesPanel({
 
 function AnnouncementsPanel({
   dashboard,
-  collegeId,
+  college,
   locale,
   theme,
   t,
   showAll = false,
 }: {
   dashboard: ReturnType<typeof useQuery<DashboardData>>;
-  collegeId: string | null;
+  college: College | undefined;
   locale: string;
   theme?: 'light' | 'dark';
   t: ReturnType<typeof useTranslation>['t'];
@@ -1508,9 +1548,6 @@ function AnnouncementsPanel({
   if (dashboard.isPending) return <DashboardSkeleton />;
   if (dashboard.isError || !dashboard.data)
     return <DashboardError retry={() => void dashboard.refetch()} t={t} />;
-  const college = dashboard.data.rankings.find(
-    (ranking) => ranking.college.id === collegeId,
-  )?.college;
   const announcements = dashboard.data.announcements
     .filter(
       (item) =>
@@ -1617,7 +1654,8 @@ function matchPresentation(
     home: matchTeam(match.homeCollege, locale, t),
     away: matchTeam(match.awayCollege, locale, t),
     detail: match.scheduledAt ? formatDate(match.scheduledAt, locale) : t('home.dashboard.timeTbd'),
-    competition: isMockContentMode && competition?.isDemo ? null : localized(competition, locale, ''),
+    competition:
+      isMockContentMode && competition?.isDemo ? null : localized(competition, locale, ''),
     sport: localized(slot?.sport, locale, t('home.dashboard.sportTbd')),
     venue: isSeededFixture
       ? undefined

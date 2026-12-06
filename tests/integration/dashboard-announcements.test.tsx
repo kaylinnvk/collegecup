@@ -1,10 +1,18 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
-import { DashboardAnnouncementsPage, DashboardStandingsPage, HomePage } from '@/features/student';
+import { COLLEGES } from '@/constants/product';
+import { repositories } from '@/data/adapters';
+import {
+  DashboardAnnouncementsPage,
+  DashboardStandingsPage,
+  HomePage,
+  ProfilePage,
+} from '@/features/student';
+import type { Ranking } from '@/types/domain';
 import '@/i18n';
 
-function renderDashboard(path: '/home/standings' | '/home/announcements') {
+function renderDashboard(path: '/home' | '/home/standings' | '/home/announcements') {
   return render(
     <QueryClientProvider
       client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
@@ -28,6 +36,28 @@ function renderDashboard(path: '/home/standings' | '/home/announcements') {
   );
 }
 
+async function mockProfileWithMismatchedShawIds(overrideRankings?: Ranking[]) {
+  const profile = await repositories.profile.getProfile();
+  const rankings = await repositories.championship.getRankings();
+  const profileCollegeId = 'production-shaw-id';
+  vi.spyOn(repositories.profile, 'getProfile').mockResolvedValue({
+    ...profile,
+    collegeId: profileCollegeId,
+  });
+  vi.spyOn(repositories.profile, 'listColleges').mockResolvedValue(
+    COLLEGES.map((college) =>
+      college.slug === 'shaw' ? { ...college, id: profileCollegeId } : college,
+    ),
+  );
+  vi.spyOn(repositories.championship, 'getRankings').mockResolvedValue(
+    overrideRankings ??
+      rankings.map((ranking) => ({
+        ...ranking,
+        college: { ...ranking.college, id: `fixture-${ranking.college.slug}` },
+      })),
+  );
+}
+
 describe('dashboard standings', () => {
   it("shows the college's point changes with the ranking before and after", async () => {
     renderDashboard('/home/standings');
@@ -48,6 +78,49 @@ describe('dashboard standings', () => {
     const table = screen.getByRole('region', { name: 'THE TABLE' });
     expect(within(table).getAllByRole('listitem')).toHaveLength(8);
   }, 15000);
+
+  it('resolves affiliated identity by slug across the dashboard', async () => {
+    await mockProfileWithMismatchedShawIds();
+    renderDashboard('/home');
+
+    expect(await screen.findByRole('heading', { name: 'Shaw' })).toBeInTheDocument();
+    expect(within(screen.getByRole('complementary')).getByText('Shaw')).toBeInTheDocument();
+    await waitFor(() =>
+      expect(document.querySelector('.dashboard-standing-rows li.is-own')).toBeInTheDocument(),
+    );
+
+    fireEvent.click(screen.getByRole('link', { name: 'Standings' }));
+    const feed = await screen.findByRole('region', { name: 'Points & ranking' });
+    expect(within(feed).getByText('Shaw')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('link', { name: 'Announcements' }));
+    expect(
+      await screen.findByText('Shaw volunteers needed for Lantern Night Run'),
+    ).toBeInTheDocument();
+  }, 15000);
+
+  it('keeps college identity visible when rankings are unavailable', async () => {
+    await mockProfileWithMismatchedShawIds([]);
+
+    renderDashboard('/home');
+
+    expect(await screen.findByRole('heading', { name: 'Shaw' })).toBeInTheDocument();
+  }, 15000);
+
+  it('offers profile completion when the account has no affiliation', async () => {
+    const profile = await repositories.profile.getProfile();
+    vi.spyOn(repositories.profile, 'getProfile').mockResolvedValue({
+      ...profile,
+      collegeId: null,
+    });
+
+    renderDashboard('/home');
+
+    expect(await screen.findByRole('link', { name: 'Complete your profile' })).toHaveAttribute(
+      'href',
+      '/profile',
+    );
+  }, 15000);
 });
 
 describe('dashboard announcements', () => {
@@ -65,3 +138,56 @@ describe('dashboard announcements', () => {
     expect(screen.queryByRole('region', { name: 'Points & ranking' })).not.toBeInTheDocument();
   }, 15000);
 });
+
+describe('profile affiliation', () => {
+  it('persists a college selection through the profile repository and refreshes the profile query', async () => {
+    const profile = await repositories.profile.getProfile();
+    const shaw = COLLEGES.find(({ slug }) => slug === 'shaw');
+    if (!shaw) throw new Error('Shaw must exist in the college directory.');
+    const initial = {
+      ...profile,
+      collegeId: null,
+      affiliationVerifiedAt: null,
+    };
+    const updated = {
+      ...initial,
+      collegeId: shaw.id,
+      affiliationVerifiedAt: '2026-12-06T00:00:00.000Z',
+      version: initial.version + 1,
+    };
+    const getProfile = vi
+      .spyOn(repositories.profile, 'getProfile')
+      .mockResolvedValueOnce(initial)
+      .mockResolvedValue(updated);
+    const requestAffiliation = vi
+      .spyOn(repositories.profile, 'requestAffiliation')
+      .mockResolvedValue(updated);
+    vi.spyOn(repositories.profile, 'listColleges').mockResolvedValue(COLLEGES);
+
+    render(
+      <QueryClientProvider
+        client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+      >
+        <RouterProvider
+          router={createMemoryRouter([{ path: '/profile', element: <ProfilePage onboarding /> }], {
+            initialEntries: ['/profile'],
+          })}
+        />
+      </QueryClientProvider>,
+    );
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Choose a college' }));
+    fireEvent.click(screen.getByRole('option', { name: 'Shaw' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm college' }));
+
+    await screen.findByText('Verified college · Shaw');
+    await waitFor(() => expect(getProfile).toHaveBeenCalledTimes(2));
+    expect(requestAffiliation.mock.calls[0]?.[0]).toMatchObject({
+      id: profile.id,
+      collegeId: shaw.id,
+      expectedVersion: profile.version,
+    });
+  }, 15000);
+});
+
+afterEach(() => vi.restoreAllMocks());

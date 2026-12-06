@@ -140,13 +140,13 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
     queryFn: repositories.profile.listColleges,
     refetchOnMount: 'always',
   });
-  const accept = (updated: UserProfile) => {
+  const accept = async (updated: UserProfile) => {
     if (queryClient.getQueryData<SessionInfo | null>(sessionKey)?.userId !== updated.id) return;
     const key = ['profile', updated.id];
     queryClient.setQueryData<UserProfile>(key, (cached) =>
       cached && cached.version > updated.version ? cached : updated,
     );
-    void queryClient.invalidateQueries({ queryKey: key });
+    await queryClient.invalidateQueries({ queryKey: key, exact: true });
   };
   const update = useMutation({ mutationFn: repositories.profile.updateProfile, onSuccess: accept });
   const request = useMutation({
