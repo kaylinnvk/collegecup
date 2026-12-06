@@ -231,7 +231,12 @@ describe('profile affiliation', () => {
     fireEvent.click(screen.getByRole('option', { name: 'Shaw' }));
     fireEvent.click(screen.getByRole('button', { name: 'Confirm college' }));
 
-    await screen.findByText('Verified college · Shaw');
+    expect(await screen.findByRole('status')).toHaveTextContent('You have joined Shaw.');
+    expect(screen.getByRole('link', { name: 'Continue to dashboard' })).toHaveAttribute(
+      'href',
+      '/home',
+    );
+    expect(screen.queryByRole('button', { name: 'Confirm college' })).not.toBeInTheDocument();
     await waitFor(() => expect(getProfile).toHaveBeenCalledTimes(2));
     expect(requestAffiliation.mock.calls[0]?.[0]).toMatchObject({
       id: profile.id,

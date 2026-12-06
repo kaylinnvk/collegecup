@@ -92,6 +92,8 @@
   "account": {
     "email": "电子邮箱",
     "password": "密码",
+    "confirmPassword": "确认密码",
+    "passwordMismatch": "两次输入的密码不一致。",
     "signOut": "退出登录",
     "loading": "正在加载账户",
     "retry": "重试",
@@ -108,6 +110,8 @@
     "unaffiliated": "你还没有已认证的书院。",
     "chooseCollege": "选择书院",
     "confirmCollege": "确认书院",
+    "joined": "你已加入{{college}}。",
+    "continueToDashboard": "前往我的主页",
     "noColleges": "暂时没有可选书院，请稍后再试。",
     "continue": "前往主页",
     "reviewTitle": "书院归属申请",
@@ -125,7 +129,9 @@
       "NOT_FOUND": "找不到此记录。",
       "CONFLICT": "信息可能已发生变化。请刷新后重试。",
       "NETWORK_ERROR": "连接中断，请重试。",
-      "INTERNAL_ERROR": "无法加载或保存这些信息。"
+      "INTERNAL_ERROR": "无法加载或保存这些信息。",
+      "signUpRateLimited": "确认邮件请求过于频繁。请使用已收到邮件中的链接，或几分钟后重试。",
+      "signInRateLimited": "登录尝试次数过多。请稍等一分钟后重试。"
     }
   },
   "landing": {

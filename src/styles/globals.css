@@ -503,6 +503,13 @@ button:not(:disabled),
   border-color: var(--color-blue);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
+.field[aria-invalid='true'] {
+  border-color: #be123c;
+}
+.field-error {
+  color: #be123c;
+  font-size: 0.875rem;
+}
 .field:disabled {
   background: #e2e8f0;
   color: #64748b;

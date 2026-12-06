@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { sessionKey, useAccount } from '@/app/useAccount';
 import { PageContainer, SectionHeading } from '@/components/layout/PageContainer';
-import { Button, Card, ErrorState, Input, Select, Spinner } from '@/components/ui';
+import { Button, ButtonLink, Card, ErrorState, Input, Select, Spinner } from '@/components/ui';
 import { repositories } from '@/data/adapters';
 import { RepositoryError, type SessionInfo } from '@/data/contracts';
 import type { UserProfile } from '@/types/domain';
@@ -23,14 +23,24 @@ export function AccountAccessPage({ register = false }: { register?: boolean }) 
   const [busy, setBusy] = useState(false);
   const [confirmation, setConfirmation] = useState(false);
   const [error, setError] = useState<unknown>(null);
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  // The mismatch message waits until the confirmation field is left or the form is submitted.
+  const [checkConfirmation, setCheckConfirmation] = useState(false);
+  const confirmRef = useRef<HTMLInputElement>(null);
+  const passwordsMismatch = register && checkConfirmation && confirmPassword !== password;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const values = new FormData(form);
     const email = values.get('email');
-    const password = values.get('password');
-    if (typeof email !== 'string' || typeof password !== 'string') return;
+    if (typeof email !== 'string') return;
+    if (register && confirmPassword !== password) {
+      setCheckConfirmation(true);
+      confirmRef.current?.focus();
+      return;
+    }
     const credentials = { email, password };
     setBusy(true);
     setError(null);
@@ -39,7 +49,10 @@ export function AccountAccessPage({ register = false }: { register?: boolean }) 
         const result = await repositories.auth.signUp(credentials);
         if (result.state === 'confirmation_required') {
           form.reset();
+          setPassword('');
+          setConfirmPassword('');
           setConfirmation(true);
+          setBusy(false);
           return;
         }
       } else {
@@ -47,10 +60,10 @@ export function AccountAccessPage({ register = false }: { register?: boolean }) 
       }
       const user = await repositories.auth.getCurrentUser();
       if (!user) throw new RepositoryError('INTERNAL_ERROR');
+      // Stay busy until the page changes, so the form never flashes back or empties.
       void navigate(accountDestination(user), { replace: true });
     } catch (failure) {
       setError(failure);
-    } finally {
       setBusy(false);
     }
   }
@@ -59,7 +72,9 @@ export function AccountAccessPage({ register = false }: { register?: boolean }) 
     return <Navigate to={accountDestination(profile.data)} replace />;
   }
 
-  const loading = session.isPending || (session.data && profile.isPending);
+  // Only the initial account check replaces the form. After submitting, the new session's
+  // profile also loads, but the form stays with its button spinner until the redirect.
+  const loading = !busy && (session.isPending || (session.data && profile.isPending));
   const accountFailure = session.error ?? profile.error;
   return (
     <PageContainer>
@@ -82,10 +97,46 @@ export function AccountAccessPage({ register = false }: { register?: boolean }) 
                 type="password"
                 autoComplete={register ? 'new-password' : 'current-password'}
                 minLength={register ? 8 : undefined}
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
                 required
               />
             </label>
-            {(error || accountFailure) && <AccountError error={error ?? accountFailure} />}
+            {register && (
+              <label className="grid gap-2">
+                {t('account.confirmPassword')}
+                <Input
+                  ref={confirmRef}
+                  name="confirmPassword"
+                  type="password"
+                  autoComplete="new-password"
+                  value={confirmPassword}
+                  onChange={(event) => setConfirmPassword(event.target.value)}
+                  onBlur={() => setCheckConfirmation(confirmPassword !== '')}
+                  aria-invalid={passwordsMismatch || undefined}
+                  aria-describedby={passwordsMismatch ? 'password-mismatch' : undefined}
+                  required
+                />
+                {passwordsMismatch && (
+                  <span id="password-mismatch" className="field-error">
+                    {t('account.passwordMismatch')}
+                  </span>
+                )}
+              </label>
+            )}
+            {error instanceof RepositoryError && error.code === 'CONFLICT' ? (
+              // Auth maps Supabase rate limits to CONFLICT. Signing up again with an unconfirmed
+              // email resends the link, but only once a minute per address.
+              <p role="alert">
+                {t(
+                  register
+                    ? 'account.errors.signUpRateLimited'
+                    : 'account.errors.signInRateLimited',
+                )}
+              </p>
+            ) : (
+              (error || accountFailure) && <AccountError error={error ?? accountFailure} />
+            )}
             <Button type="submit" loading={busy}>
               {t(register ? 'routes.register' : 'routes.login')}
             </Button>
@@ -175,6 +226,9 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
       ? requestedCollege.collegeId
       : (user.collegeId ?? '');
   const busy = update.isPending || request.isPending;
+  const destination = user.role === 'administrator' ? '/admin' : '/home';
+  // Confirming a college takes effect immediately, so the next step is the dashboard.
+  const joined = request.isSuccess && user.collegeId === request.data.collegeId;
   return (
     <PageContainer>
       <SectionHeading title={t(onboarding ? 'routes.onboarding' : 'routes.profile')} />
@@ -210,13 +264,18 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
         )}
         <Card className="grid gap-4">
           <h2>{t('account.affiliation')}</h2>
-          {user.collegeId ? (
+          {joined ? (
+            <>
+              <p role="status">{t('account.joined', { college: nameOf(user.collegeId) ?? '' })}</p>
+              <ButtonLink to={destination}>{t('account.continueToDashboard')}</ButtonLink>
+            </>
+          ) : user.collegeId ? (
             <p>{t('account.verified', { college: nameOf(user.collegeId) ?? '' })}</p>
           ) : (
             <p>{t('account.unaffiliated')}</p>
           )}
-          {collegeDirectory.isPending && <Spinner label={t('account.loading')} />}
-          {collegeDirectory.isError && (
+          {!joined && collegeDirectory.isPending && <Spinner label={t('account.loading')} />}
+          {!joined && collegeDirectory.isError && (
             <ErrorState
               title={t('account.errors.INTERNAL_ERROR')}
               description=""
@@ -227,7 +286,7 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
               }
             />
           )}
-          {collegeDirectory.data && selectable.length > 0 && (
+          {!joined && collegeDirectory.data && selectable.length > 0 && (
             <form
               className="grid gap-4"
               onSubmit={(event) => {
@@ -265,9 +324,11 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
             </p>
           )}
         </Card>
-        <Link className="text-link" to={user.role === 'administrator' ? '/admin' : '/home'}>
-          {t('account.continue')}
-        </Link>
+        {!joined && (
+          <Link className="text-link" to={destination}>
+            {t('account.continue')}
+          </Link>
+        )}
         <AccountSignOut />
       </div>
     </PageContainer>

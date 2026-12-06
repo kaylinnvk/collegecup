@@ -92,6 +92,8 @@
   "account": {
     "email": "Email",
     "password": "Password",
+    "confirmPassword": "Confirm password",
+    "passwordMismatch": "Passwords do not match.",
     "signOut": "Sign out",
     "loading": "Loading account",
     "retry": "Try again",
@@ -108,6 +110,8 @@
     "unaffiliated": "You do not have a verified college yet.",
     "chooseCollege": "Choose a college",
     "confirmCollege": "Confirm college",
+    "joined": "You have joined {{college}}.",
+    "continueToDashboard": "Continue to dashboard",
     "noColleges": "College options are not available right now. Please try again later.",
     "continue": "Continue to home",
     "reviewTitle": "College affiliation requests",
@@ -125,7 +129,9 @@
       "NOT_FOUND": "This record could not be found.",
       "CONFLICT": "This information may have changed. Reload it before trying again.",
       "NETWORK_ERROR": "The connection was interrupted. Try again.",
-      "INTERNAL_ERROR": "We couldn’t load or save this information."
+      "INTERNAL_ERROR": "We couldn’t load or save this information.",
+      "signUpRateLimited": "Too many confirmation emails have been requested. Use the link in the email you already received, or try again in a few minutes.",
+      "signInRateLimited": "Too many sign-in attempts. Wait a minute and try again."
     }
   },
   "landing": {
