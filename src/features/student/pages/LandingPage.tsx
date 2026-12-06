@@ -17,6 +17,8 @@ export function LandingPage() {
   const awakening = useSignatureEntrance(8000);
   const { session, profile } = useAccount();
   const isSignedIn = Boolean(session.data);
+  /** Sign-up prompts are for guests only; hidden while the session loads to avoid a flash. */
+  const showJoin = !session.isPending && !isSignedIn;
 
   return (
     <main className="landing">
@@ -177,13 +179,18 @@ export function LandingPage() {
           <Flag aria-hidden="true" />
           <p className="sports-kicker">{t('student:landing.closing.eyebrow')}</p>
           <h2>{t('student:landing.closing.title')}</h2>
-          <p>{t('student:landing.closing.body')}</p>
+          {showJoin && <p>{t('student:landing.closing.body')}</p>}
           <div className="campaign-hero__actions">
-            <MagneticButton>
-              <Link className="button button--primary button--campaign" to="/register">
-                {t('common:actions.register')}
-              </Link>
-            </MagneticButton>
+            {showJoin && (
+              <MagneticButton>
+                <Link className="button button--primary button--campaign" to="/register">
+                  {t('common:actions.register')}
+                </Link>
+              </MagneticButton>
+            )}
+            <Link className="button button--secondary" to="/rankings">
+              {t('common:actions.rankings')}
+            </Link>
           </div>
         </MotionReveal>
       </section>

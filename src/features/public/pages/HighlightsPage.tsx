@@ -1,15 +1,17 @@
 import { useMemo, useState } from 'react';
 import { PageContainer, SectionHeading } from '@/components/layout/PageContainer';
 import { EmptyState, SegmentedControl } from '@/components/ui';
-import { HighlightGrid } from '../components/HighlightGrid';
-import { highlights, highlightSports } from '../data/highlights';
+import { isMockMode } from '@/data/adapters';
+import { HighlightEventCard } from '../components/HighlightEventCard';
+import { highlightEvents, highlightSports } from '../data/highlights';
 import { usePublicCopy } from '../lib/usePublicCopy';
 
 export function HighlightsPage() {
   const { t } = usePublicCopy();
   const [sport, setSport] = useState('all');
-  const items = useMemo(
-    () => (sport === 'all' ? highlights : highlights.filter((item) => item.sport === sport)),
+  const events = useMemo(
+    () =>
+      sport === 'all' ? highlightEvents : highlightEvents.filter((event) => event.sport === sport),
     [sport],
   );
 
@@ -27,10 +29,15 @@ export function HighlightsPage() {
           ]}
         />
       </div>
-      {items.length === 0 ? (
+      {events.length === 0 ? (
         <EmptyState description={t('highlights.empty')} />
       ) : (
-        <HighlightGrid items={items} />
+        <div className="highlight-events">
+          {events.map((event) => (
+            // Placings are demo content, so they stay out of Supabase builds.
+            <HighlightEventCard key={event.id} event={event} showPlacings={isMockMode} />
+          ))}
+        </div>
       )}
     </PageContainer>
   );

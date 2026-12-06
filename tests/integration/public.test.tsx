@@ -40,10 +40,7 @@ describe('public event discovery', () => {
       'href',
       '/matches/demo-match-1',
     );
-    expect(screen.getByRole('link', { name: 'View all highlights' })).toHaveAttribute(
-      'href',
-      '/highlights',
-    );
+    expect(screen.queryByRole('heading', { name: 'Highlights' })).not.toBeInTheDocument();
   });
 
   it('filters competitions by time and explains an empty result', async () => {
@@ -110,24 +107,38 @@ describe('competition and match pages', () => {
 });
 
 describe('highlights', () => {
-  it('filters by sport and steps through photos in the viewer', async () => {
+  it('lists events newest first, filters by sport and steps through the photos of an event', async () => {
     const user = userEvent.setup();
     renderAt('/highlights');
-    const all = screen.getAllByRole('button', { name: /^View .* photo$/ });
-    expect(all.length).toBeGreaterThan(3);
+    const titles = screen.getAllByRole('heading', { level: 2 }).map((node) => node.textContent);
+    expect(titles[0]).toBe('2026 College Basketball League');
+    expect(titles.length).toBeGreaterThan(3);
 
     await user.click(screen.getByRole('radio', { name: 'Basketball' }));
-    const basketball = screen.getAllByRole('button', { name: 'View Basketball photo' });
-    expect(basketball.length).toBeGreaterThan(0);
-    expect(basketball.length).toBeLessThan(all.length);
+    const events = screen.getAllByRole('article');
+    expect(events).toHaveLength(1);
+    const event = events[0]!;
+    expect(within(event).getByText('Basketball')).toBeInTheDocument();
+    expect(within(event).getByRole('heading', { name: 'Winners' })).toBeInTheDocument();
+    expect(within(event).getByText('Diligentia')).toBeInTheDocument();
 
-    await user.click(basketball[0]!);
-    const dialog = screen.getByRole('dialog');
-    expect(within(dialog).getByText(`1 of ${basketball.length}`)).toBeInTheDocument();
-    expect(within(dialog).getByRole('img')).toHaveAttribute('alt');
-    await user.click(within(dialog).getByRole('button', { name: 'Next photo' }));
-    expect(within(dialog).getByText(`2 of ${basketball.length}`)).toBeInTheDocument();
-    await user.click(within(dialog).getByRole('button', { name: 'Close photo' }));
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    const photo = within(event).getByRole('img');
+    const firstSrc = photo.getAttribute('src');
+    expect(photo).toHaveAttribute('alt');
+    expect(within(event).getByText('1 of 3')).toBeInTheDocument();
+    await user.click(within(event).getByRole('button', { name: 'Next photo' }));
+    expect(within(event).getByText('2 of 3')).toBeInTheDocument();
+    expect(within(event).getByRole('img').getAttribute('src')).not.toBe(firstSrc);
+    await user.click(within(event).getByRole('button', { name: 'Previous photo' }));
+    await user.click(within(event).getByRole('button', { name: 'Previous photo' }));
+    expect(within(event).getByText('3 of 3')).toBeInTheDocument();
+  });
+
+  it('hides the arrows for an event with a single photo', async () => {
+    const user = userEvent.setup();
+    renderAt('/highlights');
+    await user.click(screen.getByRole('radio', { name: 'Swimming' }));
+    const event = screen.getByRole('article');
+    expect(within(event).queryByRole('button', { name: 'Next photo' })).not.toBeInTheDocument();
   });
 });

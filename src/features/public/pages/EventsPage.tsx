@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PageContainer, SectionHeading } from '@/components/layout/PageContainer';
-import { ButtonLink, EmptyState, SegmentedControl } from '@/components/ui';
+import { EmptyState, SegmentedControl } from '@/components/ui';
 import type { CompetitionEdition } from '@/data/contracts/sports';
 import { CompetitionTile } from '../components/CompetitionTile';
 import { FixtureCard } from '../components/FixtureCard';
-import { HighlightsPreview } from '../components/HighlightsPreview';
 import { QueryBoundary } from '../components/QueryBoundary';
 import {
   competitionPhase,
@@ -33,7 +32,7 @@ function sportOptions(rows: CompetitionEdition[]) {
   );
 }
 
-/** Public discovery: live matches, filterable competitions, what is next, and photo highlights. */
+/** Public discovery: live matches, filterable competitions, and what is next. */
 export function EventsPage() {
   const events = useTranslation('events');
   const { t, label } = usePublicCopy();
@@ -148,16 +147,6 @@ export function EventsPage() {
           </div>
         </section>
       )}
-
-      <section className="public-section" aria-labelledby="events-highlights">
-        <div className="public-section__head">
-          <h2 id="events-highlights">{t('events.highlights')}</h2>
-          <ButtonLink to="/highlights" variant="secondary">
-            {t('highlights.viewAll')}
-          </ButtonLink>
-        </div>
-        <HighlightsPreview />
-      </section>
     </PageContainer>
   );
 }

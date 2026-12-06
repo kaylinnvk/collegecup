@@ -3,7 +3,6 @@
     "competitions": "赛事",
     "liveNow": "正在进行",
     "upcomingFixtures": "即将开始的比赛",
-    "highlights": "高光时刻",
     "timeFilter": "按时间筛选",
     "sportFilter": "运动项目",
     "allSports": "全部项目",
@@ -53,15 +52,29 @@
   "highlights": {
     "title": "高光时刻",
     "all": "全部",
-    "filterLabel": "按运动项目筛选照片",
+    "filterLabel": "按运动项目筛选活动",
     "viewAll": "查看全部高光",
-    "open": "查看{{sport}}照片",
+    "open": "查看{{title}}照片",
     "previous": "上一张",
     "next": "下一张",
     "position": "{{current}} / {{total}}",
     "credit": "摄影：{{name}}",
-    "empty": "该项目暂无照片。",
-    "close": "关闭照片"
+    "empty": "该项目暂无活动。",
+    "close": "关闭照片",
+    "photosLabel": "{{title}}照片",
+    "winners": "获奖书院",
+    "place": {
+      "champion": "冠军",
+      "runnerUp": "亚军",
+      "third": "季军"
+    },
+    "division": {
+      "men": "男子",
+      "women": "女子"
+    },
+    "recentLabel": "近期活动",
+    "previousEvent": "上一个活动：{{title}}",
+    "nextEvent": "下一个活动：{{title}}"
   },
   "sports": {
     "basketball": "篮球",
@@ -88,5 +101,43 @@
     "soccer-team": "一支身穿黑色球衣的足球队在球场上列队合影。",
     "swimming-stroke": "一名戴橙色泳帽的游泳者在泳道中换气划水。",
     "tennis-handshake": "户外网球场上，选手们在球网前握手。"
+  },
+  "highlightEvents": {
+    "basketball-league-2026": {
+      "title": "2026书院篮球联赛",
+      "description": "8支男篮与6支女篮书院球队历经一个月的小组赛，最终在大学体育馆进行半决赛、季军赛与决赛。"
+    },
+    "illumi-run-2026": {
+      "title": "2026荧光夜跑",
+      "description": "绕校园的夜跑活动，荧光与音乐一路相伴，在灯光拱门下冲线。"
+    },
+    "football-cup-2026": {
+      "title": "2026书院足球杯",
+      "description": "主球场上的三个周末，从小组循环赛一路打到决赛，胜负在最后十分钟揭晓。"
+    },
+    "swimming-gala-2026": {
+      "title": "2026游泳嘉年华",
+      "description": "自由泳与蛙泳分组赛贯穿整晚，书院接力赛压轴登场。"
+    },
+    "color-run-2026": {
+      "title": "2026彩色跑",
+      "description": "5公里趣味跑，途经彩粉站与泡沫区，终点设有充气泳池。"
+    },
+    "badminton-2025": {
+      "title": "2025体育节羽毛球赛",
+      "description": "体育节期间为期两天的单打与双打比赛，场边座无虚席。"
+    },
+    "tennis-open-2025": {
+      "title": "2025书院网球公开赛",
+      "description": "室外网球场上的单打较量，每场都以网前握手收尾。"
+    },
+    "table-tennis-2025": {
+      "title": "2025乒乓球锦标赛",
+      "description": "书院团体赛采用五场三胜制，包含单打与双打。"
+    },
+    "billiards-2025": {
+      "title": "2025台球邀请赛",
+      "description": "书院代表之间的八球淘汰赛，一晚决出胜负。"
+    }
   }
 }

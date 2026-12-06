@@ -95,47 +95,44 @@ test('campaign remains readable without horizontal overflow at target widths', a
   }
 });
 
-test('highlight tiles keep their photo and sport label inside the tile', async ({ page }) => {
-  for (const viewport of [
-    { width: 390, height: 844 },
-    { width: 768, height: 1024 },
-  ]) {
-    await page.setViewportSize(viewport);
-    await page.goto('/');
-    const tile = page.locator('.highlight-tile').nth(1);
-    await tile.scrollIntoViewIfNeeded();
-    await expect(tile).toBeVisible();
+test('landing highlights turn as a ring of recent events without page overflow', async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  const front = () =>
+    page.evaluate(
+      () => document.querySelector('.highlight-ring [data-position="front"] h3')?.textContent,
+    );
 
-    const bounds = await tile.evaluate((element) => {
-      const image = element.querySelector<HTMLElement>('img');
-      const label = element.querySelector<HTMLElement>('.highlight-tile__label');
-      if (!image || !label) throw new Error('Highlight tile content is incomplete');
-      const box = element.getBoundingClientRect();
-      const imageBox = image.getBoundingClientRect();
-      const labelBox = label.getBoundingClientRect();
-      return {
-        top: box.top,
-        bottom: box.bottom,
-        imageTop: imageBox.top,
-        imageBottom: imageBox.bottom,
-        labelTop: labelBox.top,
-        labelBottom: labelBox.bottom,
-      };
-    });
-
-    expect(bounds.imageTop, `image top at ${viewport.width}px`).toBeGreaterThanOrEqual(
-      bounds.top - 1,
-    );
-    expect(bounds.imageBottom, `image bottom at ${viewport.width}px`).toBeLessThanOrEqual(
-      bounds.bottom + 1,
-    );
-    expect(bounds.labelTop, `label top at ${viewport.width}px`).toBeGreaterThanOrEqual(
-      bounds.top - 1,
-    );
-    expect(bounds.labelBottom, `label bottom at ${viewport.width}px`).toBeLessThanOrEqual(
-      bounds.bottom + 1,
-    );
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const ring = page.getByRole('region', { name: 'Recent events' });
+  await ring.scrollIntoViewIfNeeded();
+  await expect.poll(front).toBe('2026 College Basketball League');
+  // Side events are clicked on their visible outer edge; the front card covers the rest.
+  await ring
+    .getByRole('button', { name: 'Next event: 2026 Illumi Run' })
+    .click({ position: { x: 320, y: 200 } });
+  await expect.poll(front).toBe('2026 Illumi Run');
+  // Turning back from the first event wraps around to the last one.
+  for (let turn = 0; turn < 2; turn += 1) {
+    await ring.getByRole('button', { name: /^Previous event:/ }).click({ position: { x: 30, y: 200 } });
+    await page.waitForTimeout(800);
   }
+  await expect.poll(front).toBe('2026 Swimming Gala');
+  // Each event keeps its own photo arrows.
+  await expect(ring.getByRole('button', { name: 'Next photo' }).first()).toBeVisible();
+
+  // Autoplay turns the ring once the pointer and focus leave it.
+  await page.mouse.move(0, 0);
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await expect.poll(front, { timeout: 10_000 }).toBe('2026 College Basketball League');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth,
+  );
+  expect(overflow).toBe(false);
 });
 
 test('electric title uses controlled charged motion and bounded decorative arcs', async ({
