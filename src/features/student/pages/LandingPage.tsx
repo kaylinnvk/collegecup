@@ -150,7 +150,7 @@ export function LandingPage() {
               <p className="sports-kicker">03 · {t('student:landing.competitions.eyebrow')}</p>
               <h2 className="sports-heading">{t('student:landing.competitions.title')}</h2>
             </div>
-            <Link className="text-link" to="/events">
+            <Link className="text-link" to="/competitions">
               {t('student:landing.competitions.all')} <ArrowRight />
             </Link>
           </div>

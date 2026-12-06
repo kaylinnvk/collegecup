@@ -9,7 +9,7 @@ test('navigates between foundation routes and switches language', async ({ page 
   await expect(page.getByRole('heading', { name: 'COLLEGE CUP' })).toBeVisible();
   await page.getByRole('link', { name: 'Sign in', exact: true }).first().click();
   await expect(page).toHaveURL(/\/login$/);
-  await page.goto('/events');
+  await page.goto('/competitions');
   await expect(page.getByRole('heading', { name: 'Events' })).toBeVisible();
   await page.getByRole('button', { name: '切换到中文' }).click();
   await expect(page.getByRole('heading', { name: '活动', exact: true })).toBeVisible();
@@ -49,9 +49,9 @@ test('Chinese locale preserves Latin brand and score font roles', async ({ page 
 });
 test('all primary feature routes resolve', async ({ page }) => {
   for (const route of [
-    '/events',
+    '/competitions',
     '/highlights',
-    '/rankings',
+    '/standings',
     '/colleges',
     '/home',
     '/login',

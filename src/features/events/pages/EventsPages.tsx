@@ -36,7 +36,7 @@ export function EventsPage() {
                 )}
               </p>
               <small>
-                {event.capacity} {t('events:capacity')} · DEMO
+                {event.capacity} {t('events:capacity')}
               </small>
             </Card>
           </Link>
@@ -61,14 +61,16 @@ export function EventDetailPage() {
   if (!query.data)
     return (
       <PageContainer>
-        <EmptyState title="Event not found" description="The simulated event does not exist." />
+        <EmptyState
+          title="Event not found"
+          description="The event is unavailable or the link is incorrect."
+        />
       </PageContainer>
     );
   const event = query.data;
   return (
     <PageContainer>
       <SectionHeading
-        eyebrow="DEMO EVENT"
         title={i18n.resolvedLanguage?.startsWith('zh') ? event.titleZh : event.titleEn}
         description={
           i18n.resolvedLanguage?.startsWith('zh') ? event.descriptionZh : event.descriptionEn
@@ -84,11 +86,7 @@ export function EventsPlaceholder({ routeKey }: { routeKey: string }) {
   const { t } = useTranslation(['events', 'common']);
   return (
     <PageContainer>
-      <SectionHeading
-        eyebrow={t('common:placeholder.eyebrow')}
-        title={t(`events:routes.${routeKey}`)}
-        description={t('common:placeholder.description')}
-      />
+      <SectionHeading title={t(`events:routes.${routeKey}`)} />
     </PageContainer>
   );
 }

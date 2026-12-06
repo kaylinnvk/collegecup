@@ -36,7 +36,7 @@ export function MatchPage() {
     <PageContainer className="public-page">
       <Link
         className="text-link public-back"
-        to={data ? `/competitions/${data.competitionId}` : '/events'}
+        to={data ? `/competitions/${data.competitionId}` : '/competitions'}
       >
         <ChevronLeft aria-hidden="true" />
         {edition ? label(edition.title) : t('competition.all')}
@@ -67,12 +67,8 @@ export function MatchPage() {
                   logoSrc: crestFor(data.awayCollege.slug),
                   collegeSlug: collegeSlugOf(data.awayCollege.slug),
                 }}
-                score={scoreText(result)}
-                detail={
-                  result?.isDemo
-                    ? `${dateTime(data.scheduledAt) ?? t('match.timeTbc')} · ${t('match.demoResult')}`
-                    : (dateTime(data.scheduledAt) ?? t('match.timeTbc'))
-                }
+                score={result?.isDemo ? undefined : scoreText(result)}
+                detail={dateTime(data.scheduledAt) ?? t('match.timeTbc')}
                 venue={data.venue ? label(data.venue) : undefined}
                 sport={edition && slot ? slotLabel(slot, edition.sportSlots, label) : undefined}
               />

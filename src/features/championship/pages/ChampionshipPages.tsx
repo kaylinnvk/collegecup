@@ -21,11 +21,7 @@ export function RankingsPage() {
     );
   return (
     <PageContainer>
-      <SectionHeading
-        eyebrow="DEMO SCOREBOARD"
-        title={t('rankings')}
-        description={t('rankingsDescription')}
-      />
+      <SectionHeading title={t('rankings')} />
       <div className="scoreboard">
         {query.data?.map((item) => (
           <MotionReveal key={item.college.id}>
@@ -63,7 +59,6 @@ export function CollegesPage() {
               <CollegeEmblem college={college} size="lg" />
               <h2>{college.nameEn}</h2>
               <p>{college.nameZh}</p>
-              <small>SIMULATED EMBLEM</small>
             </Card>
           </Link>
         ))}
@@ -96,7 +91,6 @@ export function CollegePage() {
       <SectionHeading
         eyebrow={t('routes.profile')}
         title={`${item.college.nameEn} · ${item.college.nameZh}`}
-        description="Simulated profile; no official colors, population, or results are asserted."
       />
       <div className="stat-grid">
         <Card>

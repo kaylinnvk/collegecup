@@ -21,19 +21,12 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CollegeEmblem } from '@/components/shared';
+import { ProfileAvatar } from '@/components/shared/ProfileAvatar';
 import { ImagePlaceholder, PhotoGallery, type PhotoItem } from '@/components/motion/interactions';
 import { useAccount } from '@/app/useAccount';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { StandingsTable, type MatchTeam } from '@/components/shared';
-import {
-  Button,
-  ButtonLink,
-  Dialog,
-  EmptyState,
-  ErrorState,
-  Skeleton,
-  StatusBadge,
-} from '@/components/ui';
+import { Button, ButtonLink, Dialog, EmptyState, ErrorState, Skeleton } from '@/components/ui';
 import { isMockMode, repositories } from '@/data/adapters';
 import type { Announcement, Ranking } from '@/types/domain';
 import type { CatalogSport, CompetitionEdition, Fixture } from '@/data/contracts/sports';
@@ -67,7 +60,6 @@ export function LegacyHomePage() {
           <h1>{t('student:home.title')}</h1>
           <p>{t('student:home.description')}</p>
         </div>
-        <span className="demo-chip">{t('common:demo.data')}</span>
       </header>
 
       <section className="dashboard-section standings-feature" aria-labelledby="standings-title">
@@ -199,7 +191,6 @@ export function LegacyHomePage() {
           title={t('student:home.moments.title')}
           id="moments-title"
         >
-          <span className="placeholder-credit">{t('student:home.moments.placeholder')}</span>
         </SectionTitle>
         <PhotoGallery items={moments} title={t('student:home.moments.title')} />
       </section>
@@ -379,7 +370,6 @@ export function HomePage() {
             <p>{t('home.description')}</p>
           </div>
           <div className="dashboard-intro__tools">
-            <span className="demo-chip">{t('common:demo.data')}</span>
             <Button
               variant="icon"
               onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
@@ -429,7 +419,6 @@ export function HomePage() {
           eyebrow={t('home.moments.eyebrow')}
           title={t('home.moments.title')}
           id="moments-title"
-          action={<span className="placeholder-credit">{t('home.moments.placeholder')}</span>}
         >
           <PhotoGallery items={moments} title={t('home.moments.title')} />
         </DashboardSection>
@@ -473,10 +462,6 @@ function DashboardOverview({
 }) {
   const own = dashboard.data?.rankings.find((ranking) => ranking.college.id === collegeId);
   const broadcast = useSignatureEntrance(3800, 'college-cup:championship-broadcast:played');
-  const featuredMatch =
-    dashboard.data?.matches.find((match) => match.status === 'live') ??
-    dashboard.data?.matches.find((match) => match.status === 'scheduled');
-  const isPreviewFixture = isMockMode && featuredMatch?.isDemo;
   const [collapsed, setCollapsed] = useState(
     () => localStorage.getItem('college-cup-sidebar-collapsed') === 'true',
   );
@@ -688,7 +673,9 @@ function DashboardOverview({
             </Button>
           </div>
         </header>
-        {!isOverview ? <Outlet /> : (
+        {!isOverview ? (
+          <Outlet />
+        ) : (
           <div className="dashboard-grid">
             <article className="dashboard-card dashboard-college-card">
               {own ? (
@@ -740,9 +727,6 @@ function DashboardOverview({
                 <div>
                   <h2 id="dashboard-live-title">{t('student:home.dashboard.arenaTitle')}</h2>
                 </div>
-                {featuredMatch?.status === 'live' && isPreviewFixture && (
-                  <StatusBadge tone="info">{t('student:home.live.demoLive')}</StatusBadge>
-                )}
               </header>
               <LivePanel dashboard={dashboard} locale={locale} t={t} />
             </section>
@@ -839,7 +823,6 @@ function DashboardAccountProfile({
     mutationFn: repositories.auth.signOut,
     onSuccess: () => void navigate('/', { replace: true }),
   });
-  const initial = (displayName ?? t('student:routes.profile')).trim().slice(0, 1).toUpperCase();
 
   useEffect(() => {
     const closeOutside = (event: MouseEvent) => {
@@ -900,9 +883,7 @@ function DashboardAccountProfile({
         aria-haspopup="menu"
         onClick={() => setOpen((value) => !value)}
       >
-        <span className="dashboard-account__avatar" aria-hidden="true">
-          {initial}
-        </span>
+        <ProfileAvatar collegeSlug={college?.slug} />
         <span className="dashboard-account__identity">
           <strong>{displayName ?? t('student:routes.profile')}</strong>
           <small>
@@ -1044,11 +1025,6 @@ function LiveMatch({
   return (
     <article className="arena-upcoming arena-upcoming--live">
       <ArenaBackdrop match={match} data={data} t={t} />
-      {!(isMockMode && match.isDemo) && (
-        <StatusBadge tone="broadcast" className="arena-upcoming__live-badge">
-          {t('home.dashboard.live')}
-        </StatusBadge>
-      )}
       <div className="arena-upcoming__content">
         <FeaturedMatch match={match} data={data} locale={locale} t={t} />
         <ArenaActions live t={t} />

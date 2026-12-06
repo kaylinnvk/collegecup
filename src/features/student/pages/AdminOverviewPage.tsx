@@ -17,7 +17,7 @@ const actions = [
 ] as const;
 
 export function AdminOverviewPage() {
-  const { t } = useTranslation(['student', 'common']);
+  const { t } = useTranslation('student');
   return (
     <main className="admin-overview">
       <header className="admin-overview__header">
@@ -28,7 +28,6 @@ export function AdminOverviewPage() {
           <h1>{t('student:admin.title')}</h1>
           <p>{t('student:admin.description')}</p>
         </div>
-        <span className="demo-chip">{t('common:demo.data')}</span>
       </header>
       <section className="admin-overview__actions" aria-label={t('student:admin.quickActions')}>
         <Link to="/admin/results">

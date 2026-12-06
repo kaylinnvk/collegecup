@@ -15,14 +15,9 @@
     "close": "Close",
     "menu": "Open menu",
     "explore": "Explore events",
-    "rankings": "View rankings",
     "retry": "Try again",
     "signIn": "Sign in",
     "register": "Join the championship"
-  },
-  "demo": {
-    "role": "Demo role",
-    "data": "SIMULATED DATA"
   },
   "roles": { "student": "Student", "organizer": "Organizer", "administrator": "Administrator" },
   "status": { "approved": "Approved", "pending": "Pending", "draft": "Draft" },
@@ -31,13 +26,7 @@
     "open": "Open {{title}}"
   },
   "footer": {
-    "prototype": "Independent development foundation · Simulated data only",
     "designSystem": "Design system",
     "links": "Footer navigation"
-  },
-  "placeholder": {
-    "eyebrow": "Foundation route",
-    "description": "This functional placeholder defines ownership and integration boundaries for the feature team.",
-    "notFound": "This route is not part of the current foundation."
   }
 }

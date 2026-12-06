@@ -9,11 +9,7 @@ export function StudentPlaceholder({ routeKey }: { routeKey: string }) {
   const { t } = useTranslation(['student', 'common']);
   return (
     <PageContainer>
-      <SectionHeading
-        eyebrow={t('common:placeholder.eyebrow')}
-        title={t(`student:routes.${routeKey}`)}
-        description={t('common:placeholder.description')}
-      />
+      <SectionHeading title={t(`student:routes.${routeKey}`)} />
     </PageContainer>
   );
 }

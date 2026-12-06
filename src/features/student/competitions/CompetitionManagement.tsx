@@ -365,10 +365,7 @@ export function CompetitionManagementPage() {
           <DataTable
             headers={[t('title'), t('season'), t('editionStatus'), t('slots'), t('actions')]}
             rows={rows.map((row) => [
-              <span key="title">
-                {label(row.title)}
-                {row.isDemo && <small> · {t('demo')}</small>}
-              </span>,
+              <span key="title">{label(row.title)}</span>,
               reference.data?.seasons.find(({ id }) => id === row.seasonId)?.name ?? '—',
               <SportsStatus key="status" value={row.status} />,
               row.sportSlots.length,
